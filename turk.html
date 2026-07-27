@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'quv Platformasi - Iqtisodiyot</title>
+    <link rel="stylesheet" href="text.css">
+</head>
+<body data-theme="dark">
+    <nav>
+    <div class="nav-links">
+        <a href="kurs.html">Boshqa kurslar</a>
+        <a href="#" class="active">Darslar</a>
+    </div>
+    
+    <div class="nav-actions">
+        <select id="langSelect" class="lang-dropdown">
+            <option value="uz">UZ</option>
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+        </select>
+        <button id="themeToggle" class="btn-outline toggle-btn">☀️</button>
+        <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+    </div>
+</nav>
+
+    <div class="course-container animate-fade-up">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 id="courseName">Turk tili Kursi</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%;"></div>
+                </div>
+                
+            </div>
+            <ul class="lesson-list" id="lessonList"></ul>
+        </aside>
+
+        <main class="content-area">
+            <div class="lesson-card">
+                <h1 id="lessonTitle">Mavzu yuklanmoqda...</h1>
+                <div class="glowing-line"></div>
+                
+                <div id="lessonContent" class="theory-section"></div>
+
+                <div class="task-window">
+                    <div class="task-header">
+                        <span>📝 Mustahkamlash uchun topshiriq</span>
+                    </div>
+                    <div id="lessonTask" class="task-body"></div>
+                    <div class="task-footer">
+                        <button class="btn-complete" onclick="markAsDone()">Mavzuni yakunlash</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+// --- TEMANI O'ZGARTIRISH ---
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeToggle.innerText = isDark ? '🌙' : '☀️';
+});
+
+// --- INTERFEYS TARJIMALARI ---
+const uiTranslations = {
+    uz: { home: "Bosh sahifa", complete: "Mavzuni yakunlash", task: "📝 Mustahkamlash uchun topshiriq", alert: "Barakalla! Mavzuni o'zlashtirdingiz." },
+    ru: { home: "Главная", complete: "Завершить тему", task: "📝 Задание для закрепления", alert: "Отлично! Тема успешно освоена." },
+    en: { home: "Home", complete: "Complete Topic", task: "📝 Reinforcement Task", alert: "Well done! Topic mastered successfully." }
+};
+
+// --- BARCHA DARS MA'LUMOTLARI (3 TILDA, 14 TA DARS) ---
+// --- BARCHA DARS MA'LUMOTLARI (3 TILDA, 14 TA DARS) ---
+const courseData = [{
+// 1-DARS
+        uz: {
+            title: "1-dars: Turk tili alifbosi va Tanishuv",
+            content: `
+                <p>Turk alifbosi lotin yozuviga asoslangan va 29 ta harfdan iborat. O'zbek tiliga juda yaqin.</p><br>
+                <p><b>Maxsus harflar:</b></p>
+                <ul>
+                    <li><b>Ç (ç):</b> "Ch" tovushi (Çay - Choy).</li>
+                    <li><b>Ş (ş):</b> "Sh" tovushi (Şeker - Shakar).</li>
+                    <li><b>Ğ (ğ):</b> "Yumuşak G" - o'zidan oldingi unlini cho'zadi (Dağ - To'g').</li>
+                    <li><b>İ (i) va I (ı):</b> Nuqtali "i" va nuqtasiz "i" (eriniroq "i" yoki "ы").</li>
+                    <li><b>Ö (ö) va Ü (ü):</b> Yumshoq unlilar (Nemis tilidagi kabi).</li>
+                </ul><br>
+                <p><b>Salomlashish:</b> Merhaba (Salom), Günaydın (Xayrli tong), Nasılsınız? (Qalaysiz?), Hoş geldiniz (Xush kelibsiz).</p>
+            `,
+            task: "Ushbu so'zlarni o'qing va tarjima qiling: Arkadaş, Okul, Kitap."
+        },
+        ru: {
+            title: "Урок 1: Турецкий алфавит и Знакомство",
+            content: `
+                <p>Турецкий алфавит состоит из 29 букв. Он полностью фонетический (как пишется, так и читается).</p><br>
+                <p><b>Особенности:</b> Буква <b>Ğ</b> никогда не стоит в начале слова. Буквы <b>Ö</b> и <b>Ü</b> произносятся мягко.</p><br>
+                <p><b>Фразы:</b> Привет (Merhaba), Доброе утро (Günaydın), Как дела? (Nasılsınız?), Меня зовут... (Benim adım...).</p>
+            `,
+            task: "Напишите приветствие и представьтесь на турецком."
+        },
+        en: {
+            title: "Lesson 1: Turkish Alphabet and Greetings",
+            content: `
+                <p>The Turkish alphabet has 29 letters. It's highly phonetic, meaning each letter represents one sound.</p><br>
+                <p><b>Key Letters:</b> <b>Ç</b> (ch), <b>Ş</b> (sh), <b>Ğ</b> (silent g, lengthens previous vowel), <b>ı</b> (similar to 'i' in 'cousin').</p><br>
+                <p><b>Useful Phrases:</b> Hello (Merhaba), Good morning (Günaydın), Nice to meet you (Memnun oldum).</p>
+            `,
+            task: "Translate: 'Hello, my name is [Your Name]'."
+        }
+    },
+    {
+        // 2-DARS
+        uz: {
+            title: "2-dars: Unlilar garmoniyasi (Ünlü Uyumu)",
+            content: `
+                <p>Turk tilining eng asosiy qoidasi! Qo'shimchalar so'zning oxirgi unlisiga qarab o'zgaradi.</p><br>
+                <p><b>Katta unlilar garmoniyasi (Ko'plik qo'shimchasi -lar/-ler):</b></p>
+                <ul>
+                    <li>Qalin unlilar (a, ı, o, u) -> <b>-lar</b> (Kitap -> Kitaplar, Araba -> Arabalar).</li>
+                    <li>Ingichka unlilar (e, i, ö, ü) -> <b>-ler</b> (Ev -> Evler, Göz -> Gözler).</li>
+                </ul><br>
+                <p><b>Slovar:</b> Elma (Olma), Kalem (Qalam), Çocuk (Bola), Masa (Stol).</p>
+            `,
+            task: "Ushbu so'zlarni ko'plikka o'tkazing: Masa, Şehir, Göz."
+        },
+        ru: {
+            title: "Урок 2: Гармония гласных",
+            content: `
+                <p>В турецком языке гласные в слове должны быть одного типа (твердые или мягкие). Это влияет на все суффиксы.</p>
+                <p>Множественное число образуется суффиксами <b>-lar</b> (для a, ı, o, u) или <b>-ler</b> (для e, i, ö, ü).</p>
+            `,
+            task: "Сделайте множественное число: Kedi (кошка), Kapı (дверь)."
+        },
+        en: {
+            title: "Lesson 2: Vowel Harmony",
+            content: `
+                <p>Vowel harmony is the "music" of Turkish. Suffixes change based on the last vowel of the word.</p>
+                <p>Plural suffixes: <b>-lar</b> (for back vowels A, I, O, U) and <b>-ler</b> (for front vowels E, İ, Ö, Ü).</p>
+            `,
+            task: "Pluralize: Telefon (Phone), Kalem (Pencil)."
+        }
+    },
+    {
+        // 3-DARS
+        uz: {
+            title: "3-dars: Shaxsiy olmoshlar va Bo'lmoq fiili (Ek-fiil)",
+            content: `
+                <p>Turk tilida "Men ...man" deyish uchun so'z oxiriga shaxs qo'shimchasi qo'shiladi.</p><br>
+                <ul>
+                    <li><b>Ben</b> (Men) + (y)im/(y)ım</li>
+                    <li><b>Sen</b> (Sen) + sin/sın</li>
+                    <li><b>O</b> (U) + (qo'shimcha yo'q)</li>
+                    <li><b>Biz</b> (Biz) + (y)iz/(y)ız</li>
+                    <li><b>Siz</b> (Siz) + siniz/sınız</li>
+                    <li><b>Onlar</b> (Ular) + lar/ler</li>
+                </ul><br>
+                <p><b>Misol:</b> Ben öğrenci<b>yim</b> (Men talabaman). Biz yorgun<b>uz</b> (Biz charchaganmiz).</p>
+            `,
+            task: "Tarjima qiling: 'Men xursandman' (Mutlu), 'Siz chiroylisiz' (Güzel)."
+        },
+        ru: {
+            title: "Урок 3: Личные местоимения и аффиксы сказуемости",
+            content: `
+                <p>В турецком нет отдельного слова "есть" (am/is/are). Вместо этого используются аффиксы в конце слова.</p>
+                <p>Я учитель — Ben öğretmen<b>im</b>. Ты студент — Sen öğrenci<b>sin</b>.</p>
+            `,
+            task: "Переведите: 'Я здесь' (Burada), 'Ты хороший' (İyi)."
+        },
+        en: {
+            title: "Lesson 3: Personal Pronouns & To Be",
+            content: `
+                <p>Turkish uses suffixes attached to the noun/adjective instead of the verb "to be".</p>
+                <p>I am a doctor — Ben doktor<b>um</b>. You are young — Sen genç<b>sin</b>.</p>
+            `,
+            task: "Translate: 'I am a student' and 'We are ready' (Hazır)."
+        }
+    },
+    {
+        // 4-DARS
+        uz: {
+            title: "4-dars: Hozirgi zamon (Şimdiki Zaman -iyor)",
+            content: `
+                <p>Hozirgi vaqtda davom etayotgan harakatlar (o'zbekchadagi -yapti).</p><br>
+                <p><b>Formula:</b> Fe'l asosi + (ı/i/u/ü) + yor + shaxs qo'shimchasi.</p>
+                <ul>
+                    <li>Ben gel<b>iyor</b>um (Men kelyapman).</li>
+                    <li>Sen bak<b>ıyor</b>sun (Sen qarayapsan).</li>
+                    <li>Biz okuy<b>or</b>uz (Biz o'qiyapmiz).</li>
+                </ul><br>
+                <p><b>Inkor:</b> -mı/-mi/-mu/-mü qo'shiladi. (Gel<b>mi</b>yorum - Kelmayapman).</p>
+            `,
+            task: "Gap tuzing: 'Men kofe ichyapman' (Kahve içmek)."
+        },
+        ru: {
+            title: "Урок 4: Настоящее время (Şimdiki Zaman)",
+            content: `
+                <p>Время на <b>-iyor</b> описывает действие в момент речи.</p>
+                <p>Пример: Я иду — Gid<b>iyor</b>um. Я не иду — Git<b>mi</b>yorum.</p>
+            `,
+            task: "Переведите: 'Я читаю книгу' (Kitap okumak)."
+        },
+        en: {
+            title: "Lesson 4: Present Continuous Tense",
+            content: `
+                <p>The suffix <b>-iyor</b> is used for actions happening right now.</p>
+                <p>Example: I am coming — Gel<b>iyor</b>um. I am not coming — Gel<b>mi</b>yorum.</p>
+            `,
+            task: "Translate: 'What are you doing?' (Ne yapıyorsun?)"
+        }
+    },
+    {
+        // 5-DARS
+        uz: {
+            title: "5-dars: Egalik qo'shimchalari (İyelik Ekleri)",
+            content: `
+                <p>Narsaning kimga tegishli ekanini bildirish uchun so'zga egalik qo'shimchalari qo'shiladi.</p><br>
+                <ul>
+                    <li>Benim (Mening): <b>-(i)m</b> (Evim - Uyim)</li>
+                    <li>Senin (Sening): <b>-(i)n</b> (Evin - Uying)</li>
+                    <li>Onun (Uning): <b>-(s)i</b> (Evi - Uyi)</li>
+                    <li>Bizim (Bizning): <b>-(i)miz</b> (Evimiz - Uyimiz)</li>
+                </ul><br>
+                <p>Muhim: Agar so'z unli bilan tugasa, 's' yoki boshqa bog'lovchi harflar tushadi (Araba -> Arabam, Arabası).</p>
+            `,
+            task: "Tarjima qiling: Benim adım, Senin arkadaşın."
+        },
+        ru: {
+            title: "Урок 5: Притяжательные аффиксы",
+            content: `
+                <p>Чтобы сказать "мой", "твой", мы добавляем аффикс к существительному.</p>
+                <p>Мой папа — Benim baba<b>m</b>. Твоя кошка — Senin kedi<b>n</b>. Его дом — Onun ev<b>i</b>.</p>
+            `,
+            task: "Переведите: 'Моя машина', 'Его книга'."
+        },
+        en: {
+            title: "Lesson 5: Possessive Suffixes",
+            content: `
+                <p>Possession in Turkish is expressed through suffixes added to the noun.</p>
+                <p>My home — Benim ev<b>im</b>. Your name — Senin adı<b>n</b>.</p>
+            `,
+            task: "Translate: 'My computer', 'Your school'."
+        }
+    },
+    {
+        // 6-DARS
+        uz: {
+            title: "6-dars: Tushum kelishigi (Belirtme Durumu -i)",
+            content: `
+                <p>O'zbek tilidagi <b>"-ni"</b> qo'shimchasining aynan o'zi. Aniq ob'ektni ko'rsatish uchun ishlatiladi.</p><br>
+                <p><b>Qo'shimchalar (garmoniyaga ko'ra):</b> -ı, -i, -u, -ü.</p>
+                <ul>
+                    <li>Kitab<b>ı</b> okuyorum (Kitob<b>ni</b> o'qiyapman).</li>
+                    <li>Ev<b>i</b> görüyorum (Uy<b>ni</b> ko'ryapman).</li>
+                    <li>Su<b>yu</b> içiyorum (Suv<b>ni</b> ichyapman - unlilar orasida 'y' orttiriladi).</li>
+                </ul>
+            `,
+            task: "Gapni to'ldiring: Ben sen_ seviyorum (Men seni sevaman)."
+        },
+        ru: {
+            title: "Урок 6: Винительный падеж (Belirtme Durumu)",
+            content: `
+                <p>Отвечает на вопрос "Кого? Что?". Суффиксы: <b>-ı, -i, -u, -ü</b>.</p>
+                <p>Пример: Я вижу дом — Ev<b>i</b> görüyorum.</p>
+            `,
+            task: "Переведите: 'Я пью воду (su)'."
+        },
+        en: {
+            title: "Lesson 6: Accusative Case",
+            content: `
+                <p>Used for definite direct objects (the). Suffixes: <b>-ı, -i, -u, -ü</b>.</p>
+                <p>Example: I am reading the book — Kitab<b>ı</b> okuyorum.</p>
+            `,
+            task: "Translate: 'I love you' (Sen + i seviyorum)."
+        }
+    },
+    {
+        // 7-DARS
+        uz: {
+            title: "7-dars: Yo'nalish kelishigi (Yönelme Durumu -e)",
+            content: `
+                <p>O'zbek tilidagi <b>"-ga / -ka / -qa"</b> qo'shimchasi. Harakatning qayerga yo'nalganini bildiradi.</p><br>
+                <p><b>Qo'shimchalar:</b> -e / -a.</p>
+                <ul>
+                    <li>Okul<b>a</b> gidiyorum (Maktab<b>ga</b> ketyapman).</li>
+                    <li>Ev<b>e</b> geliyorum (Uy<b>ga</b> kelyapman).</li>
+                    <li>Bana bak! (Menga qara! - 'Ben' so'zi o'zgaradi).</li>
+                </ul>
+            `,
+            task: "Tarjima qiling: 'Men ishga (iş) ketyapman'."
+        },
+        ru: {
+            title: "Урок 7: Дательно-направительный падеж",
+            content: `
+                <p>Отвечает на вопрос "Куда? Кому?". Суффиксы: <b>-e, -a</b>.</p>
+                <p>Пример: Я иду в школу — Okul<b>a</b> gidiyorum.</p>
+            `,
+            task: "Переведите: 'Я иду домой (ev)'."
+        },
+        en: {
+            title: "Lesson 7: Dative Case",
+            content: `
+                <p>Indicates direction (to, towards). Suffixes: <b>-e, -a</b>.</p>
+                <p>Example: I am going to school — Okul<b>a</b> gidiyorum.</p>
+            `,
+            task: "Translate: 'Look at me' (Bana bak)."
+        }
+    },
+    {
+        // 8-DARS
+        uz: {
+            title: "8-dars: O'rin-payt va Chiqish kelishigi (-de, -den)",
+            content: `
+                <p>Ikki muhim kelishik bir darsda:</p><br>
+                <p><b>1. O'rin-payt (-da/-de/-ta/-te):</b> Qayerda? O'zbekchadagi "-da".
+                <br>Masalan: Masal<b>da</b> (Stol<b>da</b>), Ofis<b>te</b> (Ofis<b>da</b> - jarangsiz undosh qoidasi).</p>
+                <p><b>2. Chiqish kelishigi (-dan/-den/-tan/-ten):</b> Qayerdan? O'zbekchadagi "-dan".
+                <br>Masalan: Ev<b>den</b> geliyorum (Uy<b>dan</b> kelyapman).</p>
+            `,
+            task: "Gaplarni to'ldiring: Kitap çanta___ (Kitob sumkada). Ben Özbekistan___ geldim (Men O'zbekistondan keldim)."
+        },
+        ru: {
+            title: "Урок 8: Местный и Исходный падежи",
+            content: `
+                <p><b>Местный (-de/-da):</b> Где? (Evde - дома).</p>
+                <p><b>Исходный (-den/-dan):</b> Откуда? (Evden - из дома).</p>
+            `,
+            task: "Переведите: 'Я из России', 'Книга на столе'."
+        },
+        en: {
+            title: "Lesson 8: Locative & Ablative Cases",
+            content: `
+                <p><b>Locative (-de/-da):</b> In/On/At. (Masada - On the table).</p>
+                <p><b>Ablative (-den/-dan):</b> From. (Evden - From home).</p>
+            `,
+            task: "Complete: 'I am in the office' (Ofis___)."
+        }
+    },
+    {
+        // 9-DARS
+        uz: {
+            title: "9-dars: O'tgan zamon (Belirli Geçmiş Zaman -di)",
+            content: `
+                <p>O'zbek tilidagi "-dim, -ding, -di" o'tgan zamoni bilan deyarli bir xil.</p><br>
+                <p><b>Formula:</b> Fe'l asosi + di/dı/du/dü/ti/tı/tu/tü + shaxs.</p>
+                <ul>
+                    <li>Ben gel<b>dim</b> (Men keldim).</li>
+                    <li>Sen yap<b>tın</b> (Sen qilding).</li>
+                    <li>O git<b>ti</b> (U ketdi).</li>
+                    <li>Biz gör<b>dük</b> (Biz ko'rdik).</li>
+                </ul>
+            `,
+            task: "Tarjima qiling: 'Men kecha kitob o'qidim'."
+        },
+        ru: {
+            title: "Урок 9: Прошедшее категорическое время",
+            content: `
+                <p>Описывает действия, которые точно произошли в прошлом.</p>
+                <p>Пример: Я сделал — Ben yap<b>tım</b>. Он пришел — O gel<b>di</b>.</p>
+            `,
+            task: "Переведите: 'Мы видели это' (görmek)."
+        },
+        en: {
+            title: "Lesson 9: Past Simple Tense",
+            content: `
+                <p>Used for completed actions in the past.</p>
+                <p>Example: I went — Ben git<b>tim</b>. You did — Sen yap<b>tın</b>.</p>
+            `,
+            task: "Translate: 'She came yesterday'."
+        }
+    },
+    {
+        // 10-DARS
+        uz: {
+            title: "10-dars: Kelasi zamon (Gelecek Zaman -ecek/-acak)",
+            content: `
+                <p>Kelajakda qilinishi rejalashtirilgan ishlar uchun ishlatiladi (O'zbekchadagi "-moqchiman", "-aman").</p><br>
+                <p><b>Formula:</b> Fe'l asosi + (y)ecek/(y)acak + shaxs.</p>
+                <ul>
+                    <li>Gid<b>eceğ</b>im (Boraman - 'k' harfi 'ğ' ga aylanadi).</li>
+                    <li>Yap<b>acak</b>sın (Qilasan).</li>
+                    <li>Okuy<b>acak</b> (O'qiydi - 'y' bog'lovchi harf).</li>
+                </ul>
+            `,
+            task: "Gapni to'ldiring: 'Yarın çalış___' (Ertaga ishlayman)."
+        },
+        ru: {
+            title: "Урок 10: Будущее время",
+            content: `
+                <p>Суффиксы будущего времени: <b>-ecek / -acak</b>.</p>
+                <p>Пример: Я сделаю — Yap<b>acağ</b>ым (к переходит в ğ). Ты придешь — Gel<b>ecek</b>sin.</p>
+            `,
+            task: "Переведите: 'Завтра я буду отдыхать (dinlenmek)'."
+        },
+        en: {
+            title: "Lesson 10: Future Tense",
+            content: `
+                <p>Suffixes: <b>-ecek / -acak</b>. Note that 'k' often mutates to 'ğ' for the 1st person.</p>
+                <p>Example: I will go — Gid<b>eceğ</b>im.</p>
+            `,
+            task: "Translate: 'We will win' (Kazanmak)."
+        }
+    },
+    {
+        // 11-DARS
+        uz: {
+            title: "11-dars: Buyruq va Istak mayli (Emir ve İstek Kipi)",
+            content: `
+                <p><b>Buyruq mayli:</b> Shunchaki fe'lning asosi ishlatiladi.<br>
+                Gel! (Kel!), Git! (Ket!), Yap! (Qil!). Ko'plikda: Gelin! (Kelinglar!).</p><br>
+                <p><b>Istak mayli (-eyim/-ayım):</b> Biror ishni qilishni taklif etish.<br>
+                Gid<b>eyim</b> (Boray), Yap<b>alım</b> (Qilaylik - juda ko'p ishlatiladi).</p>
+            `,
+            task: "Tarjima qiling: 'Keling, kofe ichaylik'."
+        },
+        ru: {
+            title: "Урок 11: Повелительное и Желательное наклонения",
+            content: `
+                <p><b>Повелительное:</b> Основа глагола. Yap! (Делай!). Yapın! (Делайте!).</p>
+                <p><b>Желательное:</b> Давайте сделаем — Yap<b>alım</b>. Пойдем — Gid<b>elim</b>.</p>
+            `,
+            task: "Переведите: 'Давайте начнем (başlamak)'."
+        },
+        en: {
+            title: "Lesson 11: Imperative & Optative Moods",
+            content: `
+                <p><b>Imperative:</b> Root of the verb. Gel! (Come!). Gelin! (Come, plural/formal).</p>
+                <p><b>Optative ('Let's'):</b> Yap<b>alım</b> (Let's do it). Gid<b>elim</b> (Let's go).</p>
+            `,
+            task: "Translate: 'Let's eat' (Yemek)."
+        }
+    },
+    {
+        // 12-DARS
+        uz: {
+            title: "12-dars: Qodirlik fe'li (-ebil)",
+            content: `
+                <p>O'zbek tilidagi "ola bilmoq" (qila olaman) ma'nosini beradi.</p><br>
+                <p><b>Tasdiq:</b> Fe'l + (y)ebil / (y)abil + zamon.<br>
+                Yap<b>abil</b>irim (Qila olaman), Gid<b>ebil</b>irim (Bora olaman).</p><br>
+                <p><b>Inkor:</b> ebil o'rniga faqat 'e/a' va inkor qo'shimchasi qo'shiladi.<br>
+                Yap<b>a</b>mam (Qila olmayman), Gel<b>e</b>mez (Kela olmaydi).</p>
+            `,
+            task: "Tarjima qiling: 'Men turkcha gapira olaman' (Konuşmak)."
+        },
+        ru: {
+            title: "Урок 12: Модальный глагол возможности (-ebil)",
+            content: `
+                <p>Означает 'мочь, быть в состоянии'.</p>
+                <p>Я могу сделать — Yap<b>abil</b>irim. Я не могу сделать — Yap<b>a</b>mam.</p>
+            `,
+            task: "Переведите: 'Я могу помочь'."
+        },
+        en: {
+            title: "Lesson 12: Ability (Can/Can't)",
+            content: `
+                <p>Suffix <b>-ebil/-abil</b> implies ability.</p>
+                <p>I can do it — Yap<b>abil</b>irim. I can't do it — Yap<b>a</b>mam (Notice the drop of 'bil' in negative).</p>
+            `,
+            task: "Translate: 'I can swim'."
+        }
+    },
+    {
+        // 13-DARS
+        uz: {
+            title: "13-dars: Keng zamon (Geniş Zaman -ar/-er)",
+            content: `
+                <p>Doimiy odatlar, tabiat qonunlari va xushmuomalalik bilan iltimos qilish uchun ishlatiladi (Inglizchadagi Present Simple).</p><br>
+                <ul>
+                    <li>Sabahları erken kalk<b>ar</b>ım (Ertalab barvaqt turaman).</li>
+                    <li>Bakar mısınız? (Qarab yuborasizmi? / Xizmat ko'rsatmaysizmi?).</li>
+                </ul><br>
+                <p><b>Inkor:</b> -maz/-mez. (Yapmaz - Qilmaydi).</p>
+            `,
+            task: "Tarjima qiling: 'Men sigaret chekmayman'."
+        },
+        ru: {
+            title: "Урок 13: Широкое время (Geniş Zaman)",
+            content: `
+                <p>Используется для привычек, фактов и вежливых просьб. Суффиксы: <b>-r, -ar, -er</b>.</p>
+                <p>Пример: Yap<b>ar</b>ım (Я (обычно) делаю). Bakar mısınız? (Не посмотрите ли?).</p>
+            `,
+            task: "Переведите: 'Я не курю'."
+        },
+        en: {
+            title: "Lesson 13: Aorist (Simple Present)",
+            content: `
+                <p>Used for general truths, habits, and polite requests. Suffixes: <b>-r, -ar, -er</b>.</p>
+                <p>Example: I drink tea — Çay iç<b>er</b>im. Polite request: Yapar mısın? (Would you do it?).</p>
+            `,
+            task: "Translate: 'Water boils at 100 degrees'."
+        }
+    },
+    {
+        // 14-DARS
+        uz: {
+            title: "14-dars: Bog'lovchilar (Bağlaçlar)",
+            content: `
+                <p>Gaplarni mantiqan bog'lash uchun eng ko'p ishlatiladigan so'zlar:</p><br>
+                <ul>
+                    <li><b>Ve:</b> Va</li>
+                    <li><b>Ama / Fakat:</b> Ammo / Lekin</li>
+                    <li><b>Çünkü:</b> Chunki</li>
+                    <li><b>Bu yüzden / Dolayısıyla:</b> Shuning uchun</li>
+                    <li><b>Eğer:</b> Agar</li>
+                </ul>
+            `,
+            task: "Gap tuzing: 'Men keldim, ammo seni ko'rmadim'."
+        },
+        ru: {
+            title: "Урок 14: Союзы (Bağlaçlar)",
+            content: `
+                <p>Основные слова для связки предложений:</p>
+                <p>Ve (И), Ama (Но), Çünkü (Потому что), Bu yüzden (Поэтому).</p>
+            `,
+            task: "Переведите: 'Я устал, поэтому иду спать'."
+        },
+        en: {
+            title: "Lesson 14: Conjunctions",
+            content: `
+                <p>Essential linking words:</p>
+                <p>Ve (And), Ama (But), Çünkü (Because), Eğer (If), Bu yüzden (Therefore).</p>
+            `,
+            task: "Translate: 'I am tired but happy'."
+        }
+    },
+    {
+        // 15-DARS
+        uz: {
+            title: "15-dars: Sifatlar va Taqqoslash (Sıfatlar ve Karşılaştırma)",
+            content: `
+                <p>Sifatlar otdan oldin keladi: Güzel ev (Chiroyli uy).</p><br>
+                <p><b>Taqqoslash:</b> <b>Daha</b> (Raq) so'zi bilan yasaladi.<br>
+                Daha büyük (Kattaroq), Daha ucuz (Arzonroq).</p><br>
+                <p><b>Ortirma daraja:</b> <b>En</b> (Eng) so'zi bilan yasaladi.<br>
+                En iyi (Eng yaxshi), En güzel (Eng chiroyli).</p>
+            `,
+            task: "Tarjima qiling: 'Bu telefon qimmatroq', 'U eng zo'r dasturchi'."
+        },
+        ru: {
+            title: "Урок 15: Прилагательные и Сравнение",
+            content: `
+                <p><b>Сравнительная степень:</b> Слово <b>Daha</b> (Более). Daha iyi (Лучше).</p>
+                <p><b>Превосходная степень:</b> Слово <b>En</b> (Самый). En iyi (Самый лучший).</p>
+            `,
+            task: "Переведите: 'Самая красивая песня'."
+        },
+        en: {
+            title: "Lesson 15: Adjectives and Comparison",
+            content: `
+                <p><b>Comparative:</b> Use <b>Daha</b> (More). Daha iyi (Better).</p>
+                <p><b>Superlative:</b> Use <b>En</b> (Most). En iyi (Best).</p>
+            `,
+            task: "Translate: 'This is the biggest building'."
+        }
+    },
+    {
+        // 16-DARS
+        uz: {
+            title: "16-dars: Sonlar va Vaqt (Sayılar ve Saat)",
+            content: `
+                <p><b>Sayılar (Sonlar):</b> 1-Bir, 2-İki, 3-Üç, 4-Dört, 5-Beş... 10-On, 20-Yirmi, 100-Yüz.</p><br>
+                <p><b>Saat kaç? (Soat nechchi?):</b></p>
+                <ul>
+                    <li>Saat iki. (Soat ikki).</li>
+                    <li>Saat ikiyi beş geçiyor. (Ikkidan besh daqiqa o'tdi).</li>
+                    <li>Saat ikiye on var. (Ikkiga o'n daqiqa qoldi).</li>
+                    <li>Buçuk (Yarim - Saat iki buçuk).</li>
+                </ul>
+            `,
+            task: "Raqam bilan yozilgan soatni so'z bilan yozing: 14:30."
+        },
+        ru: {
+            title: "Урок 16: Числа и Время",
+            content: `
+                <p>Счет похож на другие тюркские языки: Bir, İki, Üç, Dört, Beş...</p>
+                <p><b>Время:</b> Saat kaç? (Который час?). Saat üç buçuk (Три с половиной / 03:30).</p>
+            `,
+            task: "Напишите время словами: 10:15."
+        },
+        en: {
+            title: "Lesson 16: Numbers and Time",
+            content: `
+                <p><b>Numbers:</b> 1-Bir, 2-İki, 3-Üç, 4-Dört, 5-Beş, 10-On, 100-Yüz.</p>
+                <p><b>Time:</b> Saat kaç? (What time is it?). Saat beş (It's five). Buçuk (Half past).</p>
+            `,
+            task: "Translate: 'It is half past two'."
+        }
+    },
+    {
+        // 17-DARS
+        uz: {
+            title: "17-dars: Majhul nisbat (Edilgen Çatı)",
+            content: `
+                <p>Harakat kim tomonidan qilingani aniq bo'lmaganda ishlatiladi. O'zbek tilidagi "-il, -in" qo'shimchasi.</p><br>
+                <p><b>Formula:</b> Fe'l asosi + il/ıl/ul/ül (yoki unli bilan tugasa -n/-in).</p>
+                <ul>
+                    <li>Yapmak (Qilmoq) -> Yap<b>ıl</b>dı (Qilindi).</li>
+                    <li>Yazmak (Yozmoq) -> Yaz<b>ıl</b>dı (Yozildi).</li>
+                    <li>Söylemek (Aytmoq) -> Söyle<b>n</b>di (Aytildi).</li>
+                </ul>
+            `,
+            task: "Tarjima qiling: 'Sayt (websitesi) o'tgan yili yaratildi'."
+        },
+        ru: {
+            title: "Урок 17: Страдательный залог (Edilgen Çatı)",
+            content: `
+                <p>Используется, когда исполнитель действия неизвестен или не важен. Суффиксы: <b>-il / -in</b>.</p>
+                <p>Пример: Проект завершен — Proje bitir<b>il</b>di.</p>
+            `,
+            task: "Переведите: 'Дверь была открыта'."
+        },
+        en: {
+            title: "Lesson 17: Passive Voice",
+            content: `
+                <p>Used when the doer of the action is unknown or unimportant. Suffixes: <b>-il / -in</b>.</p>
+                <p>Example: The work is done — İş yap<b>ıl</b>dı.</p>
+            `,
+            task: "Translate: 'The code was written'."
+        }
+    },
+    {
+        // 18-DARS
+        uz: {
+            title: "18-dars: Shart mayli (Şart Kipi -se/-sa)",
+            content: `
+                <p>Agar ma'nosini berish uchun ishlatiladi.</p><br>
+                <p><b>Formula:</b> Fe'l + (zamon) + sa/se + shaxs.</p>
+                <ul>
+                    <li>Yap<b>arsa</b>n (Agar qilsang).</li>
+                    <li>Gid<b>erse</b>m (Agar borsam).</li>
+                    <li>Vaktim olur<b>sa</b>, gelirim (Vaqtim bo'lsa, kelaman).</li>
+                </ul>
+            `,
+            task: "Tarjima qiling: 'Agar yomg'ir yog'sa, uyda qolamiz'."
+        },
+        ru: {
+            title: "Урок 18: Условное наклонение (Şart Kipi)",
+            content: `
+                <p>Означает "Если". Суффиксы: <b>-se / -sa</b>.</p>
+                <p>Пример: Если ты придешь — Gelir<b>sen</b>. Если я сделаю — Yapar<b>sam</b>.</p>
+            `,
+            task: "Переведите: 'Если будет время, я позвоню'."
+        },
+        en: {
+            title: "Lesson 18: Conditional Mood",
+            content: `
+                <p>Expresses "If". Suffixes: <b>-se / -sa</b>.</p>
+                <p>Example: If you want — İster<b>sen</b>. If it rains — Yağmur yağar<b>sa</b>.</p>
+            `,
+            task: "Translate: 'If I have money, I will buy it'."
+        }
+    },
+    {
+        // 19-DARS
+        uz: {
+            title: "19-dars: IT va Kasbiy Turk tili (İş Türkçesi)",
+            content: `
+                <p>Dasturlash va ofis ishlarida kerak bo'ladigan terminlar:</p><br>
+                <ul>
+                    <li><b>Yazılım:</b> Dastur (Software).</li>
+                    <li><b>Geliştirici:</b> Dasturchi (Developer).</li>
+                    <li><b>Sunucu:</b> Server.</li>
+                    <li><b>Arayüz:</b> Interfeys (Frontend/UI).</li>
+                    <li><b>Güncelleme:</b> Yangilanish (Update).</li>
+                    <li><b>Hata / Bug:</b> Xatolik.</li>
+                </ul>
+                <p>Gap: "Arayüz geliştirmesi tamamlandı" (Frontend qismi tugatildi).</p>
+            `,
+            task: "O'z kasbingiz (Frontend) haqida turkcha 3 ta gap yozing."
+        },
+        ru: {
+            title: "Урок 19: IT и Деловой турецкий",
+            content: `
+                <p>Словарь для работы и программирования:</p>
+                <ul>
+                    <li>Yazılım – Программное обеспечение.</li>
+                    <li>Veritabanı – База данных.</li>
+                    <li>Ağ – Сеть (Network).</li>
+                </ul>
+            `,
+            task: "Переведите: 'Сервер сейчас не работает'."
+        },
+        en: {
+            title: "Lesson 19: Professional & IT Turkish",
+            content: `
+                <p>Vocabulary for developers and office environments:</p>
+                <ul>
+                    <li>Yazılım (Software)</li>
+                    <li>Geliştirici (Developer)</li>
+                    <li>Arayüz (Interface/Frontend)</li>
+                </ul>
+            `,
+            task: "Translate: 'The application is being updated'."
+        }
+    },
+    {
+        // 20-DARS
+        uz: {
+            title: "20-dars: Kundalik hayot va Idiomalar (Deyimler)",
+            content: `
+                <p>Turklar kundalik hayotda iboralarni (deyimler) juda ko'p ishlatishadi. Ularni bilish sizni maxalliy aholidek ko'rsatadi.</p><br>
+                <ul>
+                    <li><b>Kolay gelsin:</b> Ishingizga omad/Oson bo'lsin (Ishlayotgan odamga aytiladi).</li>
+                    <li><b>Elinize sağlık:</b> Qo'lingiz dard ko'rmasin (Ovqat qilgan odamga aytiladi).</li>
+                    <li><b>Çok yaşa:</b> Sog' bo'ling (Aksa urgan odamga).</li>
+                    <li><b>Geçmiş olsun:</b> Tezroq tuzalib keting / O'tib ketsin (Kasalga).</li>
+                    <li><b>Kafayı yemek:</b> Aqldan ozmoq / Jinnib bo'lmoq (Majhul ma'noda - 'Çok çalıştım, kafayı yiyeceğim').</li>
+                </ul><br>
+                <p>Tebrikler! Siz turk tilining asosiy kursini tugatdingiz!</p>
+            `,
+            task: "Platforma qatnashchilari uchun turk tilida qisqa tabriknoma yozing."
+        },
+        ru: {
+            title: "Урок 20: Идиомы и Повседневная жизнь",
+            content: `
+                <p>Турецкие идиомы очень важны для общения:</p>
+                <ul>
+                    <li><b>Kolay gelsin:</b> Бог в помощь (Легкой работы).</li>
+                    <li><b>Elinize sağlık:</b> Здоровья вашим рукам (Спасибо за еду).</li>
+                    <li><b>Geçmiş olsun:</b> Выздоравливайте (или сочувствие при проблеме).</li>
+                </ul>
+            `,
+            task: "Поздравьте себя с окончанием курса на турецком."
+        },
+        en: {
+            title: "Lesson 20: Idioms & Daily Expressions",
+            content: `
+                <p>Essential Turkish phrases used every day:</p>
+                <ul>
+                    <li><b>Kolay gelsin:</b> May it be easy for you (Said to someone working).</li>
+                    <li><b>Elinize sağlık:</b> Health to your hands (Said to the cook after a meal).</li>
+                    <li><b>Geçmiş olsun:</b> Get well soon.</li>
+                </ul>
+            `,
+            task: "Write a short 'Thank you' note in Turkish to your instructor."
+        }
+    }
+];
+
+// --- LOGIKA VA DOM ELEMENTLAR ---
+let currentLang = 'uz';
+let currentLessonIndex = 0;
+
+const langSelect = document.getElementById('langSelect');
+if (langSelect) {
+    langSelect.addEventListener('change', (e) => {
+        currentLang = e.target.value;
+        updateUI();
+        selectLesson(currentLessonIndex);
+    });
+}
+
+function updateUI() {
+    const t = uiTranslations[currentLang];
+    
+    const btnPrimary = document.querySelector('.btn-primary');
+    if (btnPrimary) btnPrimary.innerText = t.home;
+    
+    const btnComplete = document.querySelector('.btn-complete');
+    if (btnComplete) btnComplete.innerText = t.complete;
+    
+    const taskHeader = document.querySelector('.task-header span');
+    if (taskHeader) taskHeader.innerText = t.task;
+}
+
+function selectLesson(index) {
+    currentLessonIndex = index;
+    const lesson = courseData[index][currentLang];
+    
+    document.getElementById("lessonTitle").innerText = lesson.title;
+    document.getElementById("lessonContent").innerHTML = lesson.content;
+    document.getElementById("lessonTask").innerText = lesson.task;
+    
+    renderLessons();
+}
+
+function renderLessons() {
+    const list = document.getElementById("lessonList");
+    list.innerHTML = ""; 
+    
+    courseData.forEach((lesson, index) => {
+        const li = document.createElement("li");
+        li.className = `lesson-item ${index === currentLessonIndex ? 'active' : ''}`;
+        
+        const fullTitle = lesson[currentLang].title;
+        const shortTitle = fullTitle.includes(":") ? fullTitle.split(":")[1].trim() : fullTitle;
+        
+        li.innerHTML = `<strong>${index + 1}.</strong> ${shortTitle}`;
+        li.onclick = () => selectLesson(index);
+        list.appendChild(li);
+    });
+}
+
+function markAsDone() {
+    alert(uiTranslations[currentLang].alert);
+    if(currentLessonIndex < courseData.length - 1) {
+        selectLesson(currentLessonIndex + 1);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateUI();
+    renderLessons();
+    selectLesson(0);
+});
+</script>
+</body>
+</html>

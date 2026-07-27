@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'quv Platformasi - Iqtisodiyot</title>
+    <link rel="stylesheet" href="text.css">
+</head>
+<body data-theme="dark">
+    <nav>
+    <div class="nav-links">
+        <a href="kurs.html#kurslar jadvali">Boshqa kurslar</a>
+        <a href="#" class="active">Darslar</a>
+    </div>
+    
+    <div class="nav-actions">
+        <select id="langSelect" class="lang-dropdown">
+            <option value="uz">UZ</option>
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+        </select>
+        <button id="themeToggle" class="btn-outline toggle-btn">☀️</button>
+        <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+    </div>
+</nav>
+
+    <div class="course-container animate-fade-up">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 id="courseName">Ingliz tili Kursi</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%;"></div>
+                </div>
+                
+            </div>
+            <ul class="lesson-list" id="lessonList"></ul>
+        </aside>
+
+        <main class="content-area">
+            <div class="lesson-card">
+                <h1 id="lessonTitle">Mavzu yuklanmoqda...</h1>
+                <div class="glowing-line"></div>
+                
+                <div id="lessonContent" class="theory-section"></div>
+
+                <div class="task-window">
+                    <div class="task-header">
+                        <span>📝 Mustahkamlash uchun topshiriq</span>
+                    </div>
+                    <div id="lessonTask" class="task-body"></div>
+                    <div class="task-footer">
+                        <button class="btn-complete" onclick="markAsDone()">Mavzuni yakunlash</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+// --- TEMANI O'ZGARTIRISH ---
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeToggle.innerText = isDark ? '🌙' : '☀️';
+});
+
+// --- INTERFEYS TARJIMALARI ---
+const uiTranslations = {
+    uz: { home: "Bosh sahifa", complete: "Mavzuni yakunlash", task: "📝 Mustahkamlash uchun topshiriq", alert: "Barakalla! Mavzuni o'zlashtirdingiz." },
+    ru: { home: "Главная", complete: "Завершить тему", task: "📝 Задание для закрепления", alert: "Отлично! Тема успешно освоена." },
+    en: { home: "Home", complete: "Complete Topic", task: "📝 Reinforcement Task", alert: "Well done! Topic mastered successfully." }
+};
+
+// --- BARCHA DARS MA'LUMOTLARI (3 TILDA, 14 TA DARS) ---
+// --- BARCHA DARS MA'LUMOTLARI (3 TILDA, 14 TA DARS) ---
+const courseData = [
+    {
+        // 1-MAVZU
+        uz: {
+            title: "1-dars: To Be fe'li va Shaxsiy olmoshlar",
+            content: `
+                <p>Ingliz tilining asosi <b>"To Be"</b> (bo'lmoq) fe'lidir. Rus yoki o'zbek tilidan farqli o'laroq, ingliz tilida gapda har doim fe'l bo'lishi shart. Agar harakat bo'lmasa, "To Be" ishlatiladi.</p><br>
+                <p><b>Shaxsiy olmoshlar va To Be shakllari:</b></p>
+                <ul>
+                    <li><b>I am</b> (Men ...) — I am a student.</li>
+                    <li><b>You/We/They are</b> (Siz/Biz/Ular ...) — They are developers.</li>
+                    <li><b>He/She/It is</b> (U ...) — She is a teacher.</li>
+                </ul><br>
+                <p><b>Inkor va So'roq:</b> Inkor shaklida "not" qo'shiladi (I am not). So'roqda esa fe'l oldinga chiqadi (Are you?).</p><br>
+                <p><b>Slovar (Lug'at):</b></p>
+                <ul>
+                    <li>Name – Ism</li>
+                    <li>Country – Davlat</li>
+                    <li>Job – Kasb</li>
+                    <li>Happy – Baxtli</li>
+                </ul><br>
+                <p><b>Muhim qoida:</b> Ingliz tilida "I" (men) olmoshi gapning qayerida kelishidan qat'i nazar har doim katta harf bilan yoziladi.</p>
+            `,
+            task: "Gaplarni to'ldiring: I ___ a developer. They ___ happy. ___ she a student?"
+        },
+        ru: {
+            title: "Урок 1: Глагол To Be и личные местоимения",
+            content: `
+                <p>Глагол <b>To Be</b> — это фундамент английского языка. В отличие от русского, где мы можем сказать "Я студент", в английском обязательно нужен глагол-связка: "I <b>am</b> a student".</p><br>
+                <p><b>Формы глагола To Be:</b></p>
+                <ul>
+                    <li><b>I am</b> (Я есть)</li>
+                    <li><b>He/She/It is</b> (Он/Она/Оно есть)</li>
+                    <li><b>You/We/They are</b> (Вы/Мы/Они есть)</li>
+                </ul><br>
+                <p><b>Отрицание и вопрос:</b> Для отрицания добавьте "not" (He is not). Для вопроса поставьте глагол на первое место (Is he?).</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Friend – Друг</li>
+                    <li>Big – Большой</li>
+                    <li>New – Новый</li>
+                    <li>Work – Работа</li>
+                </ul>
+            `,
+            task: "Заполните пропуски: I ___ hungry. We ___ friends. ___ you ready?"
+        },
+        en: {
+            title: "Lesson 1: The Verb 'To Be' and Personal Pronouns",
+            content: `
+                <p>The verb <b>"To Be"</b> is the most important verb in English. It is used to describe states, professions, and identities. Unlike some other languages, English sentences must always have a verb.</p><br>
+                <p><b>Subject Pronouns and To Be:</b></p>
+                <ul>
+                    <li><b>I am:</b> I am at home.</li>
+                    <li><b>He/She/It is:</b> It is a cold day.</li>
+                    <li><b>You/We/They are:</b> You are very kind.</li>
+                </ul><br>
+                <p><b>Negative and Questions:</b> Add "not" for negatives (They are not here). Swap the subject and verb for questions (Is it raining?).</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Hello / Goodbye</li>
+                    <li>Student / Teacher</li>
+                    <li>City / Home</li>
+                    <li>Strong / Weak</li>
+                </ul>
+            `,
+            task: "Complete the sentences: I ___ a coder. They ___ excited. ___ she busy?"
+        }
+    },
+    {
+        // 2-MAVZU
+        uz: {
+            title: "2-dars: Artikllar (A, An, The) va Otlarning ko'pligi",
+            content: `
+                <p>Ingliz tilida otlar oldidan <b>artikllar</b> ishlatiladi. Bu o'zbek tilida mavjud bo'lmagan tushunchadir.</p><br>
+                <p><b>A va An:</b> Noaniq artikllar. Faqat birlikdagi sanaladigan otlar uchun.
+                <ul>
+                    <li><b>A:</b> Undosh bilan boshlansa (A book).</li>
+                    <li><b>An:</b> Unli bilan boshlansa (An apple).</li>
+                </ul></p>
+                <p><b>The:</b> Aniq artikl. Ham birlik, ham ko'plik uchun (The sun, The books).</p><br>
+                <p><b>Ko'plik (Plural):</b> Odatda otlarga <b>"-s"</b> qo'shiladi. 
+                Istisnolar: Man -> Men, Woman -> Women, Child -> Children.</p><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Table – Stol</li>
+                    <li>Pen – Ruchka</li>
+                    <li>University – Universitet</li>
+                    <li>Idea – G'oya</li>
+                </ul>
+            `,
+            task: "Artikllarni qo'ying: ___ orange, ___ car, ___ moon."
+        },
+        ru: {
+            title: "Урок 2: Артикли (A, An, The) и множественное число",
+            content: `
+                <p>Артикли — это слова, которые определяют существительное. В английском языке их использование обязательно в большинстве случаев.</p><br>
+                <p><b>A/An:</b> Неопределенный артикль. Используется, когда мы говорим о чем-то впервые или в общем.</p>
+                <p><b>The:</b> Определенный артикль. Используется, когда и собеседник, и вы понимаете, о каком конкретном предмете идет речь.</p><br>
+                <p><b>Множественное число:</b> Большинство слов получают окончание <b>-s</b> (Dog -> Dogs). Однако есть слова-исключения, которые нужно выучить наизусть.</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Box – Коробка</li>
+                    <li>Key – Ключ</li>
+                    <li>People – Люди</li>
+                    <li>World – Мир</li>
+                </ul>
+            `,
+            task: "Поставьте нужный артикль: ___ umbrella, ___ house, ___ sun."
+        },
+        en: {
+            title: "Lesson 2: Articles (A, An, The) and Plural Nouns",
+            content: `
+                <p>Articles specify nouns. <b>A</b> and <b>An</b> are indefinite articles used for singular, countable nouns. <b>The</b> is the definite article used for specific things.</p><br>
+                <p><b>Rules:</b></p>
+                <ul>
+                    <li>Use <b>An</b> before vowel sounds (a, e, i, o, u).</li>
+                    <li>Use <b>A</b> before consonant sounds.</li>
+                    <li>Use <b>The</b> for unique things or things already mentioned.</li>
+                </ul><br>
+                <p><b>Plurals:</b> Add <b>-s</b> or <b>-es</b> to the end of most nouns. Remember irregulars like Mouse -> Mice and Foot -> Feet.</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Apple / Banana</li>
+                    <li>Boy / Girl</li>
+                    <li>Window / Door</li>
+                    <li>Example / Rule</li>
+                </ul>
+            `,
+            task: "Use a, an, or the: ___ egg, ___ bus, ___ sky."
+        }
+    },
+    {
+        // 3-MAVZU
+        uz: {
+            title: "3-dars: Present Simple (Hozirgi oddiy zamon)",
+            content: `
+                <p><b>Present Simple</b> odat tusiga kirgan, doimiy takrorlanadigan harakatlar uchun ishlatiladi. Masalan: "Men har kuni ishlayman".</p><br>
+                <p><b>Qoida:</b> I/You/We/They uchun fe'l o'zgarmaydi. 
+                He/She/It uchun fe'lga <b>"-s"</b> yoki <b>"-es"</b> qo'shiladi.</p>
+                <ul>
+                    <li>I play. / He play<b>s</b>.</li>
+                    <li>We study. / She studie<b>s</b>.</li>
+                </ul><br>
+                <p><b>So'roq va Inkor:</b> <b>Do</b> va <b>Does</b> yordamchi fe'llari ishlatiladi. Does ishlatilganda asosiy fe'ldagi "-s" tushib qoladi.</p><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Always – Har doim</li>
+                    <li>Never – Hech qachon</li>
+                    <li>Understand – Tushunmoq</li>
+                    <li>Speak – Gapirmoq</li>
+                </ul>
+            `,
+            task: "To'g'ri shaklni tanlang: She (like/likes) coffee. I (don't/doesn't) smoke."
+        },
+        ru: {
+            title: "Урок 3: Present Simple (Настоящее простое время)",
+            content: `
+                <p><b>Present Simple</b> используется для описания привычек, фактов и регулярных действий.</p><br>
+                <p><b>Правило:</b> Если подлежащее He, She или It, к глаголу добавляется окончание <b>-s</b>.</p>
+                <p><b>Вопросы и отрицания:</b> Мы используем вспомогательные глаголы <b>Do</b> (для I, You, We, They) и <b>Does</b> (для He, She, It).</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Usually – Обычно</li>
+                    <li>Every day – Каждый день</li>
+                    <li>Eat – Есть (принимать пищу)</li>
+                    <li>Live – Жить</li>
+                </ul>
+            `,
+            task: "Выберите правильную форму: He (work/works) here. They (don't/doesn't) know."
+        },
+        en: {
+            title: "Lesson 3: Present Simple Tense",
+            content: `
+                <p>We use <b>Present Simple</b> for daily routines, general truths, and habits. It's the most common tense in English.</p><br>
+                <p><b>Grammar:</b> Add <b>-s</b> to the verb only for third-person singular (He, She, It). For other subjects, use the base form.</p><br>
+                <p><b>Helper Verbs:</b> <b>Do</b> and <b>Does</b> are used for questions and negatives. Example: Does she work? No, she doesn't work.</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Habit – Odat</li>
+                    <li>Fact – Fakt</li>
+                    <li>To go – Bormoq</li>
+                    <li>To read – O'qimoq</li>
+                </ul>
+            `,
+            task: "Choose the correct verb: We (watch/watches) TV. He (doesn't/don't) play football."
+        }
+    },
+    {
+        // 4-MAVZU
+        uz: {
+            title: "4-dars: Present Continuous (Hozirgi davomli zamon)",
+            content: `
+                <p><b>Present Continuous</b> aynan hozir, gapirayotgan vaqtingizda sodir bo'layotgan harakatlar uchun ishlatiladi.</p><br>
+                <p><b>Formula:</b> To Be (am/is/are) + Fe'l + <b>-ing</b>.</p>
+                <ul>
+                    <li>I am coding now. (Men hozir kod yozyapman).</li>
+                    <li>They are playing. (Ular o'ynashyapti).</li>
+                </ul><br>
+                <p><b>Kalit so'zlar:</b> Now, at the moment, look!, listen!</p><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Wait – Kutmoq</li>
+                    <li>Listen – Tinglamoq</li>
+                    <li>Coding – Kod yozish</li>
+                    <li>Running – Yugurish</li>
+                </ul>
+            `,
+            task: "Gapni o'giring: 'U (qiz) hozir kitob o'qiyapti'."
+        },
+        ru: {
+            title: "Урок 4: Present Continuous (Настоящее продолженное)",
+            content: `
+                <p>Мы используем <b>Present Continuous</b>, когда говорим о действии, которое происходит прямо сейчас, в данную секунду.</p><br>
+                <p><b>Конструкция:</b> Глагол To Be + смысловой глагол с окончанием <b>-ing</b>.</p><br>
+                <p><b>Примеры:</b> She is dancing. We are learning English. Помните, что глагол "to be" меняется в зависимости от того, кто совершает действие.</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Watch – Смотреть</li>
+                    <li>Sing – Петь</li>
+                    <li>Write – Писать</li>
+                    <li>Now – Сейчас</li>
+                </ul>
+            `,
+            task: "Переведите: 'Они сейчас работают'."
+        },
+        en: {
+            title: "Lesson 4: Present Continuous Tense",
+            content: `
+                <p><b>Present Continuous</b> is used for actions happening right now or around the current period of time.</p><br>
+                <p><b>Structure:</b> Subject + am/is/are + verb-<b>ing</b>.</p><br>
+                <p><b>Usage:</b> Use it when you see things happening. Example: "Look! The bus is coming!" or "I am studying for my exams this week."</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Moment – Lahza</li>
+                    <li>Current – Joriy</li>
+                    <li>To wait – Kutmoq</li>
+                    <li>To sleep – Uxlamoq</li>
+                </ul>
+            `,
+            task: "Translate: 'He is writing code at the moment'."
+        }
+    },
+    {
+        // 5-MAVZU
+        uz: {
+            title: "5-dars: Sifatlar va Taqqoslash (Adjectives & Comparison)",
+            content: `
+                <p>Sifatlar narsalarni tasvirlaydi. Ingliz tilida sifatlarni solishtirishning ikki yo'li bor.</p><br>
+                <p><b>1. Qisqa sifatlar:</b> <b>"-er"</b> qo'shiladi (Fast -> Faster, Small -> Smaller).</p>
+                <p><b>2. Uzun sifatlar:</b> <b>"more"</b> so'zi qo'shiladi (Beautiful -> More beautiful).</p><br>
+                <p><b>Ortirma daraja:</b> Eng ... demoqchi bo'lsak, <b>"-est"</b> yoki <b>"most"</b> ishlatiladi (The fastest, The most expensive).</p><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Expensive – Qimmat</li>
+                    <li>Cheap – Arzon</li>
+                    <li>Better – Yaxshiroq</li>
+                    <li>Worse – Yomonroq</li>
+                </ul>
+            `,
+            task: "Solishtiring: 'iPhone is ___ (expensive) than Samsung'. 'Today is ___ (cold) than yesterday'."
+        },
+        ru: {
+            title: "Урок 5: Прилагательные и степени сравнения",
+            content: `
+                <p>В английском языке есть три степени сравнения прилагательных: положительная, сравнительная и превосходная.</p><br>
+                <p><b>Сравнительная степень:</b>
+                Для коротких слов добавляем <b>-er</b>. Для длинных слов используем слово <b>more</b>.</p><br>
+                <p><b>Превосходная степень:</b>
+                Самый-самый. Используем артикль <b>the</b> и окончание <b>-est</b> или слово <b>most</b>.</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Easy – Легкий</li>
+                    <li>Hard – Тяжелый/Трудный</li>
+                    <li>Important – Важный</li>
+                    <li>Smart – Умный</li>
+                </ul>
+            `,
+            task: "Сравните: 'English is ___ (easy) than Chinese'."
+        },
+        en: {
+            title: "Lesson 5: Adjectives and Comparison",
+            content: `
+                <p>Adjectives describe nouns. To compare two things, we use the <b>Comparative</b> degree. To describe the "top" of a group, we use the <b>Superlative</b> degree.</p><br>
+                <p><b>Key Rules:</b></p>
+                <ul>
+                    <li>Short words: Tall -> Taller -> The Tallest.</li>
+                    <li>Long words: Interesting -> More interesting -> The most interesting.</li>
+                </ul><br>
+                <p><b>Irregular Adjectives:</b> Good -> Better -> The Best. Bad -> Worse -> The Worst.</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Fast / Slow</li>
+                    <li>Hot / Cold</li>
+                    <li>Rich / Poor</li>
+                    <li>Young / Old</li>
+                </ul>
+            `,
+            task: "Complete: 'A plane is ___ (fast) than a car.' 'This is the ___ (good) day!'"
+        }
+    },
+    {
+        // 6-MAVZU
+        uz: {
+            title: "6-dars: Past Simple – O'tgan oddiy zamon",
+            content: `
+                <p><b>Past Simple</b> o'tmishda yakunlangan va aniq vaqti ma'lum bo'lgan harakatlar uchun ishlatiladi. Masalan: "Men kecha kod yozdim".</p><br>
+                <p><b>Fe'l turlari:</b> Ingliz tilida o'tgan zamonda fe'llar ikki guruhga bo'linadi:</p>
+                <ul>
+                    <li><b>To'g'ri fe'llar (Regular):</b> Fe'lga <b>"-ed"</b> qo'shimchasi qo'shiladi (Work -> Worked, Stop -> Stopped).</li>
+                    <li><b>Noto'g'ri fe'llar (Irregular):</b> Maxsus jadval asosida o'zgaradi (Go -> Went, Write -> Wrote, Do -> Did).</li>
+                </ul><br>
+                <p><b>To Be o'tgan zamonda:</b> I/He/She/It uchun <b>Was</b>, You/We/They uchun <b>Were</b> ishlatiladi.</p><br>
+                <p><b>Inkor va So'roq:</b> Har doim <b>"Did"</b> yordamchi fe'li ishlatiladi. Muhim: "Did" kelgan gapda fe'l o'zining asl shakliga qaytadi.</p><br>
+                <p><b>Slovar (Lug'at):</b></p>
+                <ul>
+                    <li>Yesterday – Kecha</li>
+                    <li>Last week – O'tgan hafta</li>
+                    <li>Two days ago – Ikki kun oldin</li>
+                    <li>Finish – Tugatmoq</li>
+                </ul>
+            `,
+            task: "Gaplarni o'tgan zamonga o'giring: 'I (see) a movie yesterday'. 'She (not/work) last Sunday'."
+        },
+        ru: {
+            title: "Урок 6: Past Simple – Прошедшее простое время",
+            content: `
+                <p><b>Past Simple</b> используется для описания действий, которые завершились в прошлом и не связаны с настоящим.</p><br>
+                <p><b>Правильные и неправильные глаголы:</b></p>
+                <ul>
+                    <li>К правильным добавляем окончание <b>-ed</b>.</li>
+                    <li>Неправильные глаголы имеют свои формы (V2), которые нужно учить (Buy -> Bought, See -> Saw).</li>
+                </ul><br>
+                <p><b>Отрицание и вопрос:</b> Используется вспомогательный глагол <b>Did</b>. Пример: <i>Did you write? No, I did not write.</i> Заметьте, что основной глагол возвращается в начальную форму.</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Go – Went (Идти)</li>
+                    <li>Have – Had (Иметь)</li>
+                    <li>Found – Нашел</li>
+                    <li>Ago – Назад (тому назад)</li>
+                </ul>
+            `,
+            task: "Поставьте глагол в форму Past Simple: 'I (buy) a new laptop yesterday'."
+        },
+        en: {
+            title: "Lesson 6: Past Simple Tense",
+            content: `
+                <p>The <b>Past Simple</b> is used for actions that started and finished in the past. It often goes with time expressions like "last night" or "in 2020".</p><br>
+                <p><b>Structure:</b></p>
+                <ul>
+                    <li>Regular: Verb + <b>-ed</b> (He played).</li>
+                    <li>Irregular: Unique forms (She went).</li>
+                </ul><br>
+                <p><b>Negative & Questions:</b> Use <b>Did</b> + Subject + Verb (base form). Example: "Did they arrive?" "We didn't see them."</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Suddenly – To'satdan</li>
+                    <li>Ancient – Qadimiy</li>
+                    <li>History – Tarix</li>
+                    <li>Decided – Qaror qildi</li>
+                </ul>
+            `,
+            task: "Translate: 'We worked late last night'. 'Did you eat breakfast?'"
+        }
+    },
+    {
+        // 7-MAVZU
+        uz: {
+            title: "7-dars: Kelasi zamon – Will va Going to",
+            content: `
+                <p>Ingliz tilida kelajakni ifodalashning ikki asosiy usuli bor. Ularning farqi juda muhim.</p><br>
+                <p><b>1. Will:</b> Tasodifiy, shu lahzada qabul qilingan qarorlar yoki bashoratlar uchun.
+                <ul>
+                    <li>I will help you. (Men senga yordam beraman - hozir qaror qildim).</li>
+                </ul></p>
+                <p><b>2. Be going to:</b> Oldindan rejalashtirilgan ishlar uchun.
+                <ul>
+                    <li>I am going to build a website. (Men veb-sayt qurmoqchiman - rejam bor).</li>
+                </ul></p><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Maybe – Balki</li>
+                    <li>Probably – Ehtimol</li>
+                    <li>Plan – Reja</li>
+                    <li>Future – Kelajak</li>
+                </ul>
+            `,
+            task: "Will yoki Going to qo'ying: 'Look at the clouds! It (is going to / will) rain'."
+        },
+        ru: {
+            title: "Урок 7: Будущее время – Will vs Going to",
+            content: `
+                <p>Будущее время в английском выражается по-разному в зависимости от того, насколько действие запланировано.</p><br>
+                <p><b>Will:</b> Спонтанные решения и обещания. <i>(I'll call you back).</i></p>
+                <p><b>To be going to:</b> Планы и намерения, а также очевидные события. <i>(I am going to visit my doctor).</i></p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Promise – Обещать</li>
+                    <li>Decision – Решение</li>
+                    <li>Intention – Намерение</li>
+                    <li>Hope – Надежда</li>
+                </ul>
+            `,
+            task: "Выберите: 'I think it (will / is going to) be a sunny day'."
+        },
+        en: {
+            title: "Lesson 7: Expressing the Future",
+            content: `
+                <p>We use <b>Will</b> for spontaneous decisions, predictions, and promises. We use <b>Be going to</b> for prior plans and intentions.</p><br>
+                <p><b>Structure:</b></p>
+                <ul>
+                    <li>Subject + will + verb.</li>
+                    <li>Subject + am/is/are + going to + verb.</li>
+                </ul><br>
+                <p><b>Pro Tip:</b> "Will" is more formal for predictions, while "Going to" is used when we see physical evidence (like dark clouds before rain).</p>
+            `,
+            task: "Complete: 'I ___ (travel) to Japan next summer' (planned)."
+        }
+    },
+    {
+        // 8-MAVZU
+        uz: {
+            title: "8-dars: Modal fe'llar – Can, Must, Should",
+            content: `
+                <p>Modal fe'llar asosiy fe'lga qo'shimcha ma'no (imkoniyat, majburiyat, maslahat) beradi.</p><br>
+                <ul>
+                    <li><b>Can:</b> Qobiliyat (I can code in JavaScript).</li>
+                    <li><b>Must:</b> Qat'iy majburiyat (You must wear a mask).</li>
+                    <li><b>Should:</b> Maslahat (You should rest more).</li>
+                </ul><br>
+                <p><b>Qoida:</b> Modal fe'llardan keyin "to" yuklamasi ishlatilmaydi va fe'l o'zgarmaydi.</p><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Ability – Qobiliyat</li>
+                    <li>Advice – Maslahat</li>
+                    <li>Obligation – Majburiyat</li>
+                    <li>Permission – Ruxsat</li>
+                </ul>
+            `,
+            task: "Tarjima qiling: 'Men inglizcha gapira olaman'. 'Sen ko'proq o'qishing kerak'."
+        },
+        ru: {
+            title: "Урок 8: Модальные глаголы – Can, Must, Should",
+            content: `
+                <p>Модальные глаголы не описывают действие, а показывают отношение говорящего к нему.</p><br>
+                <ul>
+                    <li><b>Can:</b> Физическая или умственная возможность.</li>
+                    <li><b>Must:</b> Обязанность или строгий приказ.</li>
+                    <li><b>Should:</b> Совет или рекомендация.</li>
+                </ul><br>
+                <p><b>Грамматика:</b> После них всегда идет глагол без частицы "to" (исключение — have to).</p>
+            `,
+            task: "Переведите: 'Ты должен учиться'. 'Я могу помочь тебе'."
+        },
+        en: {
+            title: "Lesson 8: Modal Verbs",
+            content: `
+                <p>Modal verbs like <b>Can, Must,</b> and <b>Should</b> express modality (likelihood, ability, permission, request, capacity, suggestions, order, and obligation).</p><br>
+                <p><b>Forms:</b></p>
+                <ul>
+                    <li>Can (Ability/Permission)</li>
+                    <li>Must (Strong obligation)</li>
+                    <li>Should (Giving advice)</li>
+                    <li>May/Might (Possibility)</li>
+                </ul>
+            `,
+            task: "Complete: 'You ___ (should/must) see a doctor if you feel sick' (advice)."
+        }
+    },
+    {
+        // 9-MAVZU
+        uz: {
+            title: "9-dars: Present Perfect – Natija zamoni",
+            content: `
+                <p><b>Present Perfect</b> o'tmishda sodir bo'lgan, lekin hozirgi vaqt bilan natijasi bog'liq bo'lgan harakatlar uchun ishlatiladi.</p><br>
+                <p><b>Formula:</b> Have / Has + Fe'l (3-shakl / -ed).</p>
+                <ul>
+                    <li>I <b>have lost</b> my keys. (Kalitlarimni yo'qotib qo'ydim - natija: menda hozir kalit yo'q).</li>
+                    <li>She <b>has finished</b> the task. (U vazifani tugatdi).</li>
+                </ul><br>
+                <p><b>Kalit so'zlar:</b> Just, already, yet, never, ever.</p>
+            `,
+            task: "Gapni to'ldiring: 'I ___ (live) in Tashkent for 3 years'."
+        },
+        ru: {
+            title: "Урок 9: Present Perfect – Настоящее совершенное",
+            content: `
+                <p><b>Present Perfect</b> — это мост между прошлым и настоящим. Нам важен <b>результат</b>, а не когда именно произошло действие.</p><br>
+                <p><b>Схема:</b> Have / Has + V3 (третья колонка глаголов).</p><br>
+                <p><b>Примеры:</b> <i>I have seen this movie</i> (Я видел этот фильм — я знаю сюжет). <i>Have you ever been to London?</i></p>
+            `,
+            task: "Поставьте глагол: 'She ___ (just/arrive) home'."
+        },
+        en: {
+            title: "Lesson 9: Present Perfect Tense",
+            content: `
+                <p>The <b>Present Perfect</b> connects the past to the present. We use it when the exact time of the action is not important, but the result is.</p><br>
+                <p><b>Structure:</b> Subject + have/has + Past Participle (V3).</p><br>
+                <p><b>Keywords:</b> For, Since, Ever, Never, Already, Yet.</p>
+            `,
+            task: "Complete: 'They ___ (not/start) the project yet'."
+        }
+    },
+    {
+        // 10-MAVZU
+        uz: {
+            title: "10-dars: Prepositions of Time and Place (In, On, At)",
+            content: `
+                <p>Ingliz tilida <b>In, On, At</b> predloglari ham vaqt, ham joy uchun ishlatiladi. Ularni to'g'ri ishlatish nutqingizni tabiiy qiladi.</p><br>
+                <p><b>Vaqt uchun (Time):</b></p>
+                <ul>
+                    <li><b>At:</b> Aniq vaqtlar (At 5 o'clock, at midnight).</li>
+                    <li><b>On:</b> Kunlar va sanalar (On Monday, on April 25).</li>
+                    <li><b>In:</b> Oylar, yillar, fasllar (In 2026, in summer, in May).</li>
+                </ul><br>
+                <p><b>Joy uchun (Place):</b></p>
+                <ul>
+                    <li><b>At:</b> Aniq nuqta (At the bus stop, at the entrance).</li>
+                    <li><b>On:</b> Yuza qismida (On the table, on the wall).</li>
+                    <li><b>In:</b> Ichida yoki chegaralangan hududda (In Tashkent, in the box).</li>
+                </ul><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Corner – Burchak</li>
+                    <li>Weekend – Dam olish kunlari</li>
+                    <li>Schedule – Jadval</li>
+                    <li>Location – Manzil/Joylashuv</li>
+                </ul>
+            `,
+            task: "Predloglarni qo'ying: ___ night, ___ the morning, ___ Tuesday, ___ the floor."
+        },
+        ru: {
+            title: "Урок 10: Предлоги времени и места (In, On, At)",
+            content: `
+                <p>Предлоги <b>In, On, At</b> — самые частотные в английском языке. Основное правило: от общего к частному.</p><br>
+                <p><b>Для времени:</b> <i>In</i> (века, годы, месяцы), <i>On</i> (дни недели, даты), <i>At</i> (точное время).</p>
+                <p><b>Для места:</b> <i>In</i> (внутри чего-то), <i>On</i> (на поверхности), <i>At</i> (в конкретной точке).</p>
+            `,
+            task: "Вставьте предлоги: ___ 2026, ___ the bus station, ___ Monday."
+        },
+        en: {
+            title: "Lesson 10: Prepositions of Time and Place",
+            content: `
+                <p><b>In, On, At</b> are versatile prepositions used to describe when and where things happen.</p><br>
+                <p><b>Golden Rule:</b></p>
+                <ul>
+                    <li><b>IN:</b> Big (Countries, Years, Months).</li>
+                    <li><b>ON:</b> Specific (Days, Surfaces, Streets).</li>
+                    <li><b>AT:</b> Very specific (Precise time, Specific points).</li>
+                </ul>
+            `,
+            task: "Complete: ___ the airport, ___ the afternoon, ___ noon."
+        }
+    },
+    {
+        // 11-MAVZU
+        uz: {
+            title: "11-dars: Possessive Adjectives and Pronouns (Mening, unikilar...)",
+            content: `
+                <p>Egalik shakllari narsaning kimga tegishli ekanini bildiradi.</p><br>
+                <p><b>Egalik sifatlari (Ot bilan keladi):</b> My, Your, His, Her, Its, Our, Their. <br><i>Misol: This is <b>my</b> laptop.</i></p>
+                <p><b>Egalik olmoshlari (Yolg'iz keladi):</b> Mine, Yours, His, Hers, Ours, Theirs. <br><i>Misol: This laptop is <b>mine</b>.</i></p><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Own – Shaxsiy/O'ziniki</li>
+                    <li>Belong – Tegishli bo'lmoq</li>
+                    <li>Owner – Egasi</li>
+                    <li>Whose? – Kimniki?</li>
+                </ul>
+            `,
+            task: "To'g'ri shaklni qo'ying: 'It's not your phone, it's (my/mine)'."
+        },
+        ru: {
+            title: "Урок 11: Притяжательные местоимения и прилагательные",
+            content: `
+                <p>Мы используем <b>My, Your, His</b> и т.д., когда после них идет существительное. Если существительного нет, используем <b>Mine, Yours, His</b>.</p>
+            `,
+            task: "Выберите: 'Is this your car?' 'No, it is (her/hers)'."
+        },
+        en: {
+            title: "Lesson 11: Possessives",
+            content: `
+                <p>Possessive adjectives (my, your) come before nouns. Possessive pronouns (mine, yours) replace nouns.</p><br>
+                <p><b>Example:</b> That is <b>her</b> idea. That idea is <b>hers</b>.</p>
+            `,
+            task: "Fill in: 'I like ___ (your/yours) style'."
+        }
+    },
+    {
+        // 12-MAVZU
+        uz: {
+            title: "12-dars: Quantifiers (Much, Many, Some, Any, A lot of)",
+            content: `
+                <p>Narsaning miqdorini bildirish uchun ishlatiladi. Bu yerda <b>sanaladigan</b> va <b>sanalmaydigan</b> otlar farqi muhim.</p><br>
+                <ul>
+                    <li><b>Many / A few:</b> Sanaladigan otlar uchun (Many books, a few friends).</li>
+                    <li><b>Much / A little:</b> Sanalmaydigan otlar uchun (Much water, a little time).</li>
+                    <li><b>Some:</b> Darak gaplarda.</li>
+                    <li><b>Any:</b> Inkor va so'roq gaplarda.</li>
+                    <li><b>A lot of:</b> Hammasi uchun (Universal).</li>
+                </ul><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Countable – Sanaladigan</li>
+                    <li>Uncountable – Sanalmaydigan</li>
+                    <li>Enough – Yetarli</li>
+                    <li>Money – Pul (Sanalmaydigan ot!)</li>
+                </ul>
+            `,
+            task: "Tanlang: 'I have (many/much) work to do'. 'Do you have (some/any) milk?'"
+        },
+        ru: {
+            title: "Урок 12: Количественные слова (Quantifiers)",
+            content: `
+                <p>Важно различать исчисляемые (книги) и неисчисляемые (вода, время, деньги) существительные.</p>
+            `,
+            task: "Вставьте: 'How (many/much) sugar do you want?'"
+        },
+        en: {
+            title: "Lesson 12: Quantifiers",
+            content: `
+                <p><b>Many</b> and <b>Much</b> are often used in negative and question sentences. <b>A lot of</b> is preferred in positive sentences.</p>
+            `,
+            task: "Complete: 'There isn't ___ (some/any) salt left'."
+        }
+    },
+    {
+        // 13-MAVZU
+        uz: {
+            title: "13-dars: Passive Voice (Majhul nisbat)",
+            content: `
+                <p><b>Passive Voice</b>da harakatni kim bajargani emas, balki harakatning o'zi muhimroq bo'ladi. Masalan: "Uy qurildi" (Kim qurgani muhim emas).</p><br>
+                <p><b>Formula:</b> To Be + V3 (Fe'lning 3-shakli).</p>
+                <ul>
+                    <li>The code <b>is written</b>. (Kod yozilgan).</li>
+                    <li>The website <b>was created</b> in 2025. (Sayt 2025-yilda yaratilgan).</li>
+                </ul><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Deliver – Yetkazib bermoq</li>
+                    <li>Build – Qurmoq</li>
+                    <li>Destroy – Vayron qilmoq</li>
+                    <li>Discover – Kashf qilmoq</li>
+                </ul>
+            `,
+            task: "Passivga o'tkazing: 'They built this house' -> 'This house ___'."
+        },
+        ru: {
+            title: "Урок 13: Страдательный залог (Passive Voice)",
+            content: `
+                <p>Мы используем пассив, когда исполнитель действия неизвестен или не важен.</p>
+            `,
+            task: "Переведите: 'Это приложение было создано в Узбекистане'."
+        },
+        en: {
+            title: "Lesson 13: Passive Voice",
+            content: `
+                <p><b>Structure:</b> Subject + be + past participle. We use 'by' to mention the doer if needed (e.g., 'written by me').</p>
+            `,
+            task: "Change to passive: 'Leonardo da Vinci painted the Mona Lisa'."
+        }
+    },
+    {
+        // 14-MAVZU
+        uz: {
+            title: "14-dars: Zero and First Conditional (Haqiqiy shartlar)",
+            content: `
+                <p><b>Zero Conditional:</b> Doimiy haqiqatlar (Fizika, qonuniyatlar). <br>Formula: If + Present Simple, Present Simple. <br><i>If you heat water, it boils.</i></p>
+                <p><b>First Conditional:</b> Kelajakdagi real ehtimollar. <br>Formula: If + Present Simple, Will + Verb. <br><i>If it rains tomorrow, I will stay home.</i></p><br>
+                <p><b>Muhim:</b> "If" bor qismda hech qachon "will" ishlatilmaydi.</p>
+            `,
+            task: "Tugallang: 'If I study hard, I ___ (pass) the exam'."
+        },
+        ru: {
+            title: "Урок 14: Условные предложения (0 и 1 тип)",
+            content: `
+                <p><b>Zero Conditional:</b> Факты. <b>First Conditional:</b> Реальное будущее.</p>
+            `,
+            task: "Переведите: 'Если я найду твой ключ, я тебе позвоню'."
+        },
+        en: {
+            title: "Lesson 14: Zero and First Conditionals",
+            content: `
+                <p>Use <b>Type 0</b> for scientific facts. Use <b>Type 1</b> for things that are likely to happen in the future under certain conditions.</p>
+            `,
+            task: "Complete: 'If you ___ (not/hurry), you will be late'."
+        }
+    },
+    {
+        // 15-MAVZU
+        uz: {
+            title: "15-dars: Second Conditional (Tasavvuriy shartlar)",
+            content: `
+                <p><b>Second Conditional</b> hozirgi vaqt uchun imkonsiz yoki amalga oshishi qiyin bo'lgan tasavvurlarni bildiradi. "Agar bo'lganida edi..." ma'nosida.</p><br>
+                <p><b>Formula:</b> If + Past Simple, Would + Verb.</p>
+                <ul>
+                    <li>If I <b>won</b> the lottery, I <b>would buy</b> a Tesla. (Agar yutsam edi, sotib olardim - lekin yutganim yo'q).</li>
+                    <li>If I <b>were</b> you, I would study more. (Sizning o'rningizda bo'lganimda...).</li>
+                </ul>
+            `,
+            task: "Tarjima qiling: 'Agar mening ko'p pulim bo'lsa, dunyo bo'ylab sayohat qilardim'."
+        },
+        ru: {
+            title: "Урок 15: Второй тип условных предложений",
+            content: `
+                <p>Используется для нереальных ситуаций в настоящем или будущем. Мечты и предположения.</p>
+            `,
+            task: "Переведите: 'Если бы я был богат, я бы не работал'."
+        },
+        en: {
+            title: "Lesson 15: Second Conditional",
+            content: `
+                <p>Structure: If + Past Simple, would + infinitive. Note: In formal English, we use 'were' for all subjects (If I were, If he were).</p>
+            `,
+            task: "Complete: 'If she ___ (have) wings, she would fly'."
+        }
+    },
+    {
+        // 16-MAVZU
+        uz: {
+            title: "16-dars: Reported Speech (O'zgalar gapi)",
+            content: `
+                <p>Birovning gapini boshqaga yetkazishda zamonlar bir pog'ona orqaga suriladi (Backshift).</p><br>
+                <ul>
+                    <li>Am/Is/Are -> Was/Were</li>
+                    <li>Present Simple -> Past Simple</li>
+                    <li>Will -> Would</li>
+                    <li>Can -> Could</li>
+                </ul><br>
+                <p><b>Misol:</b> "I am happy" -> He said that he <b>was</b> happy.</p>
+            `,
+            task: "O'giring: She said: 'I will call you' -> She said that she ___."
+        },
+        ru: {
+            title: "Урок 16: Косвенная речь (Reported Speech)",
+            content: `
+                <p>При передаче чужих слов мы "сдвигаем" время назад.</p>
+            `,
+            task: "Переведите: 'Он сказал, что он занят'."
+        },
+        en: {
+            title: "Lesson 16: Reported Speech",
+            content: `
+                <p>When reporting what someone said, we usually change the tense to the past. "I can help" becomes "He said he could help".</p>
+            `,
+            task: "Rewrite: 'I live in Paris' -> He said that he ___ in Paris."
+        }
+    },
+    {
+        // 17-MAVZU
+        uz: {
+            title: "17-dars: Relative Clauses (Who, Which, That, Whose)",
+            content: `
+                <p>Gaplarni bir-biriga bog'lash va qo'shimcha ma'lumot berish uchun ishlatiladi.</p><br>
+                <ul>
+                    <li><b>Who:</b> Odamlar uchun (The man who lives next door).</li>
+                    <li><b>Which:</b> Narsalar va hayvonlar uchun (The book which I bought).</li>
+                    <li><b>That:</b> Har ikkalasi uchun ham bo'laveradi.</li>
+                    <li><b>Whose:</b> Egalik (The girl whose father is a doctor).</li>
+                </ul>
+            `,
+            task: "Bog'lovchini qo'ying: 'This is the laptop ___ I want to buy'."
+        },
+        ru: {
+            title: "Урок 17: Относительные местоимения",
+            content: `
+                <p>Эти слова помогают объединить два предложения в одно сложное.</p>
+            `,
+            task: "Вставьте who или which: 'The boy ___ is playing football is my brother'."
+        },
+        en: {
+            title: "Lesson 17: Relative Clauses",
+            content: `
+                <p>Use <b>Who</b> for people and <b>Which</b> for things. <b>That</b> is common in everyday speech for both.</p>
+            `,
+            task: "Fill in: 'The house ___ stands on the hill is very old'."
+        }
+    },
+    {
+        // 18-MAVZU
+        uz: {
+            title: "18-dars: Phrasal Verbs (Iborali fe'llar)",
+            content: `
+                <p>Fe'l + Predlog birikib, butunlay yangi ma'no anglatadi. Bularni yodlash shart.</p><br>
+                <ul>
+                    <li><b>Give up:</b> Taslim bo'lmoq / To'xtatmoq.</li>
+                    <li><b>Look for:</b> Qidirmoq.</li>
+                    <li><b>Turn on/off:</b> Yoqmoq/O'chirmoq.</li>
+                    <li><b>Break down:</b> Buzilib qolmoq (Mashina).</li>
+                    <li><b>Run out of:</b> Tugab qolmoq (I run out of money).</li>
+                </ul>
+            `,
+            task: "Gapni to'ldiring: 'Please ___ (yoqing) the light'. 'I am ___ (qidiryapman) my keys'."
+        },
+        ru: {
+            title: "Урок 18: Фразовые глаголы",
+            content: `
+                <p>Фразовые глаголы — это сочетание глагола и предлога, которое меняет смысл слова.</p>
+            `,
+            task: "Переведите: 'Никогда не сдавайся' (Give up)."
+        },
+        en: {
+            title: "Lesson 18: Phrasal Verbs",
+            content: `
+                <p>Phrasal verbs are essential for understanding native speakers. Common ones: <i>Pick up, Find out, Go on, Set up.</i></p>
+            `,
+            task: "Complete: 'My car ___ (broke down) on the way to work'."
+        }
+    },
+    {
+        // 19-MAVZU
+        uz: {
+            title: "19-dars: IT English and Professional Vocabulary",
+            content: `
+                <p>Frontend dasturchi sifatida sizga kerak bo'ladigan asosiy professional terminlar:</p><br>
+                <ul>
+                    <li><b>Maintenance:</b> Texnik xizmat ko'rsatish/qo'llab-quvvatlash.</li>
+                    <li><b>Deployment:</b> Loyihani ishga tushirish (productionga).</li>
+                    <li><b>Performance:</b> Ish samaradorligi (tezligi).</li>
+                    <li><b>Compatibility:</b> Mos keluvchanlik (brauzerlararo).</li>
+                    <li><b>Deadline:</b> Yakuniy muddat.</li>
+                </ul><br>
+                <p><b>Iboralar:</b> "Let's jump into a meeting" (Keling, majlisni boshlaymiz), "Can you review my code?" (Kodimni tekshira olasizmi?).</p>
+            `,
+            task: "Tarjima qiling: 'Loyihaning muddati (deadline) ertaga'."
+        },
+        ru: {
+            title: "Урок 19: Английский для IT и работы",
+            content: `
+                <p>Словарь для разработчиков и офисной среды.</p>
+            `,
+            task: "Переведите: 'Нам нужно исправить этот баг (bug) до дедлайна'."
+        },
+        en: {
+            title: "Lesson 19: Professional & IT English",
+            content: `
+                <p>Focus on terms like: <i>Scalability, User Interface, Backend, Frontend, Troubleshooting, and Version Control.</i></p>
+            `,
+            task: "Translate: 'The website is responsive on mobile devices'."
+        }
+    },
+    {
+        // 20-MAVZU
+        uz: {
+            title: "20-dars: Idioms and Final Review",
+            content: `
+                <p>Idiomalar – so'zma-so'z tarjima qilinmaydigan ko'chma ma'noli iboralar. Ularni ishlatish sizni "pro" qilib ko'rsatadi.</p><br>
+                <ul>
+                    <li><b>Piece of cake:</b> Juda oson (Xamir uchidan patir).</li>
+                    <li><b>Break a leg:</b> Omad tilayman!</li>
+                    <li><b>Under the weather:</b> O'zini yomon his qilmoq (kasalroq).</li>
+                    <li><b>Break the ice:</b> Muzni eritmoq (Suhbatni boshlash).</li>
+                </ul><br>
+                <p><b>Xulosa:</b> 20 ta dars davomida siz asosiy grammatika, zamonlar va professional lug'atni o'rgandingiz. Endi asosiy e'tiborni eshitish (Listening) va gapirishga (Speaking) qarating!</p>
+            `,
+            task: "O'zingizning ingliz tili o'rganish tajribangiz haqida 10 ta gapdan iborat insho yozing."
+        },
+        ru: {
+            title: "Урок 20: Идиомы и финальный обзор",
+            content: `
+                <p>Идиомы делают вашу речь богаче. Поздравляем, вы завершили курс!</p>
+            `,
+            task: "Напишите небольшое эссе о том, что было самым трудным в изучении языка."
+        },
+        en: {
+            title: "Lesson 20: Idioms and Conclusion",
+            content: `
+                <p>Idioms are the "cherry on top" of your language skills. Examples: <i>Cost an arm and a leg</i> (very expensive), <i>Better late than never.</i></p>
+            `,
+            task: "Final challenge: Record a 1-minute video introducing yourself in English."
+        }
+    }
+];
+
+
+
+// --- LOGIKA VA DOM ELEMENTLAR ---
+let currentLang = 'uz';
+let currentLessonIndex = 0;
+
+const langSelect = document.getElementById('langSelect');
+if (langSelect) {
+    langSelect.addEventListener('change', (e) => {
+        currentLang = e.target.value;
+        updateUI();
+        selectLesson(currentLessonIndex);
+    });
+}
+
+function updateUI() {
+    const t = uiTranslations[currentLang];
+    
+    const btnPrimary = document.querySelector('.btn-primary');
+    if (btnPrimary) btnPrimary.innerText = t.home;
+    
+    const btnComplete = document.querySelector('.btn-complete');
+    if (btnComplete) btnComplete.innerText = t.complete;
+    
+    const taskHeader = document.querySelector('.task-header span');
+    if (taskHeader) taskHeader.innerText = t.task;
+}
+
+function selectLesson(index) {
+    currentLessonIndex = index;
+    const lesson = courseData[index][currentLang];
+    
+    document.getElementById("lessonTitle").innerText = lesson.title;
+    document.getElementById("lessonContent").innerHTML = lesson.content;
+    document.getElementById("lessonTask").innerText = lesson.task;
+    
+    renderLessons();
+}
+
+function renderLessons() {
+    const list = document.getElementById("lessonList");
+    list.innerHTML = ""; 
+    
+    courseData.forEach((lesson, index) => {
+        const li = document.createElement("li");
+        li.className = `lesson-item ${index === currentLessonIndex ? 'active' : ''}`;
+        
+        const fullTitle = lesson[currentLang].title;
+        const shortTitle = fullTitle.includes(":") ? fullTitle.split(":")[1].trim() : fullTitle;
+        
+        li.innerHTML = `<strong>${index + 1}.</strong> ${shortTitle}`;
+        li.onclick = () => selectLesson(index);
+        list.appendChild(li);
+    });
+}
+
+function markAsDone() {
+    alert(uiTranslations[currentLang].alert);
+    if(currentLessonIndex < courseData.length - 1) {
+        selectLesson(currentLessonIndex + 1);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateUI();
+    renderLessons();
+    selectLesson(0);
+});
+</script>
+</body>
+</html>

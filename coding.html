@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Full Course | Interactive Platform</title>
+    <link rel="stylesheet" href="text.css">
+    <!-- Highlight.js for code formatting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+    <nav>
+            <div class="nav-links">
+        <a href="kurs.html#kurslar jadvali">Boshqa kurslar</a>
+        <a href="#" class="active">Darslar</a>
+    </div>
+        <div class="nav-links">
+            <a href="#" class="active" id="nav-logo">HTML Course</a>
+        </div>
+        <div style="display: flex; align-items: center;">
+            <select id="lang-select" class="lang-dropdown">
+                <option value="uz">O'zbekcha</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+            <button class="btn-outline" id="theme-toggle" title="Toggle Theme">🌙</button>
+            <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+        </div>
+    </nav>
+
+    <div class="course-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3 id="sidebar-title">Darslar ro'yxati</h3>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-indicator" style="width: 0%;"></div>
+                </div>
+                <small id="progress-text">0 / 12 Bajarildi</small>
+            </div>
+            <ul class="lesson-list" id="lesson-list">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </ul>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+            <div class="lesson-card animate-fade-up">
+                <h2 id="lesson-title">Dars Yuklanmoqda...</h2>
+                <div class="glowing-line"></div>
+                
+                <div class="theory-section" id="lesson-theory">
+                    <!-- Dars matni shu yerga chiqadi -->
+                </div>
+
+                <div class="task-window">
+                    <div class="task-header" id="task-header-title">⚡ Amaliy topshiriq</div>
+                    <div class="task-body" id="lesson-task">
+                        <!-- Topshiriq chiqadi -->
+                    </div>
+                    <div class="task-footer">
+                        <button class="btn-complete" id="btn-complete">Tugatdim ✔</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>// 12 ta darslik bo'yicha to'liq va kengaytirilgan baza (UZ, RU, EN)
+const lessonsData = [
+    {
+        id: 1,
+        title: {
+            uz: "1. HTMLga kirish va Asosiy Kirish",
+            ru: "1. Введение в HTML и Базовая Структура",
+            en: "1. Introduction to HTML & Basic Structure"
+        },
+        theory: {
+            uz: `<p><strong>HTML (HyperText Markup Language)</strong> — bu veb-sahifalarning strukturasi (skeleti)ni yaratish uchun mo'ljallangan standart belgilash tilidir. U dasturlash tili emas, balki teglar orqali brauzerga sahifada nima ko'rinishi kerakligini aytib beruvchi vositadir.</p>
+                <p>Har qanday standart HTML hujjat quyidagi asosiy teglardan tashkil topadi:</p>
+                <ul>
+                    <li><code>&lt;!DOCTYPE html&gt;</code> — brauzerga ushbu hujjat HTML5 standartida yozilganini bildiradi.</li>
+                    <li><code>&lt;html&gt;</code> — butun kodni o'z ichiga oluvchi ildiz (root) teg.</li>
+                    <li><code>&lt;head&gt;</code> — sahifa haqidagi texnik ma'lumotlar (sarlavha, kodirovka, CSS ulanmalari) joylashadigan qism.</li>
+                    <li><code>&lt;body&gt;</code> — sahifada foydalanuvchiga ko'rinadigan barcha asosiy kontent joylashadigan qism.</li>
+                </ul>
+                <h3>HTML Fayl strukturasi:</h3>
+                <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Mening birinchi sahifam&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Salom Dunyo!&lt;/h1&gt;
+    &lt;p&gt;Bu mening birinchi web sahifam.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>`,
+            ru: `<p><strong>HTML (HyperText Markup Language)</strong> — это стандартный язык разметки, используемый для создания структуры веб-страниц. HTML не является языком программирования, он сообщает браузеру, как отображать контент с помощью тегов.</p>
+                <p>Любой документ HTML состоит из базовых компонентов:</p>
+                <ul>
+                    <li><code>&lt;!DOCTYPE html&gt;</code> — указывает браузеру на версию HTML (HTML5).</li>
+                    <li><code>&lt;html&gt;</code> — корневой элемент страницы.</li>
+                    <li><code>&lt;head&gt;</code> — содержит метаданные о документе (кодировка, заголовок, стили).</li>
+                    <li><code>&lt;body&gt;</code> — содержит весь видимый контент страницы.</li>
+                </ul>
+                <h3>Базовая структура HTML:</h3>
+                <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Моя первая страница&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Привет, мир!&lt;/h1&gt;
+    &lt;p&gt;Это моя первая веб-страница.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>`,
+            en: `<p><strong>HTML (HyperText Markup Language)</strong> is the standard markup language used to structure web pages. HTML uses elements (tags) to instruct the browser on how to structure and display web content.</p>
+                <p>Every HTML document relies on a foundational structure:</p>
+                <ul>
+                    <li><code>&lt;!DOCTYPE html&gt;</code> — defines the document type as HTML5.</li>
+                    <li><code>&lt;html&gt;</code> — the root element of the HTML page.</li>
+                    <li><code>&lt;head&gt;</code> — contains meta-information, links, and the page title.</li>
+                    <li><code>&lt;body&gt;</code> — contains the visible document structure and content.</li>
+                </ul>
+                <h3>Basic HTML Structure:</h3>
+                <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+    &lt;p&gt;This is my very first webpage.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>`
+        },
+        task: {
+            uz: "Standart <code>&lt;!DOCTYPE html&gt;</code> tuzilishini yozib, <code>&lt;head&gt;</code> ichiga 'Mening Veb-saytim' sarlavhasini va <code>&lt;body&gt;</code> ichiga <code>&lt;h1&gt;</code> hamda <code>&lt;p&gt;</code> teglarini joylashtiring.",
+            ru: "Напишите стандартный каркас HTML5, добавьте заголовок 'Мой сайт' в <code>&lt;head&gt;</code> и создайте теги <code>&lt;h1&gt;</code> и <code>&lt;p&gt;</code> внутри <code>&lt;body&gt;</code>.",
+            en: "Write a standard HTML5 skeleton with a title in the <code>&lt;head&gt;</code>, and add <code>&lt;h1&gt;</code> and <code>&lt;p&gt;</code> tags inside the <code>&lt;body&gt;</code>."
+        }
+    },
+    {
+        id: 2,
+        title: {
+            uz: "2. Sarlavhalar va Matnlar (Headings & Paragraphs)",
+            ru: "2. Заголовки и Параграфы",
+            en: "2. Headings and Paragraphs"
+        },
+        theory: {
+            uz: `<p>HTML matn tarkibini iyerarxik shakllantirish uchun sarlavha va paragraf teglarini taklif etadi:</p>
+                <h3>1. Sarlavha teglari (<code>&lt;h1&gt;</code> – <code>&lt;h6&gt;</code>)</h3>
+                <p>Sarlavhalar muhimlik darajasiga ko'ra 6 ta bosqichga bo'linadi. <code>&lt;h1&gt;</code> eng muhim va eng katta sarlavha, <code>&lt;h6&gt;</code> esa eng kichigi hisoblanadi. Sahifada faqat bitta <code>&lt;h1&gt;</code> bo'lishi tavsiya etiladi (SEO uchun).</p>
+                <h3>2. Paragraf tegi (<code>&lt;p&gt;</code>)</h3>
+                <p>Matnlarni alohida xatboshilarga bo'lish uchun <code>&lt;p&gt;</code> tegi ishlatiladi. Har bir paragraf yangi qatordan boshlanadi va avtomatik ravishda tepasidan hamda ostidan bo'sh joy oladi.</p>
+                <h3>3. Qatorni ko'chirish va chiziq tortish:</h3>
+                <ul>
+                    <li><code>&lt;br&gt;</code> — yangi qatorga o'tkazish.</li>
+                    <li><code>&lt;hr&gt;</code> — gorizontal ajratuvchi chiziq tortish.</li>
+                </ul>
+                <pre><code class="language-html">&lt;h1&gt;Asosiy yangiliklar&lt;/h1&gt;
+&lt;h2&gt;Texnologiya olami&lt;/h2&gt;
+&lt;p&gt;Bugun sun'iy intellekt sohasi tez rivojlanmoqda.&lt;br&gt;Yangi kashfiyotlar kutilmoqda.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3&gt;Loyiha tafsilotlari&lt;/h3&gt;
+&lt;p&gt;Batafsil ma'lumotlar keyingi bo'limda beriladi.&lt;/p&gt;</code></pre>`,
+            ru: `<p>HTML предлагает специальные теги для иерархического структурирования текста:</p>
+                <h3>1. Заголовки (<code>&lt;h1&gt;</code> – <code>&lt;h6&gt;</code>)</h3>
+                <p>Заголовки делятся на 6 уровней. <code>&lt;h1&gt;</code> — самый главный заголовок страницы (рекомендуется использовать только 1 раз на страницу для SEO), а <code>&lt;h6&gt;</code> — наименьший.</p>
+                <h3>2. Параграфы (<code>&lt;p&gt;</code>)</h3>
+                <p>Тег <code>&lt;p&gt;</code> определяет абзац текста. Он автоматически добавляет отступы сверху и снизу.</p>
+                <h3>3. Перенос строки и разделитель:</h3>
+                <ul>
+                    <li><code>&lt;br&gt;</code> — перенос на новую строку без создания нового абзаца.</li>
+                    <li><code>&lt;hr&gt;</code> — горизонтальная линия для визуального разделения блоков.</li>
+                </ul>
+                <pre><code class="language-html">&lt;h1&gt;Главные новости&lt;/h1&gt;
+&lt;h2&gt;Мир технологий&lt;/h2&gt;
+&lt;p&gt;Искусственный интеллект развивает индустрию.&lt;br&gt;Ожидаются новые анонсы.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3&gt;Детали проекта&lt;/h3&gt;
+&lt;p&gt;Подробности читайте ниже.&lt;/p&gt;</code></pre>`,
+            en: `<p>HTML provides markup tools to format content logically through headers and paragraphs:</p>
+                <h3>1. Headings (<code>&lt;h1&gt;</code> – <code>&lt;h6&gt;</code>)</h3>
+                <p>Headings convey importance hierarchy. <code>&lt;h1&gt;</code> represents the primary title (best practice is 1 per page for SEO), scaling down to <code>&lt;h6&gt;</code> for lower subsections.</p>
+                <h3>2. Paragraphs (<code>&lt;p&gt;</code>)</h3>
+                <p>Paragraphs represent distinct blocks of text, separated by vertical spacing by default.</p>
+                <h3>3. Line Breaks & Dividers:</h3>
+                <ul>
+                    <li><code>&lt;br&gt;</code> — inserts a simple line break.</li>
+                    <li><code>&lt;hr&gt;</code> — places a horizontal break rule.</li>
+                </ul>
+                <pre><code class="language-html">&lt;h1&gt;Daily News&lt;/h1&gt;
+&lt;h2&gt;Technology Sector&lt;/h2&gt;
+&lt;p&gt;Artificial intelligence continues to evolve.&lt;br&gt;New updates are arriving soon.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3&gt;Project Details&lt;/h3&gt;
+&lt;p&gt;More details will be shared below.&lt;/p&gt;</code></pre>`
+        },
+        task: {
+            uz: "Sarlavhalar (<code>h1</code>, <code>h2</code>, <code>h3</code>), 2 ta paragraf (<code>p</code>), bitta qator ko'chirish (<code>br</code>) va ajratuvchi chiziq (<code>hr</code>) ishlatib kichik maqola tuzing.",
+            ru: "Создайте мини-статью с заголовками (<code>h1</code>, <code>h2</code>, <code>h3</code>), 2 параграфами, переносом строки (<code>br</code>) и горизонтальной линией (<code>hr</code>).",
+            en: "Build a short article using headings (<code>h1</code>, <code>h2</code>, <code>h3</code>), 2 paragraphs, a line break (<code>br</code>), and a horizontal divider (<code>hr</code>)."
+        }
+    },
+    {
+        id: 3,
+        title: {
+            uz: "3. Matnlarni Formatlash (Formatting Tags)",
+            ru: "3. Форматирование текста",
+            en: "3. Text Formatting Tags"
+        },
+        theory: {
+            uz: `<p>HTMLda matn ichidagi ma'lum so'zlarga urg'u berish va dizaynini o'zgartirish uchun maxsus formatlash teglari mavjud:</p>
+                <ul>
+                    <li><code>&lt;b&gt;</code> va <code>&lt;strong&gt;</code> — matnni <strong>qalin (bold)</strong> qiladi. <code>&lt;strong&gt;</code> semantik jihatdan so'zning muhimligini ham bildiradi.</li>
+                    <li><code>&lt;i&gt;</code> va <code>&lt;em&gt;</code> — matnni <em>qiya (italic)</em> qiladi. <code>&lt;em&gt;</code> so'zga mantiqiy urg'u beradi.</li>
+                    <li><code>&lt;mark&gt;</code> — matn fonini <mark>sariq rangga</mark> bo'yaydi (saralangan so'zlar uchun).</li>
+                    <li><code>&lt;small&gt;</code> — matn hajmini nisbatan kichikroq qiladi.</li>
+                    <li><code>&lt;del&gt;</code> va <code>&lt;ins&gt;</code> — ustidan <del>chizilgan</del> va tegidan <ins>chizilgan</ins> matnlar.</li>
+                    <li><code>&lt;sub&gt;</code> va <code>&lt;sup&gt;</code> — ostki (H<sub>2</sub>O) va ustki (X<sup>2</sup>) indekslar.</li>
+                </ul>
+                <pre><code class="language-html">&lt;p&gt;Aksiya: &lt;del&gt;100$&lt;/del&gt; &lt;strong&gt;&lt;ins&gt;75$&lt;/ins&gt;&lt;/strong&gt;!&lt;/p&gt;
+&lt;p&gt;Kimyoviy formula: H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
+&lt;p&gt;Matemattik formula: 5&lt;sup&gt;2&lt;/sup&gt; = 25&lt;/p&gt;
+&lt;p&gt;&lt;mark&gt;Diqqat:&lt;/mark&gt; Ushbu qoida &lt;em&gt;juda muhim&lt;/em&gt;.&lt;/p&gt;</code></pre>`,
+            ru: `<p>Форматирующие теги используются для визуального и смыслового выделения фрагментов текста:</p>
+                <ul>
+                    <li><code>&lt;b&gt;</code> и <code>&lt;strong&gt;</code> — делают текст <strong>жирным</strong>. <code>&lt;strong&gt;</code> указывает на высокую смысловую важность.</li>
+                    <li><code>&lt;i&gt;</code> и <code>&lt;em&gt;</code> — делают текст <em>курсивным</em>. <code>&lt;em&gt;</code> добавляет логическое ударение.</li>
+                    <li><code>&lt;mark&gt;</code> — выделяет текст <mark>желтым фоном</mark>.</li>
+                    <li><code>&lt;small&gt;</code> — уменьшает размер шрифта.</li>
+                    <li><code>&lt;del&gt;</code> и <code>&lt;ins&gt;</code> — <del>зачеркнутый</del> и <ins>подчеркнутый</ins> текст.</li>
+                    <li><code>&lt;sub&gt;</code> и <code>&lt;sup&gt;</code> — нижний (H<sub>2</sub>O) и верхний (X<sup>2</sup>) индексы.</li>
+                </ul>
+                <pre><code class="language-html">&lt;p&gt;Скидка: &lt;del&gt;100$&lt;/del&gt; &lt;strong&gt;&lt;ins&gt;75$&lt;/ins&gt;&lt;/strong&gt;!&lt;/p&gt;
+&lt;p&gt;Формула воды: H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
+&lt;p&gt;Квадрат числа: 10&lt;sup&gt;2&lt;/sup&gt; = 100&lt;/p&gt;
+&lt;p&gt;&lt;mark&gt;Важно:&lt;/mark&gt; Прочтите &lt;em&gt;внимательно&lt;/em&gt;.&lt;/p&gt;</code></pre>`,
+            en: `<p>Formatting elements are designed to display special text styles and semantic importance:</p>
+                <ul>
+                    <li><code>&lt;b&gt;</code> & <code>&lt;strong&gt;</code> — rendered as <strong>bold</strong>. <code>&lt;strong&gt;</code> adds structural importance.</li>
+                    <li><code>&lt;i&gt;</code> & <code>&lt;em&gt;</code> — rendered as <em>italicized</em>. <code>&lt;em&gt;</code> provides logical stress emphasis.</li>
+                    <li><code>&lt;mark&gt;</code> — <mark>highlights</mark> background text.</li>
+                    <li><code>&lt;small&gt;</code> — reduces standard font sizing.</li>
+                    <li><code>&lt;del&gt;</code> & <code>&lt;ins&gt;</code> — represents <del>deleted</del> and <ins>inserted</ins> text.</li>
+                    <li><code>&lt;sub&gt;</code> & <code>&lt;sup&gt;</code> — subscript (H<sub>2</sub>O) and superscript (E=mc<sup>2</sup>).</li>
+                </ul>
+                <pre><code class="language-html">&lt;p&gt;Sale Price: &lt;del&gt;$50&lt;/del&gt; &lt;strong&gt;&lt;ins&gt;$30&lt;/ins&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Water formula: H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
+&lt;p&gt;Equation: 2&lt;sup&gt;3&lt;/sup&gt; = 8&lt;/p&gt;
+&lt;p&gt;&lt;mark&gt;Note:&lt;/mark&gt; This section is &lt;em&gt;essential&lt;/em&gt;.&lt;/p&gt;</code></pre>`
+        },
+        task: {
+            uz: "Bir nechta formatlash teglarini qo'llab, mahsulot narxi aksiyasini (eski narx va yangi narx) hamda kimyoviy formulani o'z ichiga olgan matn yozing.",
+            ru: "Напишите текст, содержащий акционную цену (старую и новую) и химическую формулу, используя теги форматирования.",
+            en: "Write a short composition including a discounted item price (old vs new price) and a chemical formula using formatting tags."
+        }
+    },
+    {
+        id: 4,
+        title: {
+            uz: "4. Havolalar (Links - <a> Tag)",
+            ru: "4. Ссылки (Тег <a>)",
+            en: "4. HTML Links (<a> Tag)"
+        },
+        theory: {
+            uz: `<p>HTMLda boshqa sahifalarga yoki resurslarga o'tish uchun <code>&lt;a&gt;</code> (anchor) tegidan foydalaniladi.</p>
+                <h3>Asosiy Atributlar:</h3>
+                <ul>
+                    <li><code>href</code> — o'tilishi kerak bo'lgan URL manzilini ko'rsatadi (majburiy).</li>
+                    <li><code>target="_blank"</code> — havolani yangi brauzer oynasida/vkladkasida ochadi.</li>
+                    <li><code>title</code> — sichqoncha havola ustiga olib borilganda chiqadigan qo'shimcha yozuv.</li>
+                </ul>
+                <h3>Havola turlari:</h3>
+                <pre><code class="language-html">&lt;!-- Tashqi saytga havola --&gt;
+&lt;a href="https://google.com" target="_blank" title="Qidiruv"&gt;Google-ga o'tish&lt;/a&gt;
+
+&lt;!-- Ichki faylga havola --&gt;
+&lt;a href="about.html"&gt;Biz haqimizda&lt;/a&gt;
+
+&lt;!-- Email va telefon havolalari --&gt;
+&lt;a href="mailto:info@example.com"&gt;Email yuborish&lt;/a&gt;
+&lt;a href="tel:+998901234567"&gt;Qo'ng'iroq qilish&lt;/a&gt;</code></pre>`,
+            ru: `<p>Тег <code>&lt;a&gt;</code> (anchor) создаёт гиперссылки для перехода между страницами или ресурсами.</p>
+                <h3>Основные Атрибуты:</h3>
+                <ul>
+                    <li><code>href</code> — указывает путь или URL-адрес назначения (обязательный).</li>
+                    <li><code>target="_blank"</code> — открывает ссылку в новой вкладке браузера.</li>
+                    <li><code>title</code> — всплывающая подсказка при наведении мышью.</li>
+                </ul>
+                <h3>Типы ссылок:</h3>
+                <pre><code class="language-html">&lt;!-- Внешняя ссылка --&gt;
+&lt;a href="https://google.com" target="_blank" title="Поиск"&gt;Перейти в Google&lt;/a&gt;
+
+&lt;!-- Внутренняя ссылка --&gt;
+&lt;a href="about.html"&gt;О нас&lt;/a&gt;
+
+&lt;!-- Ссылки на почту и телефон --&gt;
+&lt;a href="mailto:info@example.com"&gt;Написать письмо&lt;/a&gt;
+&lt;a href="tel:+998901234567"&gt;Позвонить&lt;/a&gt;</code></pre>`,
+            en: `<p>HTML links are created using the <code>&lt;a&gt;</code> (anchor) tag to navigate across pages or external resources.</p>
+                <h3>Key Attributes:</h3>
+                <ul>
+                    <li><code>href</code> — specifies the destination URL (required).</li>
+                    <li><code>target="_blank"</code> — opens the link in a new browser tab.</li>
+                    <li><code>title</code> — displays a tooltip when hovered over.</li>
+                </ul>
+                <h3>Link Types:</h3>
+                <pre><code class="language-html">&lt;!-- External Link --&gt;
+&lt;a href="https://google.com" target="_blank" title="Search Engine"&gt;Visit Google&lt;/a&gt;
+
+&lt;!-- Internal Link --&gt;
+&lt;a href="about.html"&gt;About Us&lt;/a&gt;
+
+&lt;!-- Mail and Phone Links --&gt;
+&lt;a href="mailto:info@example.com"&gt;Send Email&lt;/a&gt;
+&lt;a href="tel:+998901234567"&gt;Call Us&lt;/a&gt;</code></pre>`
+        },
+        task: {
+            uz: "Yangi oynada ochiladigan tashqi sayt havolasi hamda email yuboruvchi <code>mailto:</code> havolasini yarating.",
+            ru: "Создайте ссылку на внешний ресурс, открывающуюся в новой вкладке, и ссылку для отправки письма (<code>mailto:</code>).",
+            en: "Construct an external link that opens in a new tab along with a functional <code>mailto:</code> email link."
+        }
+    },
+    {
+        id: 5,
+        title: {
+            uz: "5. Tasvirlar (Images - <img> Tag)",
+            ru: "5. Изображения (Тег <img>)",
+            en: "5. Images (<img> Tag)"
+        },
+        theory: {
+            uz: `<p>Veb-sahifaga rasmlarni joylashtirish uchun <code>&lt;img&gt;</code> tegi ishlatiladi. Ushbu teg toq hisoblanadi (yopuvchi juftligi yo'q).</p>
+                <h3>Zaruriy Atributlar:</h3>
+                <ul>
+                    <li><code>src</code> — rasm faylining yo'li yoki internetdagi URL manzili.</li>
+                    <li><code>alt</code> — rasm yuklanmay qolganda o'rniga chiqadigan muqobil matn (SEO va ekran o'quvchilari uchun juda muhim).</li>
+                    <li><code>width</code> va <code>height</code> — rasmning eni va bo'yini piksellarda belgilash.</li>
+                </ul>
+                <pre><code class="language-html">&lt;!-- Internetdagi rasm --&gt;
+&lt;img src="https://via.placeholder.com/300" alt="Namuna rasm" width="300" height="200"&gt;
+
+&lt;!-- Havola ichidagi rasm --&gt;
+&lt;a href="https://google.com" target="_blank"&gt;
+  &lt;img src="logo.png" alt="Google Logotipi" width="150"&gt;
+&lt;/a&gt;</code></pre>`,
+            ru: `<p>Тег <code>&lt;img&gt;</code> используется для внедрения изображений в веб-страницу. Он является одиночным (самозакрывающимся).</p>
+                <h3>Обязательные и полезные атрибуты:</h3>
+                <ul>
+                    <li><code>src</code> — путь к файлу изображения или онлайн URL-адрес.</li>
+                    <li><code>alt</code> — альтернативный текст, отображаемый при ошибке загрузки (важен для SEO и доступности).</li>
+                    <li><code>width</code> и <code>height</code> — задают ширину и высоту изображения в пикселях.</li>
+                </ul>
+                <pre><code class="language-html">&lt;!-- Изображение из сети --&gt;
+&lt;img src="https://via.placeholder.com/300" alt="Пример картинки" width="300" height="200"&gt;
+
+&lt;!-- Кликабельное изображение-ссылка --&gt;
+&lt;a href="https://google.com" target="_blank"&gt;
+  &lt;img src="logo.png" alt="Логотип Google" width="150"&gt;
+&lt;/a&gt;</code></pre>`,
+            en: `<p>The <code>&lt;img&gt;</code> tag embeds visual media into an HTML document. It is a self-closing element.</p>
+                <h3>Primary Attributes:</h3>
+                <ul>
+                    <li><code>src</code> — specifies the image file path or internet image URL.</li>
+                    <li><code>alt</code> — defines alternative text if the image fails to load (critical for SEO & accessibility).</li>
+                    <li><code>width</code> & <code>height</code> — defines the dimensions in pixels.</li>
+                </ul>
+                <pre><code class="language-html">&lt;!-- External Image --&gt;
+&lt;img src="https://via.placeholder.com/300" alt="Placeholder Sample" width="300" height="200"&gt;
+
+&lt;!-- Image wrapped inside a Link --&gt;
+&lt;a href="https://google.com" target="_blank"&gt;
+  &lt;img src="logo.png" alt="Google Logo" width="150"&gt;
+&lt;/a&gt;</code></pre>`
+        },
+        task: {
+            uz: "URL manzilidan foydalanib rasm joylashtiring hamda rasmni bossa boshqa saytga o'tadigan havola (image link) ko'rinishiga keltiring.",
+            ru: "Вставьте картинку по URL-адресу и сделайте её кликабельной, обернув в тег <code>&lt;a&gt;</code>.",
+            en: "Embed an image using an image web URL and wrap it inside an anchor tag to turn it into a clickable image link."
+        }
+    },
+    {
+        id: 6,
+        title: {
+            uz: "6. Ro'yxatlar (Lists: <ul>, <ol>, <li>)",
+            ru: "6. Списки (ul, ol, li)",
+            en: "6. HTML Lists (ul, ol, li)"
+        },
+        theory: {
+            uz: `<p>HTMLda ma'lumotlarni tartiblangan yoki tartibsiz ro'yxat ko'rinishida guruhlash imkoniyati bor:</p>
+                <h3>1. Tartibsiz ro'yxat (Unordered List - <code>&lt;ul&gt;</code>)</h3>
+                <p>Elementlar oldida nuqta (bullet) belgilari bo'ladi. Har bir element <code>&lt;li&gt;</code> (list item) tegi bilan yoziladi.</p>
+                <h3>2. Tartiblangan ro'yxat (Ordered List - <code>&lt;ol&gt;</code>)</h3>
+                <p>Elementlar 1, 2, 3 kabi raqamlar yoki harflar bilan avtomatik tartiblanadi.</p>
+                <pre><code class="language-html">&lt;!-- Tartibsiz ro'yxat --&gt;
+&lt;h3&gt;Kerakli mahsulotlar:&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;Sut&lt;/li&gt;
+  &lt;li&gt;Non&lt;/li&gt;
+  &lt;li&gt;Saryog'&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Tartiblangan ro'yxat --&gt;
+&lt;h3&gt;Tayyorlash bosqichlari:&lt;/h3&gt;
+&lt;ol type="1"&gt;
+  &lt;li&gt;Suvni kaynatish&lt;/li&gt;
+  &lt;li&gt;Choyni damlash&lt;/li&gt;
+  &lt;li&gt;5 daqiqa kutiladi&lt;/li&gt;
+&lt;/ol&gt;</code></pre>`,
+            ru: `<p>HTML поддерживает два основных типа списков для группировки данных:</p>
+                <h3>1. Маркированный список (<code>&lt;ul&gt;</code>)</h3>
+                <p>Элементы списка выстраиваются с точками-маркерами. Каждый пункт оборачивается в тег <code>&lt;li&gt;</code>.</p>
+                <h3>2. Нумерованный список (<code>&lt;ol&gt;</code>)</h3>
+                <p>Элементы автоматически нумеруются цифрами или буквами.</p>
+                <pre><code class="language-html">&lt;!-- Маркированный список --&gt;
+&lt;h3&gt;Список покупок:&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;Молоко&lt;/li&gt;
+  &lt;li&gt;Хлеб&lt;/li&gt;
+  &lt;li&gt;Масло&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Нумерованный список --&gt;
+&lt;h3&gt;Инструкция:&lt;/h3&gt;
+&lt;ol type="1"&gt;
+  &lt;li&gt;Вскипятить воду&lt;/li&gt;
+  &lt;li&gt;Заварить чай&lt;/li&gt;
+  &lt;li&gt;Подождать 5 минут&lt;/li&gt;
+&lt;/ol&gt;</code></pre>`,
+            en: `<p>HTML supports structured listing styles to organize information efficiently:</p>
+                <h3>1. Unordered Lists (<code>&lt;ul&gt;</code>)</h3>
+                <p>Used for item collections where order doesn't matter. Displays bullet points. List items are defined with <code>&lt;li&gt;</code>.</p>
+                <h3>2. Ordered Lists (<code>&lt;ol&gt;</code>)</h3>
+                <p>Used for sequential steps, auto-numbered numerically or alphabetically.</p>
+                <pre><code class="language-html">&lt;!-- Unordered List --&gt;
+&lt;h3&gt;Grocery Items:&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;Milk&lt;/li&gt;
+  &lt;li&gt;Bread&lt;/li&gt;
+  &lt;li&gt;Butter&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordered List --&gt;
+&lt;h3&gt;Instructions:&lt;/h3&gt;
+&lt;ol type="1"&gt;
+  &lt;li&gt;Boil water&lt;/li&gt;
+  &lt;li&gt;Add tea leaves&lt;/li&gt;
+  &lt;li&gt;Wait 5 minutes&lt;/li&gt;
+&lt;/ol&gt;</code></pre>`
+        },
+        task: {
+            uz: "Bitta tartibsiz (<code>ul</code>) va bitta tartiblangan (<code>ol</code>) ro'yxat tuzib, har biriga kamida 3 tadan element kiriting.",
+            ru: "Создайте один маркированный (<code>ul</code>) и один нумерованный (<code>ol</code>) список, содержащие минимум по 3 элемента.",
+            en: "Create one unordered list (<code>ul</code>) and one ordered list (<code>ol</code>) with at least 3 item entries in each."
+        }
+    },
+    {
+        id: 7,
+        title: {
+            uz: "7. Jadvallar (Tables: <table>, <tr>, <td>)",
+            ru: "7. Таблицы (table, tr, td, th)",
+            en: "7. Tables (table, tr, td, th)"
+        },
+        theory: {
+            uz: `<p>Jadvallar ma'lumotlarni qator va ustunlar ko'rinishida tartiblash uchun ishlatiladi.</p>
+                <h3>Jadval Teglari:</h3>
+                <ul>
+                    <li><code>&lt;table&gt;</code> — jadvalning asosiy konteyneri.</li>
+                    <li><code>&lt;tr&gt;</code> (table row) — jadvaldagi birorta qator.</li>
+                    <li><code>&lt;th&gt;</code> (table header) — jadval sarlavhasi (qalin va markazlashgan matn).</li>
+                    <li><code>&lt;td&gt;</code> (table data) — jadvalning oddiy katakchasi.</li>
+                </ul>
+                <h3>Kataklarni biriktirish:</h3>
+                <p><code>colspan</code> atributi ustunlarni, <code>rowspan</code> atributi esa qatorlarni biriktirish uchun ishlatiladi.</p>
+                <pre><code class="language-html">&lt;table border="1" cellpading="8"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Ism&lt;/th&gt;
+    &lt;th&gt;Kasbi&lt;/th&gt;
+    &lt;th&gt;Maosh&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Ali&lt;/td&gt;
+    &lt;td&gt;Dasturchi&lt;/td&gt;
+    &lt;td&gt;$1500&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Vali&lt;/td&gt;
+    &lt;td&gt;Dizayner&lt;/td&gt;
+    &lt;td&gt;$1200&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>`,
+            ru: `<p>Таблицы служат для представления структурированных данных в виде строк и столбцов.</p>
+                <h3>Теги таблицы:</h3>
+                <ul>
+                    <li><code>&lt;table&gt;</code> — главный элемент таблицы.</li>
+                    <li><code>&lt;tr&gt;</code> — строка таблицы.</li>
+                    <li><code>&lt;th&gt;</code> — ячейка заголовка (выделяется жирным по центру).</li>
+                    <li><code>&lt;td&gt;</code> — обычная ячейка с данными.</li>
+                </ul>
+                <h3>Объединение ячеек:</h3>
+                <p>Атрибут <code>colspan</code> объединяет колонки, а <code>rowspan</code> — строки.</p>
+                <pre><code class="language-html">&lt;table border="1" cellpadding="8"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Имя&lt;/th&gt;
+    &lt;th&gt;Профессия&lt;/th&gt;
+    &lt;th&gt;Зарплата&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Али&lt;/td&gt;
+    &lt;td&gt;Разработчик&lt;/td&gt;
+    &lt;td&gt;$1500&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Вали&lt;/td&gt;
+    &lt;td&gt;Дизайнер&lt;/td&gt;
+    &lt;td&gt;$1200&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>`,
+            en: `<p>Tables arrange datasets logically across intersecting rows and columns.</p>
+                <h3>Table Elements:</h3>
+                <ul>
+                    <li><code>&lt;table&gt;</code> — wrapper for tabular layout data.</li>
+                    <li><code>&lt;tr&gt;</code> — defines a single table row.</li>
+                    <li><code>&lt;th&gt;</code> — defines header cells (bold and centered by default).</li>
+                    <li><code>&lt;td&gt;</code> — standard data cell element.</li>
+                </ul>
+                <h3>Cell Spanning:</h3>
+                <p>Use <code>colspan</code> to span across columns and <code>rowspan</code> to merge multiple rows together.</p>
+                <pre><code class="language-html">&lt;table border="1" cellpadding="8"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Role&lt;/th&gt;
+    &lt;th&gt;Salary&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Alex&lt;/td&gt;
+    &lt;td&gt;Developer&lt;/td&gt;
+    &lt;td&gt;$1500&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;John&lt;/td&gt;
+    &lt;td&gt;Designer&lt;/td&gt;
+    &lt;td&gt;$1200&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>`
+        },
+        task: {
+            uz: "Sarlavha kataklari (<code>th</code>) bo'lgan, kamida 3 ustun va 2 qatordan iborat bo'lgan jadval tuzing va unga <code>border='1'</code> berib ko'ring.",
+            ru: "Создайте таблицу с заголовками (<code>th</code>), состоящую минимум из 3 столбцов и 2 строк с атрибутом <code>border='1'</code>.",
+            en: "Construct a functional table with <code>th</code> headers featuring at least 3 columns and 2 data rows with <code>border='1'</code>."
+        }
+    },
+    {
+        id: 8,
+        title: {
+            uz: "8. Blok va Inlayn Elementlar (Div & Span)",
+            ru: "8. Блочные и строчные элементы (Div, Span)",
+            en: "8. Block & Inline Elements (Div & Span)"
+        },
+        theory: {
+            uz: `<p>HTMLdagi barcha elementlar 2 ta katta guruhga bo'linadi: <strong>Block</strong> va <strong>Inline</strong> elementlar.</p>
+                <h3>1. Blok Elementlar (Block-level):</h3>
+                <p>Doim yangi qatordan boshlanadi va yon atrofdagi barcha bo'sh joyni (100% enini) egallaydi. Masalan: <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;-&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>.</p>
+                <h3>2. Inlayn Elementlar (Inline):</h3>
+                <p>Yangi qatordan boshlanmaydi, faqat o'ziga kerakli bo'lgan en joyni egallaydi. Masalan: <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;img&gt;</code>.</p>
+                <pre><code class="language-html">&lt;!-- Div - guruhlash uchun blok konteyner --&gt;
+&lt;div style="background-color: #112233; padding: 15px;"&gt;
+  &lt;h2&gt;Konteyner sarlavhasi&lt;/h2&gt;
+  &lt;p&gt;Bu blok ichida &lt;span style="color: #00f0ff;"&gt;yorqin rangli matn&lt;/span&gt; bor.&lt;/p&gt;
+&lt;/div&gt;</code></pre>`,
+            ru: `<p>Все элементы HTML делятся на две основные категории: <strong>Блочные</strong> и <strong>Строчные</strong>.</p>
+                <h3>1. Блочные элементы (Block-level):</h3>
+                <p>Всегда начинаются с новой строки и занимают всю доступную ширину родителя (100%). Примеры: <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;-&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>.</p>
+                <h3>2. Строчные элементы (Inline):</h3>
+                <p>Не начинают новую строку и занимают только необходимую для контента ширину. Примеры: <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;img&gt;</code>.</p>
+                <pre><code class="language-html">&lt;!-- Div — универсальный блочный контейнер --&gt;
+&lt;div style="background-color: #112233; padding: 15px;"&gt;
+  &lt;h2&gt;Заголовок контейнера&lt;/h2&gt;
+  &lt;p&gt;Внутри этого блока есть &lt;span style="color: #00f0ff;"&gt;выделенный текст&lt;/span&gt;.&lt;/p&gt;
+&lt;/div&gt;</code></pre>`,
+            en: `<p>HTML elements generally belong to two primary layout behaviors: <strong>Block-level</strong> and <strong>Inline</strong>.</p>
+                <h3>1. Block-level Elements:</h3>
+                <p>Always start on a new line and consume the entire available container width (100%). Examples: <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;-&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>.</p>
+                <h3>2. Inline Elements:</h3>
+                <p>Do not trigger line breaks and take up only as much width as necessary for their content. Examples: <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;img&gt;</code>.</p>
+                <pre><code class="language-html">&lt;!-- Div as a structural container --&gt;
+&lt;div style="background-color: #112233; padding: 15px;"&gt;
+  &lt;h2&gt;Block Wrapper&lt;/h2&gt;
+  &lt;p&gt;Inside this paragraph lies a &lt;span style="color: #00f0ff;"&gt;styled inline text&lt;/span&gt;.&lt;/p&gt;
+&lt;/div&gt;</code></pre>`
+        },
+        task: {
+            uz: "Bitta <code>div</code> elementi yarating va uning ichiga <code>h2</code>, <code>p</code> hamda paragraf ichidagi ma'lum so'zga <code>span</code> tegini joylashtiring.",
+            ru: "Создайте элемент <code>div</code>, разместив внутри заголовок <code>h2</code>, абзац <code>p</code> и обернув одно слово в <code>span</code>.",
+            en: "Create a wrapper <code>div</code> container holding an <code>h2</code>, a paragraph <code>p</code>, and highlight a specific word inside using a <code>span</code> tag."
+        }
+    },
+    {
+        id: 9,
+        title: {
+            uz: "9. Formalar va Kiritish Maydonlari (Forms & Inputs)",
+            ru: "9. Формы и поля ввода (Forms & Inputs)",
+            en: "9. Forms and Input Elements"
+        },
+        theory: {
+            uz: `<p>Formalar foydalanuvchilar tomonidan ma'lumotlarni kiritish va serverga yuborish uchun xizmat qiladi (ro'yxatdan o'tish, kirish, qidiruv).</p>
+                <h3>Asosiy Teglar:</h3>
+                <ul>
+                    <li><code>&lt;form&gt;</code> — forma konteyneri (<code>action</code> va <code>method</code> atributlariga ega).</li>
+                    <li><code>&lt;input&gt;</code> — ma'lumot kiritish maydoni (<code>type</code> atributiga qarab turi o'zgaradi).</li>
+                    <li><code>&lt;label&gt;</code> — kiritish maydonining nomi/yorlig'i.</li>
+                    <li><code>&lt;textarea&gt;</code> — ko'p qatorli matn kiritish maydoni.</li>
+                    <li><code>&lt;select&gt;</code> va <code>&lt;option&gt;</code> — ochiladigan tanlov ro'yxati.</li>
+                </ul>
+                <h3>Input Turlari (types):</h3>
+                <p><code>text</code>, <code>password</code>, <code>email</code>, <code>number</code>, <code>checkbox</code>, <code>radio</code>, <code>submit</code>.</p>
+                <pre><code class="language-html">&lt;form&gt;
+  &lt;label for="username"&gt;Foydalanuvchi nomi:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="text" id="username" placeholder="Login kiriting"&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label for="pass"&gt;Parol:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="password" id="pass" placeholder="Parolingiz"&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label&gt;Jinsingiz:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="radio" name="gender" value="m"&gt; Erkak
+  &lt;input type="radio" name="gender" value="f"&gt; Ayol&lt;br&gt;&lt;br&gt;
+
+  &lt;button type="submit"&gt;Yuborish&lt;/button&gt;
+&lt;/form&gt;</code></pre>`,
+            ru: `<p>Формы служат для ввода данных пользователем и их отправки на сервер (вход, регистрация, обратная связь).</p>
+                <h3>Основные теги:</h3>
+                <ul>
+                    <li><code>&lt;form&gt;</code> — обертка формы.</li>
+                    <li><code>&lt;input&gt;</code> — поле ввода (поведение зависит от атрибута <code>type</code>).</li>
+                    <li><code>&lt;label&gt;</code> — текстовая метка для элемента формы.</li>
+                    <li><code>&lt;textarea&gt;</code> — многострочное текстовое поле.</li>
+                    <li><code>&lt;select&gt;</code> и <code>&lt;option&gt;</code> — выпадающий список.</li>
+                </ul>
+                <h3>Популярные типы input:</h3>
+                <p><code>text</code>, <code>password</code>, <code>email</code>, <code>number</code>, <code>checkbox</code>, <code>radio</code>, <code>submit</code>.</p>
+                <pre><code class="language-html">&lt;form&gt;
+  &lt;label for="username"&gt;Логин:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="text" id="username" placeholder="Введите логин"&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label for="pass"&gt;Пароль:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="password" id="pass" placeholder="Введите пароль"&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label&gt;Пол:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="radio" name="gender" value="m"&gt; Мужской
+  &lt;input type="radio" name="gender" value="f"&gt; Женский&lt;br&gt;&lt;br&gt;
+
+  &lt;button type="submit"&gt;Отправить&lt;/button&gt;
+&lt;/form&gt;</code></pre>`,
+            en: `<p>HTML forms enable user interaction and dataset submission (logins, registrations, feedback forms).</p>
+                <h3>Core Form Controls:</h3>
+                <ul>
+                    <li><code>&lt;form&gt;</code> — container wrapping form controls.</li>
+                    <li><code>&lt;input&gt;</code> — input field (behavior changes via <code>type</code> attribute).</li>
+                    <li><code>&lt;label&gt;</code> — caption label bound to specific input elements.</li>
+                    <li><code>&lt;textarea&gt;</code> — multiline text input control.</li>
+                    <li><code>&lt;select&gt;</code> & <code>&lt;option&gt;</code> — drop-down selection options.</li>
+                </ul>
+                <h3>Common Input Types:</h3>
+                <p><code>text</code>, <code>password</code>, <code>email</code>, <code>number</code>, <code>checkbox</code>, <code>radio</code>, <code>submit</code>.</p>
+                <pre><code class="language-html">&lt;form&gt;
+  &lt;label for="username"&gt;Username:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="text" id="username" placeholder="Enter username"&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label for="pass"&gt;Password:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="password" id="pass" placeholder="Enter password"&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label&gt;Gender:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="radio" name="gender" value="m"&gt; Male
+  &lt;input type="radio" name="gender" value="f"&gt; Female&lt;br&gt;&lt;br&gt;
+
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>`
+        },
+        task: {
+            uz: "Ism (<code>text</code>), parol (<code>password</code>), email (<code>email</code>) va jo'natish tugmasi (<code>button</code>) bor ro'yxatdan o'tish formasini yaratib ko'ring.",
+            ru: "Создайте форму регистрации с полями ввода имени (<code>text</code>), пароля (<code>password</code>), почты (<code>email</code>) и кнопкой отправки.",
+            en: "Build a signup form containing input fields for Name (<code>text</code>), Password (<code>password</code>), Email (<code>email</code>), and a Submit button."
+        }
+    },
+    {
+        id: 10,
+        title: {
+            uz: "10. Audio va Video Joylash (Media)",
+            ru: "10. Аудио и Видео теги",
+            en: "10. HTML Media (Audio & Video)"
+        },
+        theory: {
+            uz: `<p>HTML5 bilan birga multimediya fayllarni (audio va video) tashqi plaginlarsiz to'g'ridan-to'g'ri brauzerda ijro etish imkoniyati paydo bo'ldi.</p>
+                <h3>1. Audio tegi (<code>&lt;audio&gt;</code>)</h3>
+                <p>Audio fayllarni ijro etish uchun ishlatiladi. Player pleyer tugmalarini ko'rsatish uchun <code>controls</code> atributi beriladi.</p>
+                <h3>2. Video tegi (<code>&lt;video&gt;</code>)</h3>
+                <p>Video tasvirlarni chiqarish paneli. Eni va bo'yini sozlash uchun <code>width</code> va <code>height</code> atributlari beriladi.</p>
+                <h3>Foydali Atributlar:</h3>
+                <ul>
+                    <li><code>controls</code> — pleyer boshqaruv tugmalarini (play, pause, volume) chiqaradi.</li>
+                    <li><code>autoplay</code> — sahifa yuklanganda avtomatik ijro etish.</li>
+                    <li><code>loop</code> — tugagach qaytadan takrorlash.</li>
+                    <li><code>muted</code> — ovozni o'chirilgan holda boshlash.</li>
+                </ul>
+                <pre><code class="language-html">&lt;!-- Audio player --&gt;
+&lt;audio controls&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+  Brauzeringiz audio tegini qo'llab-quvvatlamaydi.
+&lt;/audio&gt;
+
+&lt;!-- Video player --&gt;
+&lt;video width="400" controls poster="preview.jpg"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+  Brauzeringiz video tegini qo'llab-quvvatlamaydi.
+&lt;/video&gt;</code></pre>`,
+            ru: `<p>В HTML5 появились встроенные элементы для воспроизведения аудио и видео файлов без сторонних плагинов.</p>
+                <h3>1. Аудио тег (<code>&lt;audio&gt;</code>)</h3>
+                <p>Воспроизводит звуковые файлы. Для показа панели управления обязателен атрибут <code>controls</code>.</p>
+                <h3>2. Видео тег (<code>&lt;video&gt;</code>)</h3>
+                <p>Воспроизводит видеоролики прямо на странице.</p>
+                <h3>Полезные Атрибуты:</h3>
+                <ul>
+                    <li><code>controls</code> — добавляет панель воспроизведения (старт, пауза, громкость).</li>
+                    <li><code>autoplay</code> — автоматически запускает медиа при загрузке.</li>
+                    <li><code>loop</code> — цикличное зацикливание воспроизведения.</li>
+                    <li><code>muted</code> — запуск без звука.</li>
+                </ul>
+                <pre><code class="language-html">&lt;!-- Аудио плеер --&gt;
+&lt;audio controls&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+  Ваш браузер не поддерживает аудио.
+&lt;/audio&gt;
+
+&lt;!-- Видео плеер --&gt;
+&lt;video width="400" controls poster="preview.jpg"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+  Ваш браузер не поддерживает видео.
+&lt;/video&gt;</code></pre>`,
+            en: `<p>HTML5 provides built-in media elements to play video and audio directly inside web browsers.</p>
+                <h3>1. Audio Element (<code>&lt;audio&gt;</code>)</h3>
+                <p>Embeds sound content into documents. Requires the <code>controls</code> attribute to display the UI controls panel.</p>
+                <h3>2. Video Element (<code>&lt;video&gt;</code>)</h3>
+                <p>Embeds a media player for video playback.</p>
+                <h3>Essential Attributes:</h3>
+                <ul>
+                    <li><code>controls</code> — displays play/pause and volume interfaces.</li>
+                    <li><code>autoplay</code> — automatically starts playback when the page loads.</li>
+                    <li><code>loop</code> — automatically replays the track in a loop.</li>
+                    <li><code>muted</code> — silences audio track by default.</li>
+                </ul>
+                <pre><code class="language-html">&lt;!-- Audio Player --&gt;
+&lt;audio controls&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+  Your browser does not support audio element.
+&lt;/audio&gt;
+
+&lt;!-- Video Player --&gt;
+&lt;video width="400" controls poster="preview.jpg"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+  Your browser does not support video element.
+&lt;/video&gt;</code></pre>`
+        },
+        task: {
+            uz: "O'lchamlari berilgan (<code>width='320'</code>) hamda <code>controls</code> atributiga ega <code>&lt;video&gt;</code> tegi namunasini tuzing.",
+            ru: "Создайте код с тегом <code>&lt;video&gt;</code>, задав ширину <code>width='320'</code> и добавив панель управления <code>controls</code>.",
+            en: "Write an HTML code structure containing a <code>&lt;video&gt;</code> player with <code>width='320'</code> and <code>controls</code> attributes."
+        }
+    },
+    {
+        id: 11,
+        title: {
+            uz: "11. Semantik Teglar (Semantic HTML5)",
+            ru: "11. Семантические теги HTML5",
+            en: "11. HTML5 Semantic Elements"
+        },
+        theory: {
+            uz: `<p>Semantik teglar — bu o'z nomida mazmun va ma'noni anglatuvchi HTML5 teglardir. Ular brauzerga, qidiruv tizimlariga (SEO) hamda dasturchilarga sahifaning qaysi bo'limida nima joylashganini tushunishga yordam beradi.</p>
+                <h3>Asosiy Semantik Teglar:</h3>
+                <ul>
+                    <li><code>&lt;header&gt;</code> — sahifaning yoki maqolaning yuqori qismi (sarlavha, logo, menyu).</li>
+                    <li><code>&lt;nav&gt;</code> — navigatsiya va menyular joylashadigan bo'lim.</li>
+                    <li><code>&lt;main&gt;</code> — sahifaning eng asosiy, takrorlanmas kontent qismi.</li>
+                    <li><code>&lt;section&gt;</code> — mantiqiy jihatdan bir mavzuga oid bo'lim.</li>
+                    <li><code>&lt;article&gt;</code> — mustaqil, o'zi alohida ma'no beruvchi kontent (masalan, blog posti, yangilik).</li>
+                    <li><code>&lt;aside&gt;</code> — yon panel (sidebar), qo'shimcha havolalar yoki reklamalar.</li>
+                    <li><code>&lt;footer&gt;</code> — sahifaning eng pastki qismi (mualliflik huquqlari, aloqa ma'lumotlari).</li>
+                </ul>
+                <pre><code class="language-html">&lt;header&gt;
+  &lt;h1&gt;Mening Blogim&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;a href="#"&gt;Bosh sahifa&lt;/a&gt; | &lt;a href="#"&gt;Maqolalar&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;HTML5 haqida&lt;/h2&gt;
+    &lt;p&gt;Semantik teglar SEO uchun o'ta muhim...&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2026 Mening Saytim. Barcha huquqlar himoyalangan.&lt;/p&gt;
+&lt;/footer&gt;</code></pre>`,
+            ru: `<p>Семантические теги явно описывают смысл содержимого элемента браузерам, поисковым системам (SEO) и другим разработчикам.</p>
+                <h3>Основные семантические элементы:</h3>
+                <ul>
+                    <li><code>&lt;header&gt;</code> — шапка сайта или раздела (логотип, заголовок, меню).</li>
+                    <li><code>&lt;nav&gt;</code> — блок навигационных ссылок.</li>
+                    <li><code>&lt;main&gt;</code> — уникальное основное содержимое страницы.</li>
+                    <li><code>&lt;section&gt;</code> — тематическая секция или раздел.</li>
+                    <li><code>&lt;article&gt;</code> — самостоятельный независимый фрагмент контента (статья, новость).</li>
+                    <li><code>&lt;aside&gt;</code> — боковая панель (сайдбар) со вспомогательной информацией.</li>
+                    <li><code>&lt;footer&gt;</code> — подвал страницы (копирайт, контакты).</li>
+                </ul>
+                <pre><code class="language-html">&lt;header&gt;
+  &lt;h1&gt;Мой Блог&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;a href="#"&gt;Главная&lt;/a&gt; | &lt;a href="#"&gt;Статьи&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Все о HTML5&lt;/h2&gt;
+    &lt;p&gt;Семантика критически важна для SEO...&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2026 Мой Сайт. Все права защищены.&lt;/p&gt;
+&lt;/footer&gt;</code></pre>`,
+            en: `<p>Semantic elements clearly communicate their purpose to both browser engines, accessibility devices, and search engines (SEO).</p>
+                <h3>Primary Semantic Layout Tags:</h3>
+                <ul>
+                    <li><code>&lt;header&gt;</code> — introductory header zone containing branding and navigation.</li>
+                    <li><code>&lt;nav&gt;</code> — container for primary navigation links.</li>
+                    <li><code>&lt;main&gt;</code> — holds the central core content unique to the page.</li>
+                    <li><code>&lt;section&gt;</code> — represents a standalone thematic section.</li>
+                    <li><code>&lt;article&gt;</code> — self-contained composition (blog entry, article).</li>
+                    <li><code>&lt;aside&gt;</code> — sidebar content related tangentially to main section.</li>
+                    <li><code>&lt;footer&gt;</code> — bottom page region displaying copyright, contact info.</li>
+                </ul>
+                <pre><code class="language-html">&lt;header&gt;
+  &lt;h1&gt;My Portal&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;a href="#"&gt;Home&lt;/a&gt; | &lt;a href="#"&gt;Articles&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Understanding HTML5&lt;/h2&gt;
+    &lt;p&gt;Semantic code improves site architecture...&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2026 My Website. All rights reserved.&lt;/p&gt;
+&lt;/footer&gt;</code></pre>`
+        },
+        task: {
+            uz: "O'z ichiga <code>header</code>, <code>nav</code>, <code>main</code> (va uning ichida <code>article</code>) hamda <code>footer</code> teglari bo'lgan veb-sahifa maketini tuzing.",
+            ru: "Создайте каркас макета страницы, состоящий из <code>header</code>, <code>nav</code>, <code>main</code> (с <code>article</code> внутри) и <code>footer</code>.",
+            en: "Build a semantic webpage layout using <code>header</code>, <code>nav</code>, <code>main</code> (wrapping an <code>article</code>), and a <code>footer</code>."
+        }
+    },
+    {
+        id: 12,
+        title: {
+            uz: "12. Yakuniy Loyiha: Shaxsiy Portfolio",
+            ru: "12. Финальный проект: Личное портфолио",
+            en: "12. Final Project: Personal Portfolio"
+        },
+        theory: {
+            uz: `<p>Tabriklaymiz! Siz HTML kursining barcha asosiy mavzularini muvaffaqiyatli o'rganib chiqdingiz. Endi o'rgangan bilimingizni bitta mukammal amaliy loyihada sinash vaqti keldi.</p>
+                <h3>Yakuniy Loyiha Talablari:</h3>
+                <p>Siz shaxsiy portfolio (rezyume) sahifangiz strukturasini HTMLda yozishingiz kerak. Sahifada quyidagilar bo'lishi shart:</p>
+                <ol>
+                    <li><strong>Header:</strong> Ismingiz, kasbingiz va navigatsiya menyusi.</li>
+                    <li><strong>Men haqimda (Section):</strong> Shaxsiy rasm (<code>img</code>) va qisqacha bio matn.</li>
+                    <li><strong>Ko'nikmalarim (Section):</strong> Texnologiyalar ro'yxati (<code>ul</code> yoki <code>ol</code>).</li>
+                    <li><strong>Tajriba (Section):</strong> Jadval (<code>table</code>) ko'rinishidagi ish yoki o'qish tajribangiz.</li>
+                    <li><strong>Aloqa (Section):</strong> Aloqa qilish uchun Forma (<code>form</code> - ism, email, xabar va tugma).</li>
+                    <li><strong>Footer:</strong> Mualliflik huquqi va ijtimoiy tarmoq havolalari.</li>
+                </ol>
+                <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Shaxsiy Portfolio&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Eshmat Toshmatov&lt;/h1&gt;
+    &lt;p&gt;Frontend Dasturchi&lt;/p&gt;
+  &lt;/header&gt;
+  
+  &lt;main&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Men Haqimda&lt;/h2&gt;
+      &lt;img src="profile.jpg" alt="Eshmat rasmi" width="150"&gt;
+      &lt;p&gt;Men zamonaviy web-saytlar yaratish bilan shug'ullanaman.&lt;/p&gt;
+    &lt;/section&gt;
+    
+    &lt;section&gt;
+      &lt;h2&gt;Bog'lanish&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;input type="text" placeholder="Ismingiz"&gt;&lt;br&gt;
+        &lt;input type="email" placeholder="Email"&gt;&lt;br&gt;
+        &lt;button type="submit"&gt;Yuborish&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>`,
+            ru: `<p>Поздравляем! Вы прошли все основные уроки HTML. Пришло время применить все полученные знания в едином финальном проекте.</p>
+                <h3>Требования к финальному проекту:</h3>
+                <p>Вам необходимо создать структуру страницы личного портфолио (резюме). Страница должна содержать:</p>
+                <ol>
+                    <li><strong>Header:</strong> Ваше имя, профессия и меню навигации.</li>
+                    <li><strong>Обо мне (Section):</strong> Ваше фото (<code>img</code>) и краткая биография.</li>
+                    <li><strong>Навыки (Section):</strong> Список владения технологиями (<code>ul</code> или <code>ol</code>).</li>
+                    <li><strong>Опыт (Section):</strong> Таблица (<code>table</code>) с опытом работы или учебы.</li>
+                    <li><strong>Контакты (Section):</strong> Форма обратной связи (<code>form</code> — имя, email, сообщение и кнопка).</li>
+                    <li><strong>Footer:</strong> Копирайт и ссылки на соцсети.</li>
+                </ol>
+                <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Личное Портфолио&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Иван Иванов&lt;/h1&gt;
+    &lt;p&gt;Frontend Разработчик&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Обо мне&lt;/h2&gt;
+      &lt;img src="profile.jpg" alt="Мое фото" width="150"&gt;
+      &lt;p&gt;Я занимаюсь веб-разработкой.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+      &lt;h2&gt;Связаться со мной&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;input type="text" placeholder="Ваше имя"&gt;&lt;br&gt;
+        &lt;input type="email" placeholder="Ваш Email"&gt;&lt;br&gt;
+        &lt;button type="submit"&gt;Отправить&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>`,
+            en: `<p>Congratulations! You've mastered all core HTML modules. Now it's time to consolidate your knowledge into a final Capstone Project.</p>
+                <h3>Capstone Requirements:</h3>
+                <p>Construct a complete Personal Portfolio HTML layout. The page must include the following structural sections:</p>
+                <ol>
+                    <li><strong>Header:</strong> Your name, profession title, and nav menu links.</li>
+                    <li><strong>About Me (Section):</strong> Profile image (<code>img</code>) alongside a brief biography paragraph.</li>
+                    <li><strong>Skills (Section):</strong> List of technical competencies (<code>ul</code> or <code>ol</code>).</li>
+                    <li><strong>Experience (Section):</strong> Data table (<code>table</code>) summarizing education or work history.</li>
+                    <li><strong>Contact (Section):</strong> Contact form (<code>form</code> — name, email, input fields, and submit button).</li>
+                    <li><strong>Footer:</strong> Copyright text and social links.</li>
+                </ol>
+                <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Personal Portfolio&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;John Doe&lt;/h1&gt;
+    &lt;p&gt;Frontend Developer&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section&gt;
+      &lt;h2&gt;About Me&lt;/h2&gt;
+      &lt;img src="profile.jpg" alt="Profile Picture" width="150"&gt;
+      &lt;p&gt;I create modern dynamic web interfaces.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+      &lt;h2&gt;Contact Me&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;input type="text" placeholder="Your Name"&gt;&lt;br&gt;
+        &lt;input type="email" placeholder="Your Email"&gt;&lt;br&gt;
+        &lt;button type="submit"&gt;Send&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>`
+        },
+        task: {
+            uz: "Semantik teglar, rasm, ro'yxat, jadval va forma ishlatilgan to'liq shaxsiy portfolio maketini yozib tugating!",
+            ru: "Напишите и завершите полный макет личного портфолио, используя семантические теги, картинку, список, таблицу и форму!",
+            en: "Build and complete the entire personal portfolio template using semantic tags, an image, list, table, and contact form!"
+        }
+    }
+];
+
+// O'zgaruvchilar
+let currentLang = 'uz';
+let currentLessonIndex = 0;
+let completedLessons = new Set(JSON.parse(localStorage.getItem('completed_html_lessons') || "[]"));
+
+// DOM Elementlar
+const lessonListEl = document.getElementById('lesson-list');
+const lessonTitleEl = document.getElementById('lesson-title');
+const lessonTheoryEl = document.getElementById('lesson-theory');
+const lessonTaskEl = document.getElementById('lesson-task');
+const langSelect = document.getElementById('lang-select');
+const themeToggleBtn = document.getElementById('theme-toggle');
+const btnComplete = document.getElementById('btn-complete');
+const progressIndicator = document.getElementById('progress-indicator');
+const progressText = document.getElementById('progress-text');
+const sidebarTitle = document.getElementById('sidebar-title');
+
+// UI tarjimalari
+const uiTranslations = {
+    uz: { sidebar: "Darslar ro'yxati", taskHeader: "⚡ Amaliy topshiriq", done: "Tugatdim ✔", completed: "Bajarildi ✅" },
+    ru: { sidebar: "Список уроков", taskHeader: "⚡ Практическое задание", done: "Завершить ✔", completed: "Выполнено ✅" },
+    en: { sidebar: "Lesson List", taskHeader: "⚡ Practical Task", done: "Complete ✔", completed: "Completed ✅" }
+};
+
+// Sidebar ro'yxatini chiqarish
+function renderSidebar() {
+    lessonListEl.innerHTML = '';
+    sidebarTitle.innerText = uiTranslations[currentLang].sidebar;
+
+    lessonsData.forEach((lesson, index) => {
+        const li = document.createElement('li');
+        li.className = `lesson-item ${index === currentLessonIndex ? 'active' : ''}`;
+        
+        const isDone = completedLessons.has(lesson.id);
+        li.innerHTML = `
+            ${lesson.title[currentLang]} 
+            ${isDone ? '<span>✅</span>' : ''}
+        `;
+
+        li.addEventListener('click', () => {
+            currentLessonIndex = index;
+            loadLesson(currentLessonIndex);
+            renderSidebar();
+        });
+
+        lessonListEl.appendChild(li);
+    });
+
+    updateProgress();
+}
+
+// Tanlangan Darsni Yuklash
+function loadLesson(index) {
+    const lesson = lessonsData[index];
+    lessonTitleEl.innerText = lesson.title[currentLang];
+    lessonTheoryEl.innerHTML = lesson.theory[currentLang];
+    lessonTaskEl.innerHTML = lesson.task[currentLang];
+    
+    document.getElementById('task-header-title').innerText = uiTranslations[currentLang].taskHeader;
+
+    // Tugma holati
+    if (completedLessons.has(lesson.id)) {
+        btnComplete.innerText = uiTranslations[currentLang].completed;
+        btnComplete.style.background = "#00f0ff";
+    } else {
+        btnComplete.innerText = uiTranslations[currentLang].done;
+        btnComplete.style.background = "#00ff88";
+    }
+
+    // Syntax highlight-ni qayta ishlash
+    document.querySelectorAll('pre code').forEach((block) => {
+        hljs.highlightElement(block);
+    });
+}
+
+// Progress Bar yangilash
+function updateProgress() {
+    const total = lessonsData.length;
+    const count = completedLessons.size;
+    const percentage = (count / total) * 100;
+
+    progressIndicator.style.width = `${percentage}%`;
+    progressText.innerText = `${count} / ${total} ${uiTranslations[currentLang].completed}`;
+}
+
+// Complete Tugmasini bosish Event-i
+btnComplete.addEventListener('click', () => {
+    const currentLesson = lessonsData[currentLessonIndex];
+    if (!completedLessons.has(currentLesson.id)) {
+        completedLessons.add(currentLesson.id);
+        localStorage.setItem('completed_html_lessons', JSON.stringify([...completedLessons]));
+    } else {
+        completedLessons.delete(currentLesson.id);
+        localStorage.setItem('completed_html_lessons', JSON.stringify([...completedLessons]));
+    }
+    
+    renderSidebar();
+    loadLesson(currentLessonIndex);
+});
+
+// Tilni almashtirish
+langSelect.addEventListener('change', (e) => {
+    currentLang = e.target.value;
+    renderSidebar();
+    loadLesson(currentLessonIndex);
+});
+
+// Theme Toggle (Dark/Light)
+themeToggleBtn.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    themeToggleBtn.innerText = newTheme === 'dark' ? '🌙' : '☀️';
+});
+
+// Dasturni ishga tushirish
+renderSidebar();
+loadLesson(currentLessonIndex);</script>
+</body>
+</html>

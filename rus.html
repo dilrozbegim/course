@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'quv Platformasi - Iqtisodiyot</title>
+    <link rel="stylesheet" href="text.css">
+</head>
+<body data-theme="dark">
+    <nav>
+    <div class="nav-links">
+        <a href="kurs.html#kurslar jadvali">Boshqa kurslar</a>
+        <a href="#" class="active">Darslar</a>
+    </div>
+    
+    <div class="nav-actions">
+        <select id="langSelect" class="lang-dropdown">
+            <option value="uz">UZ</option>
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+        </select>
+        <button id="themeToggle" class="btn-outline toggle-btn">☀️</button>
+        <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+    </div>
+</nav>
+
+    <div class="course-container animate-fade-up">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 id="courseName">Rus tili Kursi</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%;"></div>
+                </div>
+                
+            </div>
+            <ul class="lesson-list" id="lessonList"></ul>
+        </aside>
+
+        <main class="content-area">
+            <div class="lesson-card">
+                <h1 id="lessonTitle">Mavzu yuklanmoqda...</h1>
+                <div class="glowing-line"></div>
+                
+                <div id="lessonContent" class="theory-section"></div>
+
+                <div class="task-window">
+                    <div class="task-header">
+                        <span>📝 Mustahkamlash uchun topshiriq</span>
+                    </div>
+                    <div id="lessonTask" class="task-body"></div>
+                    <div class="task-footer">
+                        <button class="btn-complete" onclick="markAsDone()">Mavzuni yakunlash</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+// --- TEMANI O'ZGARTIRISH ---
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeToggle.innerText = isDark ? '🌙' : '☀️';
+});
+
+// --- INTERFEYS TARJIMALARI ---
+const uiTranslations = {
+    uz: { home: "Bosh sahifa", complete: "Mavzuni yakunlash", task: "📝 Mustahkamlash uchun topshiriq", alert: "Barakalla! Mavzuni o'zlashtirdingiz." },
+    ru: { home: "Главная", complete: "Завершить тему", task: "📝 Задание для закрепления", alert: "Отлично! Тема успешно освоена." },
+    en: { home: "Home", complete: "Complete Topic", task: "📝 Reinforcement Task", alert: "Well done! Topic mastered successfully." }
+};
+
+// --- BARCHA DARS MA'LUMOTLARI (3 TILDA, 14 TA DARS) ---
+// --- BARCHA DARS MA'LUMOTLARI (3 TILDA, 14 TA DARS) ---
+const courseData = [
+    {
+        // 1-MAVZU
+        uz: {
+            title: "1-dars: Rus tili alifbosi, Fonetika va Otlarning rodlari",
+            content: `
+                <p>Rus tili grammatikasining asosi otlarning <b>rodlari (Genders)</b> bilan tanishishdan boshlanadi. Rus tilida barcha otlar uchta rodga bo‘linadi: Muzskoy (erkak), Jenskiy (ayol) va Sredniy (o'rta) rod. Buni bilish juda muhim, chunki sifatlar va fe'llar aynan rodga qarab o‘zgaradi.</p><br>
+                <p><b>Rodlarni farqlash qoidalari:</b></p>
+                <ul>
+                    <li><b>Muzskoy rod (Erkak):</b> Undosh harf bilan yoki "-й", "-ь" bilan tugaydigan so‘zlar (Masalan: Стол, Музей, Словарь).</li>
+                    <li><b>Jenskiy rod (Ayol):</b> "-а", "-я" yoki "-ь" bilan tugaydigan so‘zlar (Masalan: Мама, Песня, Тетрадь).</li>
+                    <li><b>Sredniy rod (O'rta):</b> "-о", "-е" bilan tugaydigan so‘zlar (Masalan: Окно, Море, Здание).</li>
+                </ul><br>
+                <p><b>Grammatika va Padejga kirish:</b> Rus tilida 6 ta padej (kelishik) mavjud. Ushbu darsda biz <b>Imenitelnaya padej</b> (Bosh kelishik) bilan tanishamiz. U "Кто? Что?" (Kim? Nima?) savollariga javob beradi va so‘zning lug‘atdagi asosiy shakli hisoblanadi.</p><br>
+                <p><b>Slovar (Lug'at):</b></p>
+                <ul>
+                    <li>Здравствуйте (Zdrastvuyte) – Assalomu alaykum</li>
+                    <li>Учитель (Uchitel) – O'qituvchi (Muzskoy)</li>
+                    <li>Студентка (Studentka) – Talaba qiz (Jenskiy)</li>
+                    <li>Солнце (Solntse) – Quyosh (Sredniy)</li>
+                </ul><br>
+                <p>Rus tilida urg‘u (udarenie) juda muhim rol o‘ynaydi. Bir xil yoziladigan so‘zlar urg‘u almashishi bilan ma'nosi o‘zgarishi mumkin. Masalan, "зАмок" (qasr) va "замОк" (qulf).</p>
+            `,
+            task: "Quyidagi so'zlarni rodlarga ajrating: Книга, Компьютер, Поле, Машина, Телефон, Имя."
+        },
+        ru: {
+            title: "Урок 1: Алфавит, Фонетика и Род имен существительных",
+            content: `
+                <p>Изучение русского языка начинается с понимания системы <b>родов имен существительных</b>. В русском языке все существительные делятся на три рода: мужской, женский и средний. Это фундаментальное правило, так как от рода существительного зависит окончание прилагательных, местоимений и глаголов в прошедшем времени.</p><br>
+                <p><b>Как определить род:</b></p>
+                <ul>
+                    <li><b>Мужской род:</b> Слова, оканчивающиеся на согласную, "-й" или "-ь" (Стол, Герой, Словарь).</li>
+                    <li><b>Женский род:</b> Слова на "-а", "-я" или "-ь" (Страна, Земля, Ночь).</li>
+                    <li><b>Средний род:</b> Слова на "-о", "-е", "-мя" (Облако, Солнце, Время).</li>
+                </ul><br>
+                <p><b>Грамматика и падежи:</b> В русском языке существует 6 падежей. На первом этапе мы изучаем <b>Именительный падеж</b>. Он отвечает на вопросы "Кто? Что?" и является начальной формой слова. Существительное в именительном падеже обычно является подлежащим в предложении.</p><br>
+                <p><b>Словарь (Vocabulary):</b></p>
+                <ul>
+                    <li>Книга (Кни-га) – Книга</li>
+                    <li>Человек (Че-ло-век) – Человек</li>
+                    <li>Работа (Ра-бо-та) – Работа</li>
+                    <li>Место (Мес-то) – Место</li>
+                </ul><br>
+                <p>Важно помнить о правилах произношения: буква "О" без ударения часто произносится как "А" (например, слово "Молоко" произносится как [малако]). Правильное ударение — залог того, что вас поймут правильно.</p>
+            `,
+            task: "Распределите слова по родам: Книга, Компьютер, Поле, Машина, Телефон, Имя."
+        },
+        en: {
+            title: "Lesson 1: Alphabet, Phonetics, and Noun Gender",
+            content: `
+                <p>The foundation of Russian grammar starts with understanding <b>noun genders</b>. In Russian, every noun is categorized into one of three genders: Masculine, Feminine, or Neuter. This is crucial because adjectives, pronouns, and past-tense verbs must agree with the gender of the noun they describe.</p><br>
+                <p><b>Gender Rules:</b></p>
+                <ul>
+                    <li><b>Masculine:</b> Nouns ending in a consonant, "-й", or some in "-ь" (e.g., Stol - table, Muzey - museum).</li>
+                    <li><b>Feminine:</b> Nouns ending in "-а", "-я", or some in "-ь" (e.g., Mama - mother, Pesnya - song).</li>
+                    <li><b>Neuter:</b> Nouns ending in "-о", "-е" (e.g., Okno - window, More - sea).</li>
+                </ul><br>
+                <p><b>Grammar and Cases:</b> Russian has 6 grammatical cases. This lesson focuses on the <b>Nominative Case</b>. It answers the questions "Who? What?" and is the dictionary form of a word. It usually acts as the subject of a sentence.</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Uchitel (Teacher - Masc.)</li>
+                    <li>Studentka (Student - Fem.)</li>
+                    <li>Zdaniye (Building - Neut.)</li>
+                    <li>Yazyk (Language/Tongue)</li>
+                </ul><br>
+                <p>Pronunciation tip: Stress (udarenie) is vital in Russian. For instance, the letter "O" sounds like "A" when unstressed (vowel reduction). Mastering gender and stress early on makes future grammar much easier.</p>
+            `,
+            task: "Categorize the following words by gender: Kniga, Kompyuter, Pole, Mashina, Telefon, Imya."
+        }
+    },
+    {
+        // 2-MAVZU
+        uz: {
+            title: "2-dars: Shaxsiy olmoshlar va Predlojniy padej (O'rin-payt)",
+            content: `
+                <p>Ushbu darsda biz <b>Shaxsiy olmoshlar</b> (Ya, Ty, On, Ona...) va rus tilidagi eng ko‘p qo‘llaniladigan <b>Predlojniy padej</b> (O'rin-payt kelishigi)ni o‘rganamiz. Bu padej asosan narsaning qayerda joylashganini ko‘rsatish uchun ishlatiladi.</p><br>
+                <p><b>Shaxsiy olmoshlar (Lichnie mestoimeniya):</b></p>
+                <ul>
+                    <li>Я (Men), Ты (Sen), Он/Она/Оно (U)</li>
+                    <li>Мы (Biz), Вы (Siz), Они (Ular)</li>
+                </ul><br>
+                <p><b>Predlojniy padej (Kelishik 6):</b> Savoli: "О ком? О чём? Где?" (Kim haqida? Nima haqida? Qayerda?). Joylashuvni bildirish uchun "В" (ichida) yoki "НА" (ustida/da) predloglari ishlatiladi. <br><b>Qoida:</b> Otlarning oxiriga odatda <b>"-е"</b> qo‘shimchasi qo‘shiladi.</p>
+                <ul>
+                    <li>Город (Shahar) -> В город<b>е</b> (Shaharda)</li>
+                    <li>Школа (Maktab) -> В школ<b>е</b> (Maktabda)</li>
+                    <li>Стол (Stol) -> На стол<b>е</b> (Stolda)</li>
+                </ul><br>
+                <p><b>Slovar (Lug'at):</b></p>
+                <ul>
+                    <li>Где? (Gde) – Qayerda?</li>
+                    <li>Здесь (Zdes) – Shu yerda</li>
+                    <li>Там (Tam) – U yerda</li>
+                    <li>Дом (Dom) – Uy</li>
+                    <li>Университет (Universitet) – Universitet</li>
+                </ul><br>
+                <p>Eslatma: Ba'zi so‘zlar predlojniy padejda "-у" bilan tugaydi. Masalan: в сад<b>у</b> (bog'da), в лес<b>у</b> (o'rmonda), в шкаф<b>у</b> (shkafda). Bularni yodlab qolish kerak.</p>
+            `,
+            task: "Qavs ichidagi so'zlarni kerakli shaklga keltiring: Я живу в (Ташкент). Книга лежит на (стол)."
+        },
+        ru: {
+            title: "Урок 2: Личные местоимения и Предложный падеж",
+            content: `
+                <p>На этом уроке мы изучим <b>Личные местоимения</b> и познакомимся с <b>Предложным падежом</b>. Это первый падеж, который начинают изучать иностранцы, так как он необходим для описания местоположения предметов и людей.</p><br>
+                <p><b>Личные местоимения:</b></p>
+                <ul>
+                    <li>Я, Ты, Он, Она, Оно (Единственное число)</li>
+                    <li>Мы, Вы, Они (Множественное число)</li>
+                </ul><br>
+                <p><b>Предложный падеж (Где?):</b> Для обозначения места используются предлоги "В" и "На". Большинство существительных в этом падеже получают окончание <b>"-е"</b>.</p>
+                <ul>
+                    <li>Парк -> В парк<b>е</b></li>
+                    <li>Газета -> В газет<b>е</b></li>
+                    <li>Окно -> На окн<b>е</b></li>
+                </ul><br>
+                <p><b>Словарь (Vocabulary):</b></p>
+                <ul>
+                    <li>Город (Go-rod) – Город</li>
+                    <li>Комната (Kom-na-ta) – Комната</li>
+                    <li>Центр (Tsentr) – Центр</li>
+                    <li>Словарь (Slo-var) – Словарь</li>
+                </ul><br>
+                <p>Особое внимание: если слово оканчивается на "-ия" (Россия), в предложном падеже окончание будет "-ии" (в Росси<b>и</b>). Также помните о вежливой форме "Вы", которая используется при общении с незнакомыми людьми или старшими по возрасту.</p>
+            `,
+            task: "Поставьте слова в скобках в правильную форму: Я живу в (Ташкент). Книга лежит на (стол)."
+        },
+        en: {
+            title: "Lesson 2: Personal Pronouns and the Prepositional Case",
+            content: `
+                <p>In this lesson, we cover <b>Personal Pronouns</b> and introduce the <b>Prepositional Case</b>. This case is primarily used to indicate location ("where something is") and to talk about topics ("about whom/what").</p><br>
+                <p><b>Personal Pronouns:</b></p>
+                <ul>
+                    <li>Ya (I), Ty (You - informal), On/Ona/Ono (He/She/It)</li>
+                    <li>My (We), Vy (You - formal/plural), Oni (They)</li>
+                </ul><br>
+                <p><b>The Prepositional Case:</b> When answering the question "Gde?" (Where?), we use the prepositions "V" (In) or "Na" (On). The standard ending for nouns in this case is <b>"-e"</b>.</p>
+                <ul>
+                    <li>Magazin (Shop) -> V magazin<b>e</b> (In the shop)</li>
+                    <li>Stol (Table) -> Na stol<b>e</b> (On the table)</li>
+                </ul><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Gde (Where)</li>
+                    <li>Zdes (Here)</li>
+                    <li>Tam (There)</li>
+                    <li>Ulitza (Street)</li>
+                </ul><br>
+                <p>Grammar Note: Some nouns have an exceptional ending <b>"-u"</b> in the prepositional case when indicating location, such as "v les<b>u</b>" (in the forest) or "v pol<b>u</b>" (on the floor). Always pay attention to these irregular forms.</p>
+            `,
+            task: "Change the nouns in brackets: Ya zhivu v (Tashkent). Kniga lezhit na (stol)."
+        }
+    },
+    {
+        // 3-MAVZU
+        uz: {
+            title: "3-dars: Egalik olmoshlari va Vinitelniy padej (Tushum)",
+            content: `
+                <p>Bugungi darsimizda narsalarning kimga tegishli ekanligini aytishni o‘rganamiz (<b>Egalik olmoshlari</b>) va <b>Vinitelniy padej</b> (Tushum kelishigi) bilan tanishamiz. Bu padej harakat yo‘naltirilgan obyektni bildiradi.</p><br>
+                <p><b>Egalik olmoshlari (Pritiyajatelnie mestoimeniya):</b> Ular otning rodiga moslashishi shart!</p>
+                <ul>
+                    <li>Muzskoy: Мой (Mening), Твой (Sening), Наш (Bizning), Ваш (Sizning)</li>
+                    <li>Jenskiy: Моя, Твоя, Наша, Ваша</li>
+                    <li>Sredniy: Моё, Твоё, Наше, Ваше</li>
+                    <li><i>Eslatma:</i> "Его" (uning - o'g'il), "Её" (uning - qiz), "Их" (ularning) olmoshlari o'zgarmaydi.</li>
+                </ul><br>
+                <p><b>Vinitelniy padej (Kelishik 4):</b> Savoli: "Кого? Что?" (Kimni? Nimani?). <br><b>Qoida:</b> Muzskoy (jonsiz) va Sredniy rodlar o'zgarmaydi. Jenskiy roddagi "-а" harfi <b>"-у"</b> ga, "-я" esa <b>"-ю"</b> ga o'zgaradi.</p>
+                <ul>
+                    <li>Я читаю книг<b>у</b> (Men kitob o'qiyapman).</li>
+                    <li>Он видит машин<b>у</b> (U mashinani ko'ryapti).</li>
+                </ul><br>
+                <p><b>Slovar (Lug'at):</b></p>
+                <ul>
+                    <li>Семья (Semya) – Oila</li>
+                    <li>Друг (Drug) – Do'st</li>
+                    <li>Машина (Mashina) – Mashina</li>
+                    <li>Газета (Gazeta) – Gazeta</li>
+                </ul>
+            `,
+            task: "Mening oilam, Sening do'sting, Bizning uyimiz birikmalarini rus tiliga tarjima qiling."
+        },
+        ru: {
+            title: "Урок 3: Притяжательные местоимения и Винительный падеж",
+            content: `
+                <p>На третьем уроке мы научимся говорить о принадлежности вещей (<b>Притяжательные местоимения</b>) и изучим <b>Винительный падеж</b>. Винительный падеж используется для обозначения прямого объекта, на который направлено действие.</p><br>
+                <p><b>Притяжательные местоимения:</b> Они всегда согласуются с родом существительного.</p>
+                <ul>
+                    <li>Мужской род: Мой, Твой, Наш, Ваш (Мой стол)</li>
+                    <li>Женский род: Моя, Твоя, Наша, Ваша (Моя ручка)</li>
+                    <li>Средний род: Моё, Твоё, Наше, Ваше (Моё окно)</li>
+                </ul><br>
+                <p><b>Винительный падеж (Кого? Что?):</b> Мужской род (неодушевленные) и Средний род сохраняют форму именительного падежа. У существительных женского рода окончания "-а" меняется на <b>"-у"</b>, а "-я" на <b>"-ю"</b>.</p>
+                <ul>
+                    <li>Слушать музыку (Музыка -> Музыку)</li>
+                    <li>Купить сумку (Сумка -> Сумку)</li>
+                </ul><br>
+                <p><b>Словарь (Vocabulary):</b></p>
+                <ul>
+                    <li>Чай (Chay) – Чай</li>
+                    <li>Кофе (Ko-fe) – Кофе</li>
+                    <li>Завтрак (Zav-trak) – Завтрак</li>
+                    <li>Обед (O-bed) – Обед</li>
+                </ul>
+            `,
+            task: "Переведите на русский: Моя семья, Твой друг, Наш дом."
+        },
+        en: {
+            title: "Lesson 3: Possessive Pronouns and the Accusative Case",
+            content: `
+                <p>In this lesson, we will learn how to indicate ownership (<b>Possessive Pronouns</b>) and explore the <b>Accusative Case</b>. The Accusative case is used for the direct object of a sentence—the person or thing receiving the action of a verb.</p><br>
+                <p><b>Possessive Pronouns:</b> These must match the gender of the noun they modify.</p>
+                <ul>
+                    <li>Masculine: Moy (My), Tvoy (Your), Nash (Our), Vash (Your - formal)</li>
+                    <li>Feminine: Moya, Tvoya, Nasha, Vasha</li>
+                    <li>Neuter: Moyo, Tvoyo, Nashe, Vashe</li>
+                </ul><br>
+                <p><b>The Accusative Case (Who? What?):</b> For inanimate masculine and all neuter nouns, the form stays the same as the Nominative. For feminine nouns, the ending "-a" changes to <b>"-u"</b> and "-ya" changes to <b>"-yu"</b>.</p>
+                <ul>
+                    <li>Ya lyublyu Rossiy<b>u</b> (I love Russia).</li>
+                    <li>On pyot vod<b>u</b> (He is drinking water).</li>
+                </ul><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Semya (Family)</li>
+                    <li>Drug (Friend)</li>
+                    <li>Voda (Water)</li>
+                    <li>Pivo (Beer - often used in grammar examples!)</li>
+                </ul>
+            `,
+            task: "Translate into Russian: My family, Your friend, Our house."
+        }
+    },
+    {
+        // 4-MAVZU
+        uz: {
+            title: "4-dars: Roditelniy padej (Qaratqich kelishigi) – Kimniki? Nimaning?",
+            content: `
+                <p><b>Roditelniy padej</b> rus tilidagi eng murakkab, ammo eng ko‘p ishlatiladigan kelishiklardan biridir. U asosan egalikni (kimniki?), biror narsaning yo‘qligini (net) va miqdor-darajani bildirish uchun xizmat qiladi.</p><br>
+                <p><b>Savollari:</b> Кого? Чего? (Kimning? Nimaning? / Kim yo'q? Nima yo'q?).</p>
+                <p><b>Asosiy qoidalar:</b></p>
+                <ul>
+                    <li><b>Muzskoy rod:</b> Undosh bilan tugasa <b>"-а"</b>, "-й" bilan tugasa <b>"-я"</b> qo‘shiladi (Стол -> Стола, Музей -> Музея).</li>
+                    <li><b>Jenskiy rod:</b> "-а" bo‘lsa <b>"-ы"</b>, "-я" yoki "-ь" bo‘lsa <b>"-и"</b> bo‘ladi (Мама -> Мамы, Неделя -> Недели).</li>
+                    <li><b>Sredniy rod:</b> "-о" bo‘lsa <b>"-а"</b>, "-е" bo‘lsa <b>"-я"</b> bo‘ladi (Окно -> Окна, Море -> Моря).</li>
+                </ul><br>
+                <p><b>"Нет" (Yo'q) so'zi bilan ishlatilishi:</b> Rus tilida inkor jumlalarida ot har doim Roditelniy padejda bo‘ladi. Masalan: "У меня нет машин<b>ы</b>" (Menda mashina yo'q), "Нет билет<b>а</b>" (Bilet yo'q).</p><br>
+                <p><b>Slovar (Lug'at):</b></p>
+                <ul>
+                    <li>Книга брата – Akamning kitobi</li>
+                    <li>Стакан воды – Bir stakan suv</li>
+                    <li>Центр города – Shahar markazi</li>
+                    <li>Много времени – Ko'p vaqt</li>
+                </ul><br>
+                <p>Eslatma: Sonlar bilan ishlatilganda (2, 3, 4) ot birlikdagi roditelniy padejda turadi: 2 стол<b>а</b>, 3 машин<b>ы</b>.</p>
+            `,
+            task: "Quyidagilarni tarjima qiling: Do'stimning uyi, Suv yo'q, 4 ta kitob."
+        },
+        ru: {
+            title: "Урок 4: Родительный падеж – Кого? Чего?",
+            content: `
+                <p><b>Родительный падеж</b> играет ключевую роль в русской грамматике. Он используется для выражения принадлежности, отсутствия чего-либо (с отрицанием "нет"), а также после числительных и предлогов места (у, из, от, до, без).</p><br>
+                <p><b>Вопросы:</b> Кого? Чего? (в значении "нет кого/чего" или "чей?").</p>
+                <p><b>Окончания существительных:</b></p>
+                <ul>
+                    <li><b>Мужской род:</b> окончание <b>-а / -я</b> (Брат -> Брата, Чай -> Чая).</li>
+                    <li><b>Женский род:</b> окончание <b>-ы / -и</b> (Сестра -> Сестры, Книга -> Книги).</li>
+                    <li><b>Средний род:</b> окончание <b>-а / -я</b> (Письмо -> Письма, Поле -> Поля).</li>
+                </ul><br>
+                <p><b>Использование с предлогами:</b> Родительный падеж всегда используется после предлогов: <i>из</i> (откуда?), <i>без</i> (без кого?), <i>после</i> (после чего?). Пример: Я из Узбекистан<b>а</b>. Кофе без сахар<b>а</b>.</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Отец (Otets) – Отец</li>
+                    <li>Деньги (Dengi) – Деньги</li>
+                    <li>Группа (Gruppa) – Группа</li>
+                    <li>Друг (Drug) – Друг</li>
+                </ul><br>
+                <p>Важно: После слов "много", "мало", "сколько" существительное всегда стоит в родительном падеже (много людей, мало места).</p>
+            `,
+            task: "Переведите: Дом друга, Нет воды, 4 книги."
+        },
+        en: {
+            title: "Lesson 4: The Genitive Case – Of whom? Of what?",
+            content: `
+                <p>The <b>Genitive Case</b> is used to indicate possession, absence, or origin. It is often translated as the word "of" in English or using the possessive "'s".</p><br>
+                <p><b>Questions:</b> Kogo? Chego? (Whose? / Absence of what?).</p>
+                <p><b>Noun Endings:</b></p>
+                <ul>
+                    <li><b>Masculine:</b> Consonant adds <b>-a</b>, "-y" becomes <b>-ya</b> (Example: Drug -> Druga).</li>
+                    <li><b>Feminine:</b> "-a" becomes <b>-y</b>, "-ya" becomes <b>-i</b> (Example: Kniga -> Knigi).</li>
+                    <li><b>Neuter:</b> "-o" becomes <b>-a</b>, "-e" becomes <b>-ya</b> (Example: Okno -> Okna).</li>
+                </ul><br>
+                <p><b>Negative Constructions:</b> In Russian, when you say "there is no..." (Net), the subject must be in the Genitive case. For example: "U menya net vremen<b>i</b>" (I have no time).</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Stakan vody – A glass of water</li>
+                    <li>Bez saxara – Without sugar</li>
+                    <li>Dlya tebya – For you</li>
+                    <li>Posle uroka – After the lesson</li>
+                </ul><br>
+                <p>Pro Tip: The Genitive is also used for counting. Use it for numbers 2, 3, and 4 (e.g., 2 goda - 2 years).</p>
+            `,
+            task: "Translate: Friend's house, No water, 4 books."
+        }
+    },
+    {
+        // 5-MAVZU
+        uz: {
+            title: "5-dars: Datelniy padej (Jo'nalish kelishigi) – Kimga? Nimaga?",
+            content: `
+                <p><b>Datelniy padej</b> harakatning kimga yoki nimaga yo‘naltirilganini bildiradi. Odatda "bermoq", "aytmoq", "qo‘ng‘iroq qilmoq" kabi fe’llar bilan ishlatiladi.</p><br>
+                <p><b>Savollari:</b> Кому? Чему? (Kimga? Nimaga?).</p>
+                <p><b>Qoidalar:</b></p>
+                <ul>
+                    <li><b>Muzskoy va Sredniy:</b> <b>"-у"</b> yoki <b>"-ю"</b> qo‘shiladi (Друг -> Другу, Окно -> Окну).</li>
+                    <li><b>Jenskiy:</b> "-а / -я" o'rniga <b>"-е"</b> qo‘yiladi (Мама -> Маме, Подруга -> Подруге).</li>
+                </ul><br>
+                <p><b>Yoshni aytish:</b> Rus tilida yoshni aytishda shaxs Datelniy padejda bo‘lishi shart. Masalan: "Мн<b>е</b> 20 лет" (Menga 20 yosh), "Брат<b>у</b> 25 лет" (Akamga 25 yosh).</p><br>
+                <p><b>Slovar (Lug'at):</b></p>
+                <ul>
+                    <li>Звонить (Zvonit) – Qo'ng'iroq qilmoq</li>
+                    <li>Помогать (Pomogat) – Yordam bermoq</li>
+                    <li>Давать (Davat) – Bermoq</li>
+                    <li>Радоваться (Radovatsya) – Xursand bo'lmoq</li>
+                </ul><br>
+                <p><b>Predloglar:</b> "К" (yoniga) va "По" (bo'ylab/bo'yicha) predloglari doim Datelniy padejni talab qiladi. Masalan: "Идти к врач<b>у</b>" (Shifokorning yaniga bormoq).</p>
+            `,
+            task: "Quyidagilarni rus tiliga o'giring: Onamga qo'ng'iroq qilyapman, Menga 21 yosh, Do'stimga yordam beraman."
+        },
+        ru: {
+            title: "Урок 5: Дательный падеж – Кому? Чему?",
+            content: `
+                <p><b>Дательный падеж</b> используется для обозначения адресата действия. Мы используем его, когда даем что-то, говорим кому-то или помогаем кому-то.</p><br>
+                <p><b>Вопросы:</b> Кому? Чему? (кому мы направляем действие?).</p>
+                <p><b>Изменение окончаний:</b></p>
+                <ul>
+                    <li><b>Мужской и Средний род:</b> окончания <b>-у / -ю</b> (Студент -> Студенту, Море -> Морю).</li>
+                    <li><b>Женский род:</b> окончание <b>-е</b> (Москва -> Москве, Сестра -> Сестре).</li>
+                </ul><br>
+                <p><b>Возраст:</b> В русском языке возраст всегда выражается через дательный падеж. Не "Я имею 20 лет", а "Мне 20 лет". Субъект в этом случае — это тот, кому "даются" годы.</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Совет (Sovet) – Совет</li>
+                    <li>Подарок (Podarok) – Подарок</li>
+                    <li>Писать (Pisat) – Писать</li>
+                    <li>Отвечать (Otvechat) – Отвечать</li>
+                </ul><br>
+                <p><b>Предлоги:</b> Предлог <i>К</i> указывает направление к человеку или объекту (Идти к другу). Предлог <i>ПО</i> часто указывает на способ связи (По телефону, По интернету).</p>
+            `,
+            task: "Переведите: Я звоню маме, Мне 21 год, Помогаю другу."
+        },
+        en: {
+            title: "Lesson 5: The Dative Case – To whom? To what?",
+            content: `
+                <p>The <b>Dative Case</b> is the "giving" case. It is used for the indirect object of a sentence—the person or thing receiving the action.</p><br>
+                <p><b>Questions:</b> Komu? Chemu? (To whom? To what?).</p>
+                <p><b>Grammar Rules:</b></p>
+                <ul>
+                    <li><b>Masculine/Neuter:</b> End in <b>-u</b> or <b>-yu</b> (Example: Gorod -> Gorodu).</li>
+                    <li><b>Feminine:</b> Ends in <b>-e</b> (Example: Gazeta -> Gazete).</li>
+                </ul><br>
+                <p><b>Expressing Age:</b> Unlike English where you "are" a certain age, in Russian, age is "given" to you. "Mne 20 let" literally translates to "To me is 20 years".</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Zvonit – To call (by phone)</li>
+                    <li>Davat – To give</li>
+                    <li>Pomogat – To help</li>
+                    <li>Podarok – A gift</li>
+                </ul><br>
+                <p><b>Common Usage:</b> Use the preposition 'K' when moving towards a person. For example: "Idti k vrachu" (Going to the doctor).</p>
+            `,
+            task: "Translate: I am calling mom, I am 21 years old, Helping a friend."
+        }
+    },
+    {
+        // 6-MAVZU
+        uz: {
+            title: "6-dars: Tvoritelniy padej (Chiqish/Birgalik kelishigi) – Kim bilan? Nima bilan?",
+            content: `
+                <p><b>Tvoritelniy padej</b> asosan qurol-asbob (nima bilan?) yoki birgalikda (kim bilan?) amalga oshirilgan harakatlarni ifodalash uchun ishlatiladi. Shuningdek, kasblarni aytishda ham qo‘llaniladi.</p><br>
+                <p><b>Savollari:</b> Кем? Чем? (Kim bilan/bo'lib? Nima bilan?).</p>
+                <p><b>Qoidalar:</b></p>
+                <ul>
+                    <li><b>Muzskoy va Sredniy:</b> <b>"-ом"</b> yoki <b>"-ем"</b> (Друг -> Другом, Окно -> Окном).</li>
+                    <li><b>Jenskiy:</b> <b>"-ой"</b> yoki <b>"-ей"</b> (Мама -> Мамой, Песня -> Песней).</li>
+                </ul><br>
+                <p><b>Kasb va Lavozim:</b> "Men dasturchiman" deyish uchun "Я работаю программист<b>ом</b>" yoki "Я буду директор<b>ом</b>" kabi birikmalar ishlatiladi.</p><br>
+                <p><b>"С" (Bilan) predlogi:</b> Kimdir bilan birga ekanligingizni aytish uchun "С" ishlatiladi: "Чай с сахар<b>ом</b>" (Shakarli choy), "Гулять с друг<b>ом</b>" (Do'st bilan sayr qilish).</p><br>
+                <p><b>Slovar (Lug'at):</b></p>
+                <ul>
+                    <li>Интересоваться (Interesovatsya) – Qiziqmoq</li>
+                    <li>Заниматься (Zanimatsya) – Shug'ullanmoq</li>
+                    <li>Ручка (Ruchka) – Ruchka</li>
+                    <li>Хлеб (Xleb) – Non</li>
+                </ul>
+            `,
+            task: "Gaplarni to'ldiring: Men frontendchi (программист) bo'lib ishlayman. Men do'stim (друг) bilan gaplashyapman."
+        },
+        ru: {
+            title: "Урок 6: Творительный падеж – Кем? Чем?",
+            content: `
+                <p><b>Творительный падеж</b> используется для описания инструментов действия (писать ручкой) и компании (с кем-то). Также он незаменим при описании профессий и интересов.</p><br>
+                <p><b>Вопросы:</b> Кем? Чем? (с кем/чем? в качестве кого?).</p>
+                <p><b>Окончания:</b></p>
+                <ul>
+                    <li><b>Мужской/Средний род:</b> окончания <b>-ом / -ем</b> (Стол -> Столом, Море -> Морем).</li>
+                    <li><b>Женский род:</b> окончание <b>-ой / -ей</b> (Страна -> Страной, Семья -> Семьёй).</li>
+                </ul><br>
+                <p><b>Профессии:</b> После глаголов <i>быть, стать, работать</i> существительное всегда стоит в творительном падеже. Пример: Он хочет стать врач<b>ом</b>.</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Спорт (Sport) – Спорт</li>
+                    <li>Музыка (Muzyka) – Музыка</li>
+                    <li>Вилка (Vilka) – Вилка</li>
+                    <li>Ложка (Lozhka) – Ложка</li>
+                </ul><br>
+                <p>Важно: Творительный падеж также используется для выражения времени суток или сезонов: утр<b>ом</b> (утром), зим<b>ой</b> (зимой).</p>
+            `,
+            task: "Дополните: Я работаю программист<b>ом</b>. Я говорю с друг<b>ом</b>."
+        },
+        en: {
+            title: "Lesson 6: The Instrumental Case – With whom? With what?",
+            content: `
+                <p>The <b>Instrumental Case</b> describes the means or tools used to perform an action (e.g., writing with a pen) and companionship (e.g., walking with a friend).</p><br>
+                <p><b>Questions:</b> Kem? Chem? (By whom/what? With whom/what?).</p>
+                <p><b>Noun Endings:</b></p>
+                <ul>
+                    <li><b>Masculine/Neuter:</b> End in <b>-om</b> or <b>-em</b> (Example: Chay -> Chayem).</li>
+                    <li><b>Feminine:</b> Ends in <b>-oy</b> or <b>-ey</b> (Example: Voda -> Vodoy).</li>
+                </ul><br>
+                <p><b>Jobs and Hobbies:</b> When you talk about your profession or what you are "interested in", use this case. "Ya interesuyus muzik<b>oy</b>" (I am interested in music).</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>S (With) – Preposition for companionship</li>
+                    <li>Ruchka (Pen)</li>
+                    <li>Nozh (Knife)</li>
+                    <li>Zanimatsya (To be occupied with/To study)</li>
+                </ul><br>
+                <p>Grammar Tip: Use this case for seasons and times of day. "Letom" (In summer), "Vecherom" (In the evening).</p>
+            `,
+            task: "Complete: I work as a programmer. I am talking with a friend."
+        }
+    },
+    {
+        // 7-MAVZU
+        uz: {
+            title: "7-dars: Fe'llarning hozirgi zamonda tuslanishi (1 va 2-guruh)",
+            content: `
+                <p>Rus tilida fe'llar ikki xil tuslanish guruhiga bo‘linadi. Buni bilish fe'llarning shaxs-songa qarab to‘g‘ri o‘zgarishini ta'minlaydi.</p><br>
+                <p><b>1-guruh (I spryajenie):</b> Odatda "-ать", "-еть", "-оть" bilan tugaydigan fe'llar. <br>Masalan: <b>Читать</b> (o'qimoq).</p>
+                <ul>
+                    <li>Я чита<b>ю</b>, Ты чита<b>ешь</b></li>
+                    <li>Он/Она чита<b>ет</b>, Мы чита<b>ем</b></li>
+                    <li>Вы чита<b>ете</b>, Они чита<b>ют</b></li>
+                </ul><br>
+                <p><b>2-guruh (II spryajenie):</b> Odatda "-ить" bilan tugaydigan fe'llar. <br>Masalan: <b>Говорить</b> (gapirmoq).</p>
+                <ul>
+                    <li>Я говор<b>ю</b>, Ты говор<b>ишь</b></li>
+                    <li>Он/Она говор<b>ит</b>, Мы говор<b>им</b></li>
+                    <li>Вы говор<b>ите</b>, Они говор<b>ят</b></li>
+                </ul><br>
+                <p><b>Slovar (Lug'at):</b></p>
+                <ul>
+                    <li>Знать (Znat) – Bilmoq</li>
+                    <li>Понимать (Ponimat) – Tushunmoq</li>
+                    <li>Любить (Lyubit) – Sevmoq/Yoqtirmoq</li>
+                    <li>Работать (Rabotat) – Ishlamoq</li>
+                </ul>
+            `,
+            task: "Ushbu fe'llarni 'Ya' (Men) va 'Oni' (Ular) shaxslari uchun tuslang: Работать, Писать, Любить."
+        },
+        ru: {
+            title: "Урок 7: Спряжение глаголов в настоящем времени",
+            content: `
+                <p>В русском языке глаголы делятся на два типа спряжения: первое и второе. От типа спряжения зависят окончания глагола при изменении по лицам и числам.</p><br>
+                <p><b>1-е спряжение:</b> Большинство глаголов на <i>-ать, -еть, -уть</i>. <br>Пример: <b>Делать</b> (делать).</p>
+                <ul>
+                    <li>Я дела<b>ю</b>, Ты дела<b>ешь</b>, Он дела<b>ет</b></li>
+                    <li>Мы дела<b>ем</b>, Вы дела<b>ете</b>, Они дела<b>ют</b></li>
+                </ul><br>
+                <p><b>2-е спряжение:</b> Большинство глаголов на <i>-ить</i>. <br>Пример: <b>Смотреть</b> (искл.) или <b>Говорить</b>.</p>
+                <ul>
+                    <li>Я говор<b>ю</b>, Ты говор<b>ишь</b>, Он говор<b>ит</b></li>
+                    <li>Мы говор<b>им</b>, Вы говор<b>ите</b>, Они говор<b>ят</b></li>
+                </ul><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Думать (Dumat) – Думать</li>
+                    <li>Спрашивать (Sprashivat) – Спрашивать</li>
+                    <li>Помнить (Pomnit) – Помнить</li>
+                    <li>Жить (Zhit) – Жить</li>
+                </ul><br>
+                <p>Совет: Запомните 11 глаголов-исключений (гнать, держать, смотреть, видеть и др.), которые относятся ко второму спряжению, хотя заканчиваются не на -ить.</p>
+            `,
+            task: "Проспрягайте глаголы для 'Я' и 'Они': Работать, Писать, Любить."
+        },
+        en: {
+            title: "Lesson 7: Verb Conjugation in Present Tense",
+            content: `
+                <p>Russian verbs are divided into two main conjugation groups. Knowing which group a verb belongs to tells you which endings to use for different persons (I, You, He, etc.).</p><br>
+                <p><b>Group 1 (First Conjugation):</b> Mostly verbs ending in <i>-at, -et</i>. <br>Example: <b>Chitat</b> (To read).</p>
+                <ul>
+                    <li>Ya chita<b>yu</b>, Ty chita<b>yesh</b></li>
+                    <li>On/Ona chita<b>yet</b>, My chita<b>yem</b></li>
+                    <li>Vy chita<b>yete</b>, Oni chita<b>yut</b></li>
+                </ul><br>
+                <p><b>Group 2 (Second Conjugation):</b> Mostly verbs ending in <i>-it</i>. <br>Example: <b>Govorit</b> (To speak).</p>
+                <ul>
+                    <li>Ya govor<b>yu</b>, Ty govor<b>ish</b></li>
+                    <li>On/Ona govor<b>it</b>, My govor<b>im</b></li>
+                    <li>Vy govor<b>ite</b>, Oni govor<b>yat</b></li>
+                </ul><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Znat – To know</li>
+                    <li>Ponimat – To understand</li>
+                    <li>Lyubit – To love/like</li>
+                    <li>Rabotat – To work</li>
+                </ul>
+            `,
+            task: "Conjugate these verbs for 'I' and 'They': Rabotat, Pisat, Lyubit."
+        }
+    },
+    {
+        // 8-MAVZU
+        uz: {
+            title: "8-dars: O'tgan zamon fe'llari (Past Tense)",
+            content: `
+                <p>Rus tilida o'tgan zamonni yasash boshqa tillarga qaraganda ancha oson. Bunda fe'lning infinitiv (asl) shaklidagi <b>"-ть"</b> qo'shimchasi olib tashlanadi va o'rniga jinsga qarab maxsus qo'shimchalar qo'shiladi.</p><br>
+                <p><b>Qoidalar:</b></p>
+                <ul>
+                    <li><b>Muzskoy (Erkak):</b> "-л" qo'shiladi. (Читать -> Чита<b>л</b>)</li>
+                    <li><b>Jenskiy (Ayol):</b> "-ла" qo'shiladi. (Читать -> Чита<b>ла</b>)</li>
+                    <li><b>Sredniy (O'rta):</b> "-ло" qo'shiladi. (Читать -> Чита<b>ло</b>)</li>
+                    <li><b>Ko'plik (Plural):</b> "-ли" qo'shiladi. (Читать -> Чита<b>ли</b>)</li>
+                </ul><br>
+                <p><b>Grammatika:</b> O'tgan zamonda fe'llar shaxsga (men, sen, u) qarab emas, balki faqat jins va songa qarab o'zgaradi. Masalan: "Я читал" (agar o'g'il bola bo'lsa), "Я читала" (agar qiz bola bo'lsa).</p><br>
+                <p><b>Slovar (Lug'at):</b></p>
+                <ul>
+                    <li>Вчера (Vchera) – Kecha</li>
+                    <li>Раньше (Ranshe) – Avval/Oldin</li>
+                    <li>Завтракать (Zavtrakat) – Nonushta qilmoq</li>
+                    <li>Смотреть (Smotret) – Ko'rmoq</li>
+                </ul>
+            `,
+            task: "Ushbu gaplarni o'tgan zamonga o'giring: 'Men ishlayman', 'U (qiz) kitob o'qiydi'."
+        },
+        ru: {
+            title: "Урок 8: Прошедшее время глагола",
+            content: `
+                <p>Прошедшее время в русском языке образуется довольно просто. Для этого нужно отбросить окончание инфинитива <b>-ть</b> и добавить суффикс <b>-л</b> с окончанием, соответствующим роду и числу.</p><br>
+                <p><b>Правила образования:</b></p>
+                <ul>
+                    <li><b>Мужской род:</b> основа + <b>-л</b> (Он работа<b>л</b>)</li>
+                    <li><b>Женский род:</b> основа + <b>-ла</b> (Она работа<b>ла</b>)</li>
+                    <li><b>Средний род:</b> основа + <b>-ло</b> (Оно работа<b>ло</b>)</li>
+                    <li><b>Множественное число:</b> основа + <b>-ли</b> (Они работа<b>ли</b>)</li>
+                </ul><br>
+                <p><b>Грамматика:</b> Важно помнить, что в прошедшем времени глаголы не изменяются по лицам (я, ты, он), а только по родам и числам. Это отличает их от настоящего времени.</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Сделать (Sdelat) – Сделать</li>
+                    <li>Гулять (Gulyat) – Гулять</li>
+                    <li>Видеть (Videt) – Видеть</li>
+                    <li>Слушать (Slushat) – Слушать</li>
+                </ul>
+            `,
+            task: "Поставьте глаголы в форму прошедшего времени: Я (работать), Она (читать)."
+        },
+        en: {
+            title: "Lesson 8: The Past Tense",
+            content: `
+                <p>Forming the past tense in Russian is relatively simple compared to many other languages. You take the infinitive, drop the <b>"-ть"</b> ending, and add a specific suffix based on the gender and number of the subject.</p><br>
+                <p><b>Rules:</b></p>
+                <ul>
+                    <li><b>Masculine:</b> base + <b>-l</b> (On rabota<b>l</b> - He worked)</li>
+                    <li><b>Feminine:</b> base + <b>-la</b> (Ona rabota<b>la</b> - She worked)</li>
+                    <li><b>Neuter:</b> base + <b>-lo</b> (Ono rabota<b>lo</b> - It worked)</li>
+                    <li><b>Plural:</b> base + <b>-li</b> (Oni rabota<b>li</b> - They worked)</li>
+                </ul><br>
+                <p><b>Grammar Note:</b> In the past tense, verbs do not change according to the person (I, You, He), but only according to gender and number.</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Vchera – Yesterday</li>
+                    <li>Ranshe – Earlier/Previously</li>
+                    <li>Zavtrakat – To have breakfast</li>
+                    <li>Smotret – To watch/look</li>
+                </ul>
+            `,
+            task: "Change the following to the past tense: 'I work', 'She reads a book'."
+        }
+    },
+    {
+        // 9-MAVZU
+        uz: {
+            title: "9-dars: Kelasi zamon va Fe'l ko'rinishlari (SV va NSV)",
+            content: `
+                <p>Rus tilida kelasi zamon ikki xil bo'ladi: murakkab (davomli harakat uchun) va oddiy (yakunlangan harakat uchun). Bu mavzu <b>NSV (Tugallanmagan)</b> va <b>SV (Tugallangan)</b> fe'l turlari bilan bog'liq.</p><br>
+                <p><b>Murakkab kelasi zamon (NSV):</b> "Буду" yordamchi fe'li + asosiy fe'lning infinitiv shakli ishlatiladi.</p>
+                <ul>
+                    <li>Я <b>буду</b> работать (Men ishlayman/ishlaydigan bo'laman).</li>
+                    <li>Мы <b>будем</b> читать (Biz o'qiymiz).</li>
+                </ul><br>
+                <p><b>Oddiy kelasi zamon (SV):</b> Fe'lning oldiga qo'shimcha qo'shish orqali yasaladi va yakunlangan natijani bildiradi.</p>
+                <ul>
+                    <li>Я <b>про</b>читаю (O'qib chiqaman - tugataman).</li>
+                    <li>Я <b>с</b>делаю (Qilib bo'laman).</li>
+                </ul><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Завтра (Zavtra) – Ertaga</li>
+                    <li>Скоро (Skoro) – Tezda</li>
+                    <li>Обещать (Obeshchat) – Va'da bermoq</li>
+                    <li>Результат (Rezultat) – Natija</li>
+                </ul>
+            `,
+            task: "Kelasi zamonda yozing: 'Men ertaga dam olaman' (Я, завтра, отдыхать)."
+        },
+        ru: {
+            title: "Урок 9: Будущее время и виды глагола (СВ и НСВ)",
+            content: `
+                <p>Будущее время в русском языке зависит от вида глагола. Различают <b>Несовершенный вид (НСВ)</b> — процесс, и <b>Совершенный вид (СВ)</b> — результат.</p><br>
+                <p><b>Будущее сложное (НСВ):</b> Используется глагол <i>быть</i> в нужной форме + инфинитив.</p>
+                <ul>
+                    <li>Я <b>буду</b> писать (Я буду в процессе письма).</li>
+                    <li>Ты <b>будешь</b> знать (Ты будешь владеть знанием).</li>
+                </ul><br>
+                <p><b>Будущее простое (СВ):</b> Глаголы совершенного вида не имеют настоящего времени, их формы настоящего времени означают будущее.</p>
+                <ul>
+                    <li>Я <b>на</b>пишу (Я напишу и закончу это).</li>
+                    <li>Я <b>вы</b>учу (Я выучу полностью).</li>
+                </ul><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Потом (Potom) – Потом</li>
+                    <li>Всегда (Vsegda) – Всегда</li>
+                    <li>Начинать (Nachinat) – Начинать</li>
+                    <li>Закончить (Zakonchit) – Закончить</li>
+                </ul>
+            `,
+            task: "Напишите в будущем времени: Я завтра (отдыхать)."
+        },
+        en: {
+            title: "Lesson 9: Future Tense and Verb Aspects (SV vs NSV)",
+            content: `
+                <p>The Future tense in Russian depends on the aspect of the verb: <b>Imperfective (NSV)</b> for processes and <b>Perfective (SV)</b> for results or completed actions.</p><br>
+                <p><b>Compound Future (NSV):</b> Use the verb <i>to be (byt)</i> + infinitive.</p>
+                <ul>
+                    <li>Ya <b>budu</b> rabotat (I will be working).</li>
+                    <li>My <b>budem</b> otdyxat (We will be resting).</li>
+                </ul><br>
+                <p><b>Simple Future (SV):</b> These verbs indicate a completed action in the future. They are conjugated like present tense verbs but carry a future meaning.</p>
+                <ul>
+                    <li>Ya <b>pro</b>chitayu (I will finish reading).</li>
+                    <li>Ya <b>s</b>delayu (I will finish doing).</li>
+                </ul><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Zavtra – Tomorrow</li>
+                    <li>Skoro – Soon</li>
+                    <li>Obeshchat – To promise</li>
+                    <li>Rezultat – Result</li>
+                </ul>
+            `,
+            task: "Write in the future tense: 'I will rest tomorrow' (Ya, zavtra, otdyxat)."
+        }
+    },
+    {
+        // 10-MAVZU
+        uz: {
+            title: "10-dars: Sifatlar (Adjectives) – Qanday? (Какой?)",
+            content: `
+                <p>Sifatlar narsa va shaxslarning belgisini bildiradi va ular o'zi bog'lanib kelgan otning rodiga moslashishi shart. Rus tilida sifatlar oxiri odatda ikki harfli qo'shimcha bilan tugaydi.</p><br>
+                <p><b>Sifatlarning rod bo'yicha o'zgarishi:</b></p>
+                <ul>
+                    <li><b>Muzskoy (Erkak):</b> "-ый" yoki "-ий" (Красивый город, Синий экран).</li>
+                    <li><b>Jenskiy (Ayol):</b> "-ая" yoki "-яя" (Красивая девушка, Синяя книга).</li>
+                    <li><b>Sredniy (O'rta):</b> "-ое" yoki "-ее" (Красивое окно, Синее море).</li>
+                    <li><b>Ko'plik:</b> "-ые" yoki "-ие" (Красивые люди, Синие горы).</li>
+                </ul><br>
+                <p><b>Grammatika:</b> Sifatlar har doim otdan oldin keladi. Savoli: Какой? Какая? Какое? Какие?</p><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Новый (Noviy) – Yangi</li>
+                    <li>Старый (Stariy) – Eski</li>
+                    <li>Большой (Bolshoy) – Katta</li>
+                    <li>Маленький (Malenkiy) – Kichkina</li>
+                </ul>
+            `,
+            task: "Ushbu sifatlarni to'g'ri shaklga keltiring: Новый (книга), Большой (дом), Хороший (утро)."
+        },
+        ru: {
+            title: "Урок 10: Имена прилагательные – Какой? Какая?",
+            content: `
+                <p>Имена прилагательные описывают признаки предметов. В русском языке прилагательное всегда согласуется с существительным в роде, числе и падеже.</p><br>
+                <p><b>Окончания прилагательных:</b></p>
+                <ul>
+                    <li><b>Мужской род:</b> <b>-ый / -ий / -ой</b> (Новый, Синий, Большой).</li>
+                    <li><b>Женский род:</b> <b>-ая / -яя</b> (Новая, Синяя, Большая).</li>
+                    <li><b>Средний род:</b> <b>-ое / -ее</b> (Новое, Синее, Большое).</li>
+                    <li><b>Множественное число:</b> <b>-ые / -ие</b> (Новые, Синие, Большие).</li>
+                </ul><br>
+                <p><b>Грамматика:</b> Вопрос к прилагательному зависит от рода существительного. Мужской — Какой? Женский — Какая? Средний — Какое? Множественное — Какие?</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Умный (Umny) – Умный</li>
+                    <li>Быстрый (Bystry) – Быстрый</li>
+                    <li>Дорогой (Dorogoy) – Дорогой</li>
+                    <li>Дешёвый (Deshevy) – Дешёвый</li>
+                </ul>
+            `,
+            task: "Поставьте прилагательные в правильную форму: Новый (книга), Большой (дом), Хороший (утро)."
+        },
+        en: {
+            title: "Lesson 10: Adjectives – What kind of? (Kakoy?)",
+            content: `
+                <p>Adjectives describe the qualities of nouns. In Russian, they must agree with the noun they describe in gender, number, and case. Most adjectives end in two letters.</p><br>
+                <p><b>Adjective Endings:</b></p>
+                <ul>
+                    <li><b>Masculine:</b> <b>-yy / -iy</b> (Krasivyy - beautiful, Siniy - blue).</li>
+                    <li><b>Feminine:</b> <b>-aya / -yaya</b> (Krasivaya, Sinyaya).</li>
+                    <li><b>Neuter:</b> <b>-oye / -eye</b> (Krasivoye, Sineye).</li>
+                    <li><b>Plural:</b> <b>-yye / -iye</b> (Krasivyye, Siniye).</li>
+                </ul><br>
+                <p><b>Grammar Note:</b> Adjectives usually come before the noun. The question word also changes: Kakoy? (M), Kakaya? (F), Kakoye? (N), Kakiye? (Plural).</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Novyy – New</li>
+                    <li>Staryy – Old</li>
+                    <li>Bolshoy – Big</li>
+                    <li>Malenkiy – Small</li>
+                </ul>
+            `,
+            task: "Put these adjectives in the correct form: Novyy (kniga), Bolshoy (dom), Xoroshiye (utro)."
+        }
+    },
+    {
+        // 11-MAVZU
+        uz: {
+            title: "11-dars: Harakat fe'llari 1 (Idti va Exat)",
+            content: `
+                <p>Rus tilida harakat fe'llari yo'nalishga qarab farqlanadi. <b>Идти</b> va <b>Ехать</b> fe'llari bir tomonga, aynan hozir sodir bo'layotgan harakatni bildiradi.</p><br>
+                <p><b>Farqi:</b></p>
+                <ul>
+                    <li><b>Идти:</b> Piyoda yurish (Я иду в парк).</li>
+                    <li><b>Ехать:</b> Transportda yurish (Я еду на метро).</li>
+                </ul><br>
+                <p><b>Padej (Vinitelniy):</b> Harakat yo'nalishini bildirish uchun <b>"Куда?"</b> (Qayerga?) savoliga javob beruvchi Vinitelniy padej ishlatiladi. Jenskiy rod "-а" -> "-у" ga o'zgaradi.</p><br>
+                <p><b>Slovar (Lug'at):</b></p>
+                <ul>
+                    <li>Куда (Kuda) – Qayerga</li>
+                    <li>Туда (Tuda) – U yerga</li>
+                    <li>Домой (Domoy) – Uyga (yo'nalish)</li>
+                    <li>Работа (Rabota) – Ish</li>
+                </ul>
+            `,
+            task: "Tarjima qiling: 'Men hozir ishga ketyapman (piyoda)' va 'U uyga ketyapti (mashinada)'."
+        },
+        ru: {
+            title: "Урок 11: Глаголы движения 1 (Идти и Ехать)",
+            content: `
+                <p>Глаголы <b>Идти</b> и <b>Ехать</b> описывают движение в одном направлении, которое происходит в момент речи.</p><br>
+                <p><b>Спряжение:</b></p>
+                <ul>
+                    <li>Идти: я иду, ты идёшь, они идут.</li>
+                    <li>Ехать: я еду, ты едешь, они едут.</li>
+                </ul><br>
+                <p><b>Грамматика и падежи:</b> Мы используем Винительный падеж после этих глаголов для обозначения цели движения (В/На + Винительный падеж).</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Сейчас (Seychas) – Сейчас</li>
+                    <li>Пешком (Peshkom) – Пешком</li>
+                    <li>На машине (Na mashine) – На машине</li>
+                    <li>Остановка (Ostanovka) – Остановка</li>
+                </ul>
+            `,
+            task: "Переведите: 'Я сейчас иду на работу' и 'Он едет домой'."
+        },
+        en: {
+            title: "Lesson 11: Verbs of Motion 1 (Idti and Exat)",
+            content: `
+                <p>In Russian, <b>Идти</b> (on foot) and <b>Ехать</b> (by vehicle) describe a unidirectional movement happening right now.</p><br>
+                <p><b>Key Difference:</b> Use <i>Idti</i> for walking and <i>Exat</i> for using any transport (car, bus, bike).</p><br>
+                <p><b>Grammar (Accusative Case):</b> To indicate destination (Where to?), use the prepositions "V" or "Na" followed by the Accusative Case.</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Kuda – Where to</li>
+                    <li>Vmeste – Together</li>
+                    <li>Mesto – Place</li>
+                    <li>Magazin – Shop</li>
+                </ul>
+            `,
+            task: "Translate: 'I am walking to work' and 'He is driving home'."
+        }
+    },
+    {
+        // 12-MAVZU
+        uz: {
+            title: "12-dars: Harakat fe'llari 2 (Xodit va Ezdit)",
+            content: `
+                <p>Agar harakat muntazam (har kuni, tez-tez) bo'lsa yoki borib-kelishni anglatsa, <b>Ходить</b> va <b>Ездить</b> fe'llari ishlatiladi.</p><br>
+                <p><b>Qoida:</b></p>
+                <ul>
+                    <li><b>Ходить:</b> Har kuni piyoda borish (Я каждый день хожу в зал).</li>
+                    <li><b>Ездить:</b> Muntazam transportda borish (Мы ездим в горы часто).</li>
+                </ul><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Каждый день – Har kuni</li>
+                    <li>Часто – Tez-tez</li>
+                    <li>Обычно – Odatda</li>
+                    <li>Никогда – Hech qachon</li>
+                </ul>
+            `,
+            task: "To'g'ri fe'lni qo'ying: 'Я часто (хожу/иду) в библиотеку'."
+        },
+        ru: {
+            title: "Урок 12: Глаголы движения 2 (Ходить и Ездить)",
+            content: `
+                <p>Глаголы <b>Ходить</b> и <b>Ездить</b> описывают разнонаправленное движение или регулярное действие.</p><br>
+                <p><b>Спряжение:</b></p>
+                <ul>
+                    <li>Ходить: я хожу, ты ходишь, они ходят.</li>
+                    <li>Ездить: я езжу, ты ездишь, они ездят.</li>
+                </ul><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Регулярно (Regulyarno) – Регулярно</li>
+                    <li>Иногда (Inogda) – Иногда</li>
+                    <li>Всегда (Vsegda) – Всегда</li>
+                    <li>Путешествие (Puteshestvie) – Путешествие</li>
+                </ul>
+            `,
+            task: "Выберите: 'Я часто (хожу/иду) в библиотеку'."
+        },
+        en: {
+            title: "Lesson 12: Verbs of Motion 2 (Khodit and Ezdit)",
+            content: `
+                <p>Verbs <b>Khodit</b> and <b>Ezdit</b> are used for multi-directional, habitual, or round-trip movements (Going and coming back).</p><br>
+                <p><b>Grammar Tip:</b> Use these when talking about routines or hobbies that involve movement.</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Often – Chasto</li>
+                    <li>Every day – Kazhdyy den</li>
+                    <li>Usually – Obychno</li>
+                    <li>Sometimes – Inogda</li>
+                </ul>
+            `,
+            task: "Pick the correct verb: 'I often (khodit/idti) to the library'."
+        }
+    },
+    {
+        // 13-MAVZU
+        uz: {
+            title: "13-dars: Sifatlarning padejlarda o'zgarishi",
+            content: `
+                <p>Sifatlar o'zi bog'langan otga moslashib, padejlarda o'zgaradi. Bugun <b>Roditelniy</b> va <b>Datelniy</b> padejlardagi sifatlarni o'rganamiz.</p><br>
+                <p><b>Roditelniy (Muzskoy/Sredniy):</b> "-ого/-его" (Нов<b>ого</b>, Син<b>его</b>). <br><i>Eslatma:</i> "-ого" "ova" deb o'qiladi.</p>
+                <p><b>Roditelniy (Jenskiy):</b> "-ой/-ей" (Нов<b>ой</b>, Син<b>ей</b>).</p><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Интересный – Qiziqarli</li>
+                    <li>Важный – Muhim</li>
+                    <li>Прекрасный – Ajoyib</li>
+                    <li>Сложный – Murakkab</li>
+                </ul>
+            `,
+            task: "Sifatni to'g'ri shaklga keltiring: 'У меня нет (новый) компьютера'."
+        },
+        ru: {
+            title: "Урок 13: Склонение прилагательных по падежам",
+            content: `
+                <p>Прилагательные меняют свои окончания в зависимости от падежа существительного, к которому они относятся.</p><br>
+                <p><b>Окончания в Родительном падеже:</b></p>
+                <ul>
+                    <li>Мужской/Средний: <b>-ого / -его</b>.</li>
+                    <li>Женский: <b>-ой / -ей</b>.</li>
+                </ul><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Качественный (Kachestvenny) – Качественный</li>
+                    <li>Бесплатный (Besplatny) – Бесплатный</li>
+                    <li>Дорогой (Dorogoy) – Дорогой</li>
+                    <li>Красивый (Krasivy) – Красивый</li>
+                </ul>
+            `,
+            task: "Поставьте в нужную форму: 'У меня нет (новый) компьютера'."
+        },
+        en: {
+            title: "Lesson 13: Declension of Adjectives",
+            content: `
+                <p>Adjectives must match the case of the noun. Let's look at the Genitive Case endings for adjectives.</p><br>
+                <p><b>Genitive Endings:</b></p>
+                <ul>
+                    <li>Masculine/Neuter: <b>-ogo / -ego</b> (pronounced as -ovo).</li>
+                    <li>Feminine: <b>-oy / -ey</b>.</li>
+                </ul><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Important – Vazhnyy</li>
+                    <li>Difficult – Slozhnyy</li>
+                    <li>Modern – Sovremennyy</li>
+                    <li>Fast – Bystryy</li>
+                </ul>
+            `,
+            task: "Correct the ending: 'U menya net (novyy) kompyutera'."
+        }
+    },
+    {
+        // 14-MAVZU
+        uz: {
+            title: "14-dars: Sonlar va ularning otlar bilan moslashishi",
+            content: `
+                <p>Rus tilida sonlardan keyin keladigan otlar maxsus qoidaga bo'ysunadi:</p>
+                <ul>
+                    <li><b>1:</b> Bosh kelishik birlik (1 стол).</li>
+                    <li><b>2, 3, 4:</b> Roditelniy birlik (2 стол<b>а</b>).</li>
+                    <li><b>5 dan 20 gacha:</b> Roditelniy ko'plik (5 стол<b>ов</b>).</li>
+                </ul><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Один, два, три, четыре, пять...</li>
+                    <li>Десять, двадцать, пятьдесят...</li>
+                    <li>Сто (100), Тысяча (1000).</li>
+                </ul>
+            `,
+            task: "Rus tiliga o'giring: 3 ta kitob, 10 ta talaba."
+        },
+        ru: {
+            title: "Урок 14: Числительные и их согласование с существительными",
+            content: `
+                <p>Согласование числительных с именами существительными — одна из самых важных тем.</p><br>
+                <p><b>Правило:</b></p>
+                <ul>
+                    <li>Число 1: Именительный падеж (1 книга).</li>
+                    <li>Числа 2, 3, 4: Родительный падеж ед. числа (2 книги).</li>
+                    <li>Числа 5-20: Родительный падеж мн. числа (5 книг).</li>
+                </ul><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Сколько? (Skolko) – Сколько?</li>
+                    <li>Много (Mnogo) – Много</li>
+                    <li>Мало (Malo) – Мало</li>
+                    <li>Несколько (Neskolko) – Несколько</li>
+                </ul>
+            `,
+            task: "Переведите: 3 книги, 10 студентов."
+        },
+        en: {
+            title: "Lesson 14: Numerals and Noun Agreement",
+            content: `
+                <p>Counting in Russian changes the ending of the noun:</p>
+                <ul>
+                    <li>Number 1: Nominative singular.</li>
+                    <li>Numbers 2, 3, 4: Genitive singular.</li>
+                    <li>Numbers 5-20: Genitive plural.</li>
+                </ul><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>One, two, three, four, five...</li>
+                    <li>Ten, twenty, fifty...</li>
+                    <li>How many? – Skolko?</li>
+                </ul>
+            `,
+            task: "Translate: 3 books, 10 students."
+        }
+    },
+    {
+        // 15-MAVZU
+        uz: {
+            title: "15-dars: Buyruq mayli (Imperative)",
+            content: `
+                <p>Buyruq berish yoki iltimos qilish uchun fe'lning buyruq shakli ishlatiladi.</p><br>
+                <p><b>Yasalishi:</b> Fe'lning ko'plik (Olar) shaklidan olinadi.</p>
+                <ul>
+                    <li>Siz (Vy): <b>-ите</b> yoki <b>-йте</b> qo'shiladi (Пиш<b>ите</b>!, Чита<b>йте</b>!).</li>
+                    <li>Sen (Ty): <b>-и</b> yoki <b>-й</b> qo'shiladi (Пиш<b>и</b>!, Чита<b>й</b>!).</li>
+                </ul><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Скажите (Skazhite) – Ayting</li>
+                    <li>Слушайте (Slushayte) – Eshiting</li>
+                    <li>Смотрите (Smotrite) – Qarang</li>
+                    <li>Помогите (Pomogite) – Yordam bering</li>
+                </ul>
+            `,
+            task: "Do'stingizga 'O'qi!' va 'Yoz!' deb ayting."
+        },
+        ru: {
+            title: "Урок 15: Повелительное наклонение (Императив)",
+            content: `
+                <p>Повелительное наклонение используется для просьб, приказов или советов.</p><br>
+                <p><b>Образование:</b></p>
+                <ul>
+                    <li>Форма на "Вы": Пиш<b>ите</b>, Ид<b>ите</b>, Сделай<b>те</b>.</li>
+                    <li>Форма на "Ты": Пиш<b>и</b>, Ид<b>и</b>, Сделай.</li>
+                </ul><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Повторите (Povtorite) – Повторите</li>
+                    <li>Покажите (Pokazhite) – Покажите</li>
+                    <li>Дайте (Dayte) – Дайте</li>
+                    <li>Откройте (Otkroyte) – Откройте</li>
+                </ul>
+            `,
+            task: "Скажите другу: 'Читай!' и 'Пиши!'."
+        },
+        en: {
+            title: "Lesson 15: Imperative Mood (Giving Commands)",
+            content: `
+                <p>The Imperative mood is used to give orders, requests, or advice.</p><br>
+                <p><b>Formation:</b> Based on the plural 'They' form.</p>
+                <ul>
+                    <li>Formal (Vy): Add <b>-ite</b> or <b>-yte</b> (e.g., Chitayte!).</li>
+                    <li>Informal (Ty): Add <b>-i</b> or <b>-y</b> (e.g., Chitay!).</li>
+                </ul><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Tell me – Skazhite mne</li>
+                    <li>Wait – Podozhdite</li>
+                    <li>Look – Smotrite</li>
+                    <li>Listen – Slushayte</li>
+                </ul>
+            `,
+            task: "Tell a friend to 'Read!' and 'Write!'."
+        }
+    },
+    {
+        // 16-MAVZU
+        uz: {
+            title: "16-dars: Shart mayli (Conditional)",
+            content: `
+                <p>Rus tilida shart mayli (agar ... bo'lganda) juda oson yasaladi. Buning uchun o'tgan zamon fe'li va <b>"бы"</b> yuklamasi ishlatiladi.</p><br>
+                <p><b>Formula:</b> Fe'l (Past tense) + <b>бы</b>.</p>
+                <ul>
+                    <li>Я <b>сделал бы</b> (Men qilgan bo'lardim).</li>
+                    <li>Если бы я знал... (Agar bilganimda edi...).</li>
+                </ul><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Если (Esli) – Agar</li>
+                    <li>Мог бы (Mog by) – Qila olardim</li>
+                    <li>Хотел бы (Xotel by) – Xohlardim</li>
+                </ul>
+            `,
+            task: "Tarjima qiling: 'Agar vaqtim bo'lganda, men borardim'."
+        },
+        ru: {
+            title: "Урок 16: Сослагательное наклонение (Условие)",
+            content: `
+                <p>Сослагательное наклонение выражает желания или возможные действия при определенных условиях.</p><br>
+                <p><b>Образование:</b> Глагол в прошедшем времени + частица <b>бы</b>.</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Мечта (Mechta) – Мечта</li>
+                    <li>Возможность (Vozmozhnost) – Возможность</li>
+                    <li>Желание (Zhelanie) – Желание</li>
+                </ul>
+            `,
+            task: "Переведите: 'Если бы у меня было время, я бы пошёл'."
+        },
+        en: {
+            title: "Lesson 16: Conditional Mood (If... would...)",
+            content: `
+                <p>The conditional mood is used for hypothetical situations. It's very simple: Past tense + the particle <b>by</b>.</p><br>
+                <p><b>Structure:</b> Subject + Verb (Past) + by.</p>
+                <ul>
+                    <li>I would do – Ya sdelal by.</li>
+                    <li>If – Esli.</li>
+                </ul><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Dream – Mechta</li>
+                    <li>Opportunity – Vozmozhnost</li>
+                    <li>I would like – Ya xotel by</li>
+                </ul>
+            `,
+            task: "Translate: 'If I had time, I would go'."
+        }
+    },
+    {
+        // 17-MAVZU
+        uz: {
+            title: "17-dars: Murakkab gaplar va 'Kotoryy' bog'lovchisi",
+            content: `
+                <p>Gapiroshni yanada professional qilish uchun bir necha sodda gapni birlashtirish kerak. <b>Который</b> (qaysiki/u) bog'lovchisi bunda yordam beradi.</p><br>
+                <p><b>Qoida:</b> "Который" otning rodiga mos ravishda o'zgaradi (Который, Которая, Которое, Которые).</p><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Человек, который... (Kishi, qaysiki...)</li>
+                    <li>Книга, которую я читаю (Men o'qiyotgan kitob)</li>
+                </ul>
+            `,
+            task: "Gapni davom ettiring: 'Bu men ko'pdan beri qidirgan kitob (книга, которую...)'."
+        },
+        ru: {
+            title: "Урок 17: Сложные предложения и союз 'Который'",
+            content: `
+                <p>Союзное слово <b>который</b> связывает главное и придаточное предложения.</p><br>
+                <p><b>Пример:</b> "Вот дом, <b>который</b> построил Джек".</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Который (Ko-to-ry) – Который</li>
+                    <li>Чей (Chey) – Чей</li>
+                    <li>Где (Gde) – Где</li>
+                </ul>
+            `,
+            task: "Продолжите: 'Это книга, которую...'"
+        },
+        en: {
+            title: "Lesson 17: Complex Sentences with 'Kotoryy'",
+            content: `
+                <p>The relative pronoun <b>Kotoryy</b> (which/who/that) is used to connect sentences. It must agree with the gender of the noun it refers to.</p><br>
+                <p><b>Examples:</b></p>
+                <ul>
+                    <li>The girl who... (Devushka, kotoraya...)</li>
+                    <li>The phone that... (Telefon, kotoryy...)</li>
+                </ul>
+            `,
+            task: "Complete: 'This is the book that (kniga, kotoruyu)...'"
+        }
+    },
+    {
+        // 18-MAVZU
+        uz: {
+            title: "18-dars: Bog'lovchilar (Chunki, Shuning uchun, Lekin)",
+            content: `
+                <p>Fikrni mantiqiy bog'lash uchun bog'lovchilar juda muhim.</p><br>
+                <ul>
+                    <li><b>Потому что:</b> Chunki (Natija -> Sabab).</li>
+                    <li><b>Поэтому:</b> Shuning uchun (Sabab -> Natija).</li>
+                    <li><b>Но / А:</b> Lekin / Esa (Zidlash).</li>
+                </ul><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Хотя (Xotya) – Garchi</li>
+                    <li>Чтобы (Shtoby) – Uchun (maqsad)</li>
+                    <li>Или (Ili) – Yoki</li>
+                </ul>
+            `,
+            task: "Bog'lovchini tanlang: 'Men rus tilini o'rganyapman, (chunki) bu juda muhim'."
+        },
+        ru: {
+            title: "Урок 18: Союзы (Потому что, Поэтому, Но)",
+            content: `
+                <p>Союзы помогают выражать причинно-следственные связи.</p><br>
+                <p><b>Использование:</b></p>
+                <ul>
+                    <li>Причина: Я опоздал, <b>потому что</b> проспал.</li>
+                    <li>Следствие: Я проспал, <b>поэтому</b> опоздал.</li>
+                </ul><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Однако (Odnako) – Однако</li>
+                    <li>Так как (Tak kak) – Так как</li>
+                    <li>Следовательно (Sledovatelnogo) – Следовательно</li>
+                </ul>
+            `,
+            task: "Выберите союз: 'Я учу русский язык, (потому что) это важно'."
+        },
+        en: {
+            title: "Lesson 18: Conjunctions (Because, So, But)",
+            content: `
+                <p>Connecting your thoughts requires conjunctions:</p><br>
+                <ul>
+                    <li><b>Potomu chto:</b> Because (Effect -> Cause).</li>
+                    <li><b>Poetomu:</b> Therefore/So (Cause -> Effect).</li>
+                    <li><b>No:</b> But.</li>
+                </ul><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Although – Xotya</li>
+                    <li>In order to – Shtoby</li>
+                    <li>Or – Ili</li>
+                </ul>
+            `,
+            task: "Pick the conjunction: 'I am learning Russian (because) it is important'."
+        }
+    },
+    {
+        // 19-MAVZU
+        uz: {
+            title: "19-dars: Ish va Texnologiya lug'ati",
+            content: `
+                <p>Ushbu darsda zamonaviy hayot va professional muhitda kerak bo'ladigan terminlarni ko'rib chiqamiz.</p><br>
+                <p><b>Slovar:</b></p>
+                <ul>
+                    <li>Код (Kod) – Kod</li>
+                    <li>Сайт (Sayt) – Sayt</li>
+                    <li>Ошибка (Oshibka) – Xato (Error)</li>
+                    <li>Встреча (Vstrecha) – Uchrashuv (Meeting)</li>
+                    <li>Проект (Proekt) – Loyiha</li>
+                    <li>Разработка (Razrabotka) – Ishlab chiqish (Development)</li>
+                </ul><br>
+                <p><b>Iboralar:</b> "Исправить ошибку" (Xatoni tuzatish), "Создать новый проект" (Yangi loyiha yaratish).</p>
+            `,
+            task: "Tarjima qiling: 'Biz yangi sayt ustida ishlayapmiz'."
+        },
+        ru: {
+            title: "Урок 19: Словарь работы и технологий",
+            content: `
+                <p>В этом уроке мы изучим терминологию, необходимую для работы в современной среде.</p><br>
+                <p><b>Словарь:</b></p>
+                <ul>
+                    <li>Приложение (Prilozhenie) – Приложение</li>
+                    <li>Пользователь (Polzovatel) – Пользователь</li>
+                    <li>Обновление (Obnovlenie) – Обновление</li>
+                    <li>Команда (Komanda) – Команда</li>
+                </ul><br>
+                <p><b>Фразы:</b> "Написать код", "Запустить тест", "Решить проблему".</p>
+            `,
+            task: "Переведите: 'Мы работаем над новым сайтом'."
+        },
+        en: {
+            title: "Lesson 19: Work and Tech Vocabulary",
+            content: `
+                <p>This lesson focuses on professional and technical terms.</p><br>
+                <p><b>Vocabulary:</b></p>
+                <ul>
+                    <li>Application – Prilozhenie</li>
+                    <li>User – Polzovatel</li>
+                    <li>Update – Obnovlenie</li>
+                    <li>Team – Komanda</li>
+                    <li>Project – Proekt</li>
+                </ul><br>
+                <p><b>Phrases:</b> "To fix a bug" (Ispravit oshibku), "To start a project".</p>
+            `,
+            task: "Translate: 'We are working on a new website'."
+        }
+    },
+    {
+        // 20-MAVZU
+        uz: {
+            title: "20-dars: Yakuniy takrorlash va Suhbat",
+            content: `
+                <p>Tabriklaymiz! Siz 20 ta darsni yakunladingiz. Endi barcha o'rganganlarimizni (Rod, Padej, Zamonlar) birlashtirish vaqti keldi.</p><br>
+                <p><b>Asosiy xulosa:</b></p>
+                <ul>
+                    <li>Otlarning 3 ta rodi bor.</li>
+                    <li>6 ta padej bor.</li>
+                    <li>Harakat fe'llari yo'nalishga qarab tanlanadi.</li>
+                </ul><br>
+                <p><b>Yakuniy maslahat:</b> Har kuni 15 daqiqa rus tilida matn o'qing yoki video ko'ring. Amaliyot – muvaffaqiyat kaliti!</p>
+            `,
+            task: "O'zingiz haqingizda 5 ta gapdan iborat matn yozing (ismingiz, ishingiz va nimalarni yoqtirishingiz haqida)."
+        },
+        ru: {
+            title: "Урок 20: Итоговое повторение и разговор",
+            content: `
+                <p>Поздравляем! Вы прошли базовый курс русского языка. Теперь вы знаете основы грамматики и можете поддерживать разговор.</p><br>
+                <p><b>Что мы изучили:</b></p>
+                <ul>
+                    <li>Все 6 падежей и их функции.</li>
+                    <li>Времена глаголов (прошлое, настоящее, будущее).</li>
+                    <li>Глаголы движения.</li>
+                </ul><br>
+                <p><b>Совет:</b> Не бойтесь делать ошибки. Главное — коммуникация!</p>
+            `,
+            task: "Напишите текст о себе из 5 предложений (имя, работа, хобби)."
+        },
+        en: {
+            title: "Lesson 20: Final Review and Conversation",
+            content: `
+                <p>Congratulations! You have completed the 20-lesson course. You now have a solid foundation in Russian grammar and vocabulary.</p><br>
+                <p><b>Summary:</b></p>
+                <ul>
+                    <li>Genders and Cases.</li>
+                    <li>Verb Tenses and Aspects.</li>
+                    <li>Motion Verbs.</li>
+                </ul><br>
+                <p><b>Final Tip:</b> Consistency is key. Practice a little every day to keep your progress.</p>
+            `,
+            task: "Write 5 sentences about yourself in Russian (name, job, interests)."
+        }
+    }
+];
+
+
+// --- LOGIKA VA DOM ELEMENTLAR ---
+let currentLang = 'uz';
+let currentLessonIndex = 0;
+
+const langSelect = document.getElementById('langSelect');
+if (langSelect) {
+    langSelect.addEventListener('change', (e) => {
+        currentLang = e.target.value;
+        updateUI();
+        selectLesson(currentLessonIndex);
+    });
+}
+
+function updateUI() {
+    const t = uiTranslations[currentLang];
+    
+    const btnPrimary = document.querySelector('.btn-primary');
+    if (btnPrimary) btnPrimary.innerText = t.home;
+    
+    const btnComplete = document.querySelector('.btn-complete');
+    if (btnComplete) btnComplete.innerText = t.complete;
+    
+    const taskHeader = document.querySelector('.task-header span');
+    if (taskHeader) taskHeader.innerText = t.task;
+}
+
+function selectLesson(index) {
+    currentLessonIndex = index;
+    const lesson = courseData[index][currentLang];
+    
+    document.getElementById("lessonTitle").innerText = lesson.title;
+    document.getElementById("lessonContent").innerHTML = lesson.content;
+    document.getElementById("lessonTask").innerText = lesson.task;
+    
+    renderLessons();
+}
+
+function renderLessons() {
+    const list = document.getElementById("lessonList");
+    list.innerHTML = ""; 
+    
+    courseData.forEach((lesson, index) => {
+        const li = document.createElement("li");
+        li.className = `lesson-item ${index === currentLessonIndex ? 'active' : ''}`;
+        
+        const fullTitle = lesson[currentLang].title;
+        const shortTitle = fullTitle.includes(":") ? fullTitle.split(":")[1].trim() : fullTitle;
+        
+        li.innerHTML = `<strong>${index + 1}.</strong> ${shortTitle}`;
+        li.onclick = () => selectLesson(index);
+        list.appendChild(li);
+    });
+}
+
+function markAsDone() {
+    alert(uiTranslations[currentLang].alert);
+    if(currentLessonIndex < courseData.length - 1) {
+        selectLesson(currentLessonIndex + 1);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateUI();
+    renderLessons();
+    selectLesson(0);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'quv Platformasi</title>
+    <link rel="stylesheet" href="text.css">
+</head>
+<body data-theme="dark">
+    <nav>
+    <div class="nav-links">
+        <a href="kurs.html">Boshqa kurslar</a>
+        <a href="#" class="active">Darslar</a>
+    </div>
+    
+    <div class="nav-actions">
+        <select id="langSelect" class="lang-dropdown">
+            <option value="uz">UZ</option>
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+        </select>
+        <button id="themeToggle" class="btn-outline toggle-btn">☀️</button>
+        <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+    </div>
+</nav>
+
+    <div class="course-container animate-fade-up">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 id="courseName">Psixologiya Kursi</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%;"></div>
+                </div>
+                
+            </div>
+            <ul class="lesson-list" id="lessonList"></ul>
+        </aside>
+
+        <main class="content-area">
+            <div class="lesson-card">
+                <h1 id="lessonTitle">Mavzu yuklanmoqda...</h1>
+                <div class="glowing-line"></div>
+                
+                <div id="lessonContent" class="theory-section"></div>
+
+                <div class="task-window">
+                    <div class="task-header">
+                        <span>📝 Mustahkamlash uchun topshiriq</span>
+                    </div>
+                    <div id="lessonTask" class="task-body"></div>
+                    <div class="task-footer">
+                        <button class="btn-complete" onclick="markAsDone()">Mavzuni yakunlash</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+// --- TEMANI O'ZGARTIRISH ---
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeToggle.innerText = isDark ? '🌙' : '☀️';
+});
+
+// --- INTERFEYS TARJIMALARI ---
+const uiTranslations = {
+    uz: { home: "Bosh sahifa", complete: "Mavzuni yakunlash", task: "📝 Mustahkamlash uchun topshiriq", alert: "Barakalla! Mavzuni o'zlashtirdingiz." },
+    ru: { home: "Главная", complete: "Завершить тему", task: "📝 Задание для закрепления", alert: "Отлично! Тема успешно освоена." },
+    en: { home: "Home", complete: "Complete Topic", task: "📝 Reinforcement Task", alert: "Well done! Topic mastered successfully." }
+};
+
+// --- BARCHA DARS MA'LUMOTLARI (3 TILDA) ---
+const courseData = [
+    {
+        // 1-MAVZU
+        uz: {
+            title: "1-mavzu: Psixologiyaning predmeti, obyekti va zamonaviy paradigmalari",
+            content: `
+                <p>Psixologiya — yunoncha "psyche" (ruh) va "logos" (ta’limot) so‘zlaridan olingan bo‘lib, inson va hayvonlar ruhiy hayotining qonuniyatlari, mexanizmlari va namoyon bo‘lish shakllarini o‘rganuvchi fandir. Universitet kursi doirasida biz uni spekulyativ emas, balki empirik fan sifatida tahlil qilamiz.</p><br>
+                <p><b>Zamonaviy Psixologiyaning asosiy yo‘nalishlari (Paradigmalar)</b></p>
+                <ul>
+                    <li><b>Psixoanaliz (Z.Freyd):</b> Ong osti jarayonlari, instinktlar va bolalikdagi travmalarning shaxs shakllanishidagi roli.</li>
+                    <li><b>Bixeviorizm (J.Uotson, B.Skinner):</b> Ruhiyatni bevosita kuzatib bo‘lmaydi, faqat tashqi xulq-atvorni o‘rganish kerak degan qarash.</li>
+                    <li><b>Kognitiv psixologiya (J.Piaje, U.Naysser):</b> Inson miyasini axborotni qayta ishlovchi murakkab tizim sifatida ko‘rish.</li>
+                    <li><b>Gumanistik psixologiya (A.Maslou, K.Rojers):</b> Insonning o‘z-o‘zini namoyon qilishi va erkin irodasiga urg‘u berish.</li>
+                </ul><br>
+                <p><b>Psixologik tadqiqot metodlari</b></p>
+                <ul>
+                    <li><b>Eksperiment:</b> Sabab-oqibat aloqalarini aniqlash.</li>
+                    <li><b>Korrelyatsion tadqiqot:</b> Bog'liqlik darajasini aniqlash.</li>
+                    <li><b>Proyektiv metodlar:</b> Yashirin xususiyatlarni aniqlash.</li>
+                </ul>
+            `,
+            task: "Kundalik hayotdagi bitta real vaziyatni tanlang va uni Bixeviorizm, Psixoanaliz, Kognitivizm yo'nalishlari bo'yicha izohlang."
+        },
+        ru: {
+            title: "Тема 1: Предмет, объект и современные парадигмы психологии",
+            content: `
+                <p>Психология — от греч. "psyche" (душа) и "logos" (учение), наука, изучающая закономерности, механизмы и формы проявления психической жизни. В рамках курса мы анализируем ее как эмпирическую науку.</p><br>
+                <p><b>Основные направления (Парадигмы)</b></p>
+                <ul>
+                    <li><b>Психоанализ (З.Фрейд):</b> Роль бессознательного, инстинктов и детских травм.</li>
+                    <li><b>Бихевиоризм (Дж.Уотсон, Б.Скиннер):</b> Изучение только внешнего поведения (Стимул -> Реакция).</li>
+                    <li><b>Когнитивная психология:</b> Рассмотрение мозга как системы переработки информации.</li>
+                    <li><b>Гуманистическая психология:</b> Акцент на самореализацию и свободную волю.</li>
+                </ul><br>
+                <p><b>Методы исследований</b></p>
+                <ul>
+                    <li><b>Эксперимент:</b> Выявление причинно-следственных связей.</li>
+                    <li><b>Корреляционное исследование:</b> Определение степени связи.</li>
+                    <li><b>Проективные методы:</b> Выявление скрытых черт личности.</li>
+                </ul>
+            `,
+            task: "Выберите реальную ситуацию из жизни и кратко объясните ее через Бихевиоризм, Психоанализ и Когнитивизм."
+        },
+        en: {
+            title: "Topic 1: Subject, object, and modern paradigms of psychology",
+            content: `
+                <p>Psychology — from Greek "psyche" (soul) and "logos" (study), is the science studying the patterns, mechanisms, and manifestations of mental life. We approach it as an empirical science.</p><br>
+                <p><b>Modern psychological paradigms</b></p>
+                <ul>
+                    <li><b>Psychoanalysis (S.Freud):</b> The role of the unconscious, instincts, and childhood traumas.</li>
+                    <li><b>Behaviorism (J.Watson, B.Skinner):</b> Studying only observable behavior (Stimulus -> Response).</li>
+                    <li><b>Cognitive Psychology:</b> Viewing the brain as a complex information processing system.</li>
+                    <li><b>Humanistic Psychology:</b> Emphasis on self-actualization and free will.</li>
+                </ul><br>
+                <p><b>Research Methods</b></p>
+                <ul>
+                    <li><b>Experiment:</b> Identifying cause-and-effect relationships.</li>
+                    <li><b>Correlational study:</b> Determining the degree of relationship.</li>
+                    <li><b>Projective methods:</b> Uncovering hidden personality traits.</li>
+                </ul>
+            `,
+            task: "Choose a real-life situation and briefly explain it through Behaviorism, Psychoanalysis, and Cognitivism."
+        }
+    },
+    {
+        // 2-MAVZU
+        uz: {
+            title: "2-mavzu: Psixikaning fiziologik asoslari va neyropsixologiya",
+            content: `
+                <p>Inson ruhiyati va uning moddiy asosi bo‘lgan bosh miya o‘rtasidagi bog‘liqlikni o‘rganish psixologiyaning fundamental vazifasidir.</p><br>
+                <p><b>1. Neyronlar va Sinaptik uzatish:</b> Axborot bir neyrondan ikkinchisiga sinapslar orqali o‘tadi (Dofamin, Serotonin, Noradrenalin).</p><br>
+                <p><b>2. Bosh miya bloklari (A.R. Luriya):</b> Energetik blok, Axborot bloki, Dasturlash va nazorat bloki.</p><br>
+                <p><b>3. Miyaning funktsional asimmetriyasi:</b> Chap yarim shar (mantiq, nutq), O‘ng yarim shar (obrazli idrok, intuitsiya).</p>
+                <div style="background: rgba(255,165,0,0.1); padding: 15px; border-radius: 10px; margin-top:10px;">
+                    <strong>Neyroplastiklik:</strong> Miyaning hayot davomida yangi sinaptik aloqalarni hosil qilish qobiliyati.
+                </div>
+            `,
+            task: "Miyaning yarim sharlari funktsiyalarini hisobga olib, o'zingizda qaysi biri ustunligini asoslab bering."
+        },
+        ru: {
+            title: "Тема 2: Физиологические основы психики и нейропсихология",
+            content: `
+                <p>Изучение связи между психикой и головным мозгом — фундаментальная задача психологии.</p><br>
+                <p><b>1. Нейроны и синаптическая передача:</b> Информация передается через синапсы (Дофамин, Серотонин, Норадреналин).</p><br>
+                <p><b>2. Блоки мозга (А.Р. Лурия):</b> Энергетический блок, Блок приема информации, Блок программирования и контроля.</p><br>
+                <p><b>3. Функциональная асимметрия:</b> Левое полушарие (логика, речь), Правое полушарие (интуиция, образы).</p>
+                <div style="background: rgba(255,165,0,0.1); padding: 15px; border-radius: 10px; margin-top:10px;">
+                    <strong>Нейропластичность:</strong> Способность мозга формировать новые связи в течение жизни.
+                </div>
+            `,
+            task: "Учитывая функции полушарий, обоснуйте, какое из них доминирует у вас (на основе привычек)."
+        },
+        en: {
+            title: "Topic 2: Physiological bases of the psyche and neuropsychology",
+            content: `
+                <p>Studying the connection between the human psyche and the brain is a fundamental task of psychology.</p><br>
+                <p><b>1. Neurons and Synaptic transmission:</b> Information passes through synapses (Dopamine, Serotonin, Noradrenaline).</p><br>
+                <p><b>2. Brain blocks (A.R. Luria):</b> Energy block, Information block, Programming and control block.</p><br>
+                <p><b>3. Functional asymmetry:</b> Left hemisphere (logic, speech), Right hemisphere (intuition, imagery).</p>
+                <div style="background: rgba(255,165,0,0.1); padding: 15px; border-radius: 10px; margin-top:10px;">
+                    <strong>Neuroplasticity:</strong> The brain's ability to form new synaptic connections throughout life.
+                </div>
+            `,
+            task: "Considering the functions of the hemispheres, justify which one is dominant in you based on your habits."
+        }
+    },
+    {
+        // 3-MAVZU
+        uz: {
+            title: "3-mavzu: Sezgi va Idrok: Olamsiyerlikning kognitiv darvozasi",
+            content: `
+                <p>Sezgi va idrok — bilish jarayonining eng quyi, lekin muhim bosqichlaridir. Sezgilar tashqi muhitning ayrim xususiyatlarini qabul qilsa, idrok yaxlit manzaranini quramiz.</p><br>
+                <p><b>1. Sezgi:</b> Absolut va differensial sezgirlik. Adaptatsiya (ko'nikish) hodisasi.</p><br>
+                <p><b>2. Idrokning xususiyatlari:</b> Yaxlitlik, Konstantlik, Apperseptsiya (o‘tmish tajribasiga bog‘liqlik).</p><br>
+                <p><b>3. Geshtalt-psixologiya:</b> Miya "shakl" va "fon"ni ajratadi. Illyuziyalar miyaning shu qonuniyatlarni noto'g'ri qo'llashidir.</p>
+            `,
+            task: "Kundalik hayotda 'Apperseptsiya' hodisasiga misol keltiring."
+        },
+        ru: {
+            title: "Тема 3: Ощущение и Восприятие",
+            content: `
+                <p>Ощущение и восприятие — базовые ступени познания. Ощущения улавливают отдельные свойства, а восприятие строит целостную картину.</p><br>
+                <p><b>1. Ощущения:</b> Абсолютный и дифференциальный пороги. Адаптация (привыкание).</p><br>
+                <p><b>2. Свойства восприятия:</b> Целостность, Константность, Апперцепция (зависимость от прошлого опыта).</p><br>
+                <p><b>3. Гештальт-психология:</b> Мозг разделяет "фигуру" и "фон". Иллюзии — результат сбоя этих законов.</p>
+            `,
+            task: "Приведите пример 'Апперцепции' в повседневной жизни."
+        },
+        en: {
+            title: "Topic 3: Sensation and Perception",
+            content: `
+                <p>Sensation and perception are the foundational stages of cognition. Sensations capture individual properties, while perception builds a holistic picture.</p><br>
+                <p><b>1. Sensation:</b> Absolute and differential thresholds. Adaptation phenomenon.</p><br>
+                <p><b>2. Properties of perception:</b> Wholeness, Constancy, Apperception (dependence on past experience).</p><br>
+                <p><b>3. Gestalt psychology:</b> The brain separates "figure" and "ground". Illusions are misapplications of these laws.</p>
+            `,
+            task: "Give an example of 'Apperception' in daily life."
+        }
+    },
+    {
+        // 4-MAVZU
+        uz: {
+            title: "4-mavzu: Diqqat va Xotira mexanizmlari",
+            content: `
+                <p>Diqqat — ongning ob'ektga yo'naltirilishi, xotira — tajribani saqlash va tiklash.</p><br>
+                <p><b>1. Diqqat turlari:</b> Ixtiyorsiz va Ixtiyoriy diqqat. Xususiyatlari: Barqarorlik, bo'linuvchanlik.</p><br>
+                <p><b>2. Xotira bosqichlari:</b> Sensor xotira, Qisqa muddatli (7±2 birlik), Uzoq muddatli xotira.</p><br>
+                <p><b>3. Unutish:</b> Ebbingauz egri chizig'i. Mnemonika orqali eslab qolishni yaxshilash mumkin.</p>
+            `,
+            task: "Ishchi xotirangizni (Working memory) kuchaytirish bo'yicha strategiya tuzing."
+        },
+        ru: {
+            title: "Тема 4: Механизмы Внимания и Памяти",
+            content: `
+                <p>Внимание — направленность сознания, память — сохранение и воспроизведение опыта.</p><br>
+                <p><b>1. Виды внимания:</b> Непроизвольное и произвольное. Свойства: устойчивость, распределяемость.</p><br>
+                <p><b>2. Этапы памяти:</b> Сенсорная, Кратковременная (7±2 единиц), Долговременная память.</p><br>
+                <p><b>3. Забывание:</b> Кривая Эббингауза. Мнемоника улучшает запоминание.</p>
+            `,
+            task: "Составьте стратегию для улучшения вашей рабочей памяти (Working memory)."
+        },
+        en: {
+            title: "Topic 4: Mechanisms of Attention and Memory",
+            content: `
+                <p>Attention is the focus of consciousness, memory is the storage and retrieval of experience.</p><br>
+                <p><b>1. Types of attention:</b> Involuntary and voluntary. Properties: stability, divisibility.</p><br>
+                <p><b>2. Stages of memory:</b> Sensory, Short-term (7±2 items), Long-term memory.</p><br>
+                <p><b>3. Forgetting:</b> Ebbinghaus forgetting curve. Mnemonics can improve retention.</p>
+            `,
+            task: "Create a strategy to enhance your working memory."
+        }
+    },
+    {
+        // 5-MAVZU
+        uz: {
+            title: "5-mavzu: Tafakkur va Intellekt",
+            content: `
+                <p>Tafakkur — bevosita ko‘rib bo‘lmaydigan aloqalar va qonuniyatlarni ochib beradi.</p><br>
+                <p><b>1. Operatsiyalar:</b> Analiz, Sintez, Taqqoslash, Abstraksiyalash, Umumlashtirish.</p><br>
+                <p><b>2. Turlari:</b> Konvergent (yagona javob) va Divergent (ijodiy).</p><br>
+                <p><b>3. Intellekt (R.Kattell):</b> Kristallashgan (tajriba) va Suyuq (yangi muammolarni yechish).</p>
+            `,
+            task: "Sun'iy intellekt insonning 'Abstraksiyalash' qobiliyatini to'liq egallay oladimi? Fikringizni asoslang."
+        },
+        ru: {
+            title: "Тема 5: Мышление и Интеллект",
+            content: `
+                <p>Мышление — процесс раскрытия скрытых связей и закономерностей.</p><br>
+                <p><b>1. Операции:</b> Анализ, Синтез, Сравнение, Абстрагирование, Обобщение.</p><br>
+                <p><b>2. Виды:</b> Конвергентное (один ответ) и Дивергентное (творческое).</p><br>
+                <p><b>3. Интеллект (Р.Кэттелл):</b> Кристаллизованный (опыт) и Текучий (решение новых задач).</p>
+            `,
+            task: "Сможет ли ИИ полностью овладеть способностью к 'Абстрагированию'? Обоснуйте."
+        },
+        en: {
+            title: "Topic 5: Thinking and Intelligence",
+            content: `
+                <p>Thinking is the process of discovering hidden connections and laws.</p><br>
+                <p><b>1. Operations:</b> Analysis, Synthesis, Comparison, Abstraction, Generalization.</p><br>
+                <p><b>2. Types:</b> Convergent (single answer) and Divergent (creative).</p><br>
+                <p><b>3. Intelligence (R.Cattell):</b> Crystallized (experience) and Fluid (solving new problems).</p>
+            `,
+            task: "Will AI ever fully master human 'Abstraction'? Justify your opinion."
+        }
+    },
+    {
+        // 6-MAVZU
+        uz: {
+            title: "6-mavzu: Shaxsning temperament va xarakter tizimi",
+            content: `
+                <p>Temperament va xarakter shaxs strukturasining poydevori hisoblanadi.</p><br>
+                <p><b>1. Temperament:</b> Tug'ma asab tizimi tipi (Sangvinik, Xolerik, Flegmatik, Melanxolik).</p><br>
+                <p><b>2. Xarakter:</b> Hayot davomida tarbiya ta'sirida shakllanadi. Barqaror munosabatni ifodalaydi.</p><br>
+                <p><b>3. Men-konsepsiyasi:</b> "Real Men" va "Ideal Men" o'rtasidagi muvozanat.</p>
+            `,
+            task: "Xolerik temperamentga ega inson uchun qaysi kasblar mos kelmasligini tahlil qiling."
+        },
+        ru: {
+            title: "Тема 6: Темперамент и характер личности",
+            content: `
+                <p>Темперамент и характер — фундамент структуры личности.</p><br>
+                <p><b>1. Темперамент:</b> Врожденный тип нервной системы (Сангвиник, Холерик, Флегматик, Меланхолик).</p><br>
+                <p><b>2. Характер:</b> Формируется при жизни под влиянием среды. Отражает устойчивое отношение.</p><br>
+                <p><b>3. Я-концепция:</b> Баланс между "Я-реальным" и "Я-идеальным".</p>
+            `,
+            task: "Проанализируйте, какие профессии не подходят для холерика и почему."
+        },
+        en: {
+            title: "Topic 6: Temperament and character of personality",
+            content: `
+                <p>Temperament and character are the foundation of personality structure.</p><br>
+                <p><b>1. Temperament:</b> Innate nervous system type (Sanguine, Choleric, Phlegmatic, Melancholic).</p><br>
+                <p><b>2. Character:</b> Formed throughout life under environmental influence. Reflects stable attitudes.</p><br>
+                <p><b>3. Self-concept:</b> The balance between "Real Self" and "Ideal Self".</p>
+            `,
+            task: "Analyze which professions are not suitable for a choleric temperament and why."
+        }
+    },
+    {
+        // 7-MAVZU
+        uz: {
+            title: "7-mavzu: Motivatsiya va Irodaviy jarayonlar",
+            content: `
+                <p>Motivatsiya faoliyatni harakatga keltirsa, iroda to'siqlarni yengish qobiliyatidir.</p><br>
+                <p><b>1. Ehtiyojlar (Maslou):</b> Fiziologik, xavfsizlik, ijtimoiy, hurmat, o'z-o'zini namoyon qilish.</p><br>
+                <p><b>2. Irodaviy harakat:</b> Maqsad belgilash, motivlar kurashi, qaror qabul qilish, ijro etish.</p><br>
+                <p><b>3. Lokus-kontrol:</b> Muvaffaqiyatni nima bilan bog'lash (Internal - o'ziga, Eksternal - tashqi omilga).</p>
+            `,
+            task: "'Motivlar kurashi' bosqichida ko'p vaqt yo'qotmaslik uchun qanday usullardan foydalanish mumkin?"
+        },
+        ru: {
+            title: "Тема 7: Мотивация и Волевые процессы",
+            content: `
+                <p>Мотивация движет деятельностью, воля — преодолевает препятствия.</p><br>
+                <p><b>1. Потребности (Маслоу):</b> Физиологические, безопасность, социум, признание, самоактуализация.</p><br>
+                <p><b>2. Волевой акт:</b> Постановка цели, борьба мотивов, принятие решения, исполнение.</p><br>
+                <p><b>3. Локус контроля:</b> Чем человек объясняет успех (Интернальный - собой, Экстернальный - судьбой).</p>
+            `,
+            task: "Как избежать потери времени на этапе 'борьбы мотивов'?"
+        },
+        en: {
+            title: "Topic 7: Motivation and Volitional processes",
+            content: `
+                <p>Motivation drives activity, while will overcomes obstacles.</p><br>
+                <p><b>1. Needs (Maslow):</b> Physiological, safety, social, esteem, self-actualization.</p><br>
+                <p><b>2. Volitional act:</b> Goal setting, struggle of motives, decision making, execution.</p><br>
+                <p><b>3. Locus of control:</b> What success is attributed to (Internal - self, External - external factors).</p>
+            `,
+            task: "What methods can be used to avoid wasting time during the 'struggle of motives'?"
+        }
+    },
+    {
+        // 8-MAVZU
+        uz: {
+            title: "8-mavzu: Ijtimoiy psixologiya: Guruh va muloqot",
+            content: `
+                <p>Insonning xulq-atvori guruh ichida keskin farq qiladi.</p><br>
+                <p><b>1. Muloqot taraflari:</b> Kommunikativ (axborot), Interaktiv (harakat), Pertseptiv (idrok).</p><br>
+                <p><b>2. Guruh effektlari:</b> Ijtimoiy fasilitatsiya, Ijtimoiy dangasalik, Konformizm (guruhga moslashish).</p><br>
+                <p><b>3. Lider va Rahbar:</b> Lider norasmiy nufuz, rahbar esa rasmiy lavozimdir.</p>
+            `,
+            task: "Ijtimoiy tarmoqlar odamlardagi 'Konformizm' darajasini oshiradimi yoki kamaytiradimi? Argument keltiring."
+        },
+        ru: {
+            title: "Тема 8: Социальная психология: Группа и общение",
+            content: `
+                <p>Поведение человека в группе сильно отличается от поведения в одиночестве.</p><br>
+                <p><b>1. Стороны общения:</b> Коммуникативная, Интерактивная, Перцептивная.</p><br>
+                <p><b>2. Групповые эффекты:</b> Социальная фасилитация, Социальная лень, Конформизм.</p><br>
+                <p><b>3. Лидер и Руководитель:</b> Лидер — неформальный авторитет, руководитель — должность.</p>
+            `,
+            task: "Повышают ли социальные сети уровень 'Конформизма' у людей? Приведите аргументы."
+        },
+        en: {
+            title: "Topic 8: Social psychology: Group and communication",
+            content: `
+                <p>Human behavior in a group is vastly different from when alone.</p><br>
+                <p><b>1. Sides of communication:</b> Communicative, Interactive, Perceptual.</p><br>
+                <p><b>2. Group effects:</b> Social facilitation, Social loafing, Conformity.</p><br>
+                <p><b>3. Leader and Manager:</b> Leader is informal authority, manager is an official role.</p>
+            `,
+            task: "Do social networks increase or decrease the level of 'Conformity' in people? Provide arguments."
+        }
+    },
+    {
+        // 9-MAVZU
+        uz: {
+            title: "9-mavzu: Yosh davrlari va rivojlanish psixologiyasi",
+            content: `
+                <p>Rivojlanish notekis, davriy va inqirozlar (krizislar) orqali kechadi.</p><br>
+                <p><b>1. Rivojlanish omillari:</b> Irsiyat, Muhit, Faoliyat. 'Yaqin rivojlanish zonasi' (L. Vigotskiy).</p><br>
+                <p><b>2. Inqirozlar:</b> 1 yosh, 3 yosh ("Men o'zim!"), 7 yosh, o'smirlik krizisi.</p><br>
+                <p><b>3. O'smirlik:</b> Yetakchi faoliyat — tengdoshlar muloqoti. Shaxsiy identiklik shakllanadi.</p>
+            `,
+            task: "3 yoshli bolaning 'Men o'zim' inqirozi davrida ota-onalar qanday xatolarga yo'l qo'ymasliklari kerak?"
+        },
+        ru: {
+            title: "Тема 9: Возрастные периоды и психология развития",
+            content: `
+                <p>Развитие протекает неравномерно и через кризисы.</p><br>
+                <p><b>1. Факторы:</b> Наследственность, Среда, Деятельность. 'Зона ближайшего развития' (Л. Выготский).</p><br>
+                <p><b>2. Кризисы:</b> 1 года, 3 лет ("Я сам!"), 7 лет, подростковый кризис.</p><br>
+                <p><b>3. Подростковый возраст:</b> Ведущая деятельность — общение со сверстниками.</p>
+            `,
+            task: "Каких ошибок следует избегать родителям во время кризиса 3-х лет ('Я сам')?"
+        },
+        en: {
+            title: "Topic 9: Age periods and developmental psychology",
+            content: `
+                <p>Development is uneven, cyclical, and passes through crises.</p><br>
+                <p><b>1. Factors:</b> Heredity, Environment, Activity. 'Zone of proximal development' (L. Vygotsky).</p><br>
+                <p><b>2. Crises:</b> 1 year, 3 years ("I do it myself!"), 7 years, teenage crisis.</p><br>
+                <p><b>3. Adolescence:</b> Leading activity — peer communication. Personal identity forms.</p>
+            `,
+            task: "What mistakes should parents avoid during a 3-year-old's 'I do it myself' crisis?"
+        }
+    },
+    {
+        // 10-MAVZU
+        uz: {
+            title: "10-mavzu: Stress, Frustratsiya va Psixologik himoya",
+            content: `
+                <p>Hayotiy qiyinchiliklarga javoban organizm stress holatiga kiradi.</p><br>
+                <p><b>1. Stress fazalari (H. Selye):</b> Xavotir, Rezistentlik (qarshilik), Istisno (tugash).</p><br>
+                <p><b>2. Frustratsiya:</b> Maqsadga yetishda yengib bo'lmas to'siqqa duch kelish (agressiya/depressiya).</p><br>
+                <p><b>3. Himoya mexanizmlari:</b> Siqib chiqarish, Ratsionalizatsiya (noto'g'ri oqlov), Sublimatsiya.</p>
+            `,
+            task: "Sizda qaysi vaziyatlarda 'Ratsionalizatsiya' mexanizmi ishga tushadi?"
+        },
+        ru: {
+            title: "Тема 10: Стресс, Фрустрация и Психологическая защита",
+            content: `
+                <p>В ответ на трудности организм входит в состояние стресса.</p><br>
+                <p><b>1. Фазы стресса (Г. Селье):</b> Тревога, Резистентность (сопротивление), Истощение.</p><br>
+                <p><b>2. Фрустрация:</b> Столкновение с непреодолимым препятствием (агрессия или депрессия).</p><br>
+                <p><b>3. Механизмы защиты:</b> Вытеснение, Рационализация (поиск оправданий), Сублимация.</p>
+            `,
+            task: "В каких ситуациях у вас срабатывает механизм 'Рационализации'?"
+        },
+        en: {
+            title: "Topic 10: Stress, Frustration, and Psychological defense",
+            content: `
+                <p>In response to life difficulties, the body enters a state of stress.</p><br>
+                <p><b>1. Stress phases (H. Selye):</b> Alarm, Resistance, Exhaustion.</p><br>
+                <p><b>2. Frustration:</b> Encountering an insurmountable obstacle (leads to aggression/depression).</p><br>
+                <p><b>3. Defense mechanisms:</b> Repression, Rationalization (false justification), Sublimation.</p>
+            `,
+            task: "In what situations does the 'Rationalization' mechanism trigger for you?"
+        }
+    }
+];
+
+// --- LOGIKA VA DOM ELEMENTLAR ---
+let currentLang = 'uz';
+let currentLessonIndex = 0;
+
+const langSelect = document.getElementById('langSelect');
+if (langSelect) {
+    langSelect.addEventListener('change', (e) => {
+        currentLang = e.target.value;
+        updateUI();
+        selectLesson(currentLessonIndex);
+    });
+}
+
+function updateUI() {
+    const t = uiTranslations[currentLang];
+    
+    // Tugmalar matnini yangilash (agar elementlar mavjud bo'lsa)
+    const btnPrimary = document.querySelector('.btn-primary');
+    if (btnPrimary) btnPrimary.innerText = t.home;
+    
+    const btnComplete = document.querySelector('.btn-complete');
+    if (btnComplete) btnComplete.innerText = t.complete;
+    
+    const taskHeader = document.querySelector('.task-header span');
+    if (taskHeader) taskHeader.innerText = t.task;
+}
+
+function selectLesson(index) {
+    currentLessonIndex = index;
+    const lesson = courseData[index][currentLang]; // Tanlangan tildagi ma'lumot
+    
+    document.getElementById("lessonTitle").innerText = lesson.title;
+    document.getElementById("lessonContent").innerHTML = lesson.content;
+    document.getElementById("lessonTask").innerText = lesson.task;
+    
+    renderLessons();
+}
+
+function renderLessons() {
+    const list = document.getElementById("lessonList");
+    list.innerHTML = ""; // Tozalash
+    
+    courseData.forEach((lesson, index) => {
+        const li = document.createElement("li");
+        li.className = `lesson-item ${index === currentLessonIndex ? 'active' : ''}`;
+        
+        // Sarlavhani faqat ikkinchi qismini olish (masalan: "Psixologiyaning predmeti")
+        const fullTitle = lesson[currentLang].title;
+        const shortTitle = fullTitle.includes(":") ? fullTitle.split(":")[1].trim() : fullTitle;
+        
+        li.innerHTML = `<strong>${index + 1}.</strong> ${shortTitle}`;
+        li.onclick = () => selectLesson(index);
+        list.appendChild(li);
+    });
+}
+
+function markAsDone() {
+    alert(uiTranslations[currentLang].alert);
+    if(currentLessonIndex < courseData.length - 1) {
+        selectLesson(currentLessonIndex + 1);
+    }
+}
+
+// Sahifa yuklanganda ishga tushadigan funksiya
+document.addEventListener("DOMContentLoaded", () => {
+    updateUI();
+    renderLessons();
+    selectLesson(0);
+});
+</script>
+</body>
+</html>

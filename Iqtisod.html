@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'quv Platformasi - Iqtisodiyot</title>
+    <link rel="stylesheet" href="text.css">
+</head>
+<body data-theme="dark">
+    <nav>
+    <div class="nav-links">
+        <a href="kurs.html#kurslar jadvali">Boshqa kurslar</a>
+        <a href="#" class="active">Darslar</a>
+    </div>
+    
+    <div class="nav-actions">
+        <select id="langSelect" class="lang-dropdown">
+            <option value="uz">UZ</option>
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+        </select>
+        <button id="themeToggle" class="btn-outline toggle-btn">☀️</button>
+        <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+    </div>
+</nav>
+
+    <div class="course-container animate-fade-up">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 id="courseName">Iqtisodiyot Kursi</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%;"></div>
+                </div>
+                
+            </div>
+            <ul class="lesson-list" id="lessonList"></ul>
+        </aside>
+
+        <main class="content-area">
+            <div class="lesson-card">
+                <h1 id="lessonTitle">Mavzu yuklanmoqda...</h1>
+                <div class="glowing-line"></div>
+                
+                <div id="lessonContent" class="theory-section"></div>
+
+                <div class="task-window">
+                    <div class="task-header">
+                        <span>📝 Mustahkamlash uchun topshiriq</span>
+                    </div>
+                    <div id="lessonTask" class="task-body"></div>
+                    <div class="task-footer">
+                        <button class="btn-complete" onclick="markAsDone()">Mavzuni yakunlash</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+// --- TEMANI O'ZGARTIRISH ---
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeToggle.innerText = isDark ? '🌙' : '☀️';
+});
+
+// --- INTERFEYS TARJIMALARI ---
+const uiTranslations = {
+    uz: { home: "Bosh sahifa", complete: "Mavzuni yakunlash", task: "📝 Mustahkamlash uchun topshiriq", alert: "Barakalla! Mavzuni o'zlashtirdingiz." },
+    ru: { home: "Главная", complete: "Завершить тему", task: "📝 Задание для закрепления", alert: "Отлично! Тема успешно освоена." },
+    en: { home: "Home", complete: "Complete Topic", task: "📝 Reinforcement Task", alert: "Well done! Topic mastered successfully." }
+};
+
+// --- BARCHA DARS MA'LUMOTLARI (3 TILDA, 14 TA DARS) ---
+// --- BARCHA DARS MA'LUMOTLARI (3 TILDA, 14 TA DARS) ---
+const courseData = [
+    {
+        // 1-MAVZU
+        uz: {
+            title: "1-mavzu: Iqtisodiyotga kirish. Mikro va Makroiqtisodiyot",
+            content: `
+                <p>Iqtisodiyot — cheklangan resurslar sharoitida insonlarning cheksiz ehtiyojlarini qondirish maqsadida tovar va xizmatlarni ishlab chiqarish, taqsimlash, ayirboshlash va iste'mol qilish jarayonlarini o'rganuvchi ijtimoiy fandir. Iqtisodiyotning asosiy muammosi — bu <b>resurslarning cheklanganligi</b> va inson ehtiyojlarining cheksizligidir. Biz har kuni tanlov qilishga majburmiz: vaqtimizni nimaga sarflash, pulimizni qayerga ishlatish va qanday mahsulotlarni sotib olish.</p><br>
+                <p><b>Iqtisodiyot nazariyasi ikki yirik bo'limga bo'linadi:</b></p>
+                <ul>
+                    <li><b>Mikroiqtisodiyot:</b> Bu bo'lim alohida xo'jalik subyektlari (uy xo'jaliklari, firmalar, yakka tartibdagi tadbirkorlar) darajasidagi iqtisodiy qarorlarni tahlil qiladi. U bozorlardagi narx shakllanishi, iste'molchi tanlovi va firma foydasini maksimallashtirish kabi masalalarni o'rganadi.</li>
+                    <li><b>Makroiqtisodiyot:</b> Butun mamlakat iqtisodiyotini yagona tizim sifatida o'rganadi. Uning asosiy ko'rsatkichlariga Yalpi Ichki Mahsulot (YaIM), umumiy narxlar darajasi (inflyatsiya), ishsizlik, davlat byudjeti va tashqi savdo balansi kiradi.</li>
+                </ul><br>
+                <p>Iqtisodiy tizimlar (an'anaviy, bozor, rejaviy va aralash) jamiyatdagi resurslarni taqsimlash usuli bilan farqlanadi. Bugungi kunda aksariyat davlatlar <b>aralash iqtisodiyot</b> modelida faoliyat ko'rsatadi, bu yerda bozor mexanizmlari davlat tartibga solishi bilan birga olib boriladi.</p><br>
+                <p><b>Asosiy savollar:</b> Har qanday jamiyat "Nima ishlab chiqarish kerak?", "Qanday ishlab chiqarish kerak?" va "Kim uchun ishlab chiqarish kerak?" degan uchta fundamental savolga javob berishi lozim.</p>
+            `,
+            task: "Sizningcha, nima uchun zamonaviy iqtisodiyotda davlatning aralashuvi zarur? Mikroiqtisodiy nuqtayi nazardan asoslang."
+        },
+        ru: {
+            title: "Тема 1: Введение в экономику. Микро- и Макроэкономика",
+            content: `
+                <p>Экономика — это общественная наука, изучающая процессы производства, распределения, обмена и потребления благ в условиях ограниченных ресурсов и безграничных потребностей. Фундаментальная проблема экономики заключается в противоречии между <b>редкостью ресурсов</b> и неограниченностью человеческих желаний. Это заставляет нас постоянно делать выбор и оценивать альтернативные издержки.</p><br>
+                <p><b>Экономическая теория делится на два основных раздела:</b></p>
+                <ul>
+                    <li><b>Микроэкономика:</b> Анализирует поведение отдельных экономических агентов (домашних хозяйств, фирм). Она изучает, как принимаются решения на уровне потребителя и производителя, как формируются цены на конкретные товары и услуги.</li>
+                    <li><b>Макроэкономика:</b> Изучает экономику как единое целое. В центре её внимания находятся такие показатели, как валовой внутренний продукт (ВВП), уровень инфляции, безработица, государственный бюджет и международная торговля.</li>
+                </ul><br>
+                <p>Существуют различные экономические системы: традиционная, командная (плановая), рыночная и смешанная. В современном мире преобладает <b>смешанная экономика</b>, где рыночные механизмы дополняются государственным регулированием для обеспечения социальной стабильности и исправления "провалов" рынка.</p><br>
+                <p><b>Три вопроса экономики:</b> Каждое общество должно решить: "Что производить?", "Как производить?" и "Для кого производить?".</p>
+            `,
+            task: "Почему, по вашему мнению, государственное вмешательство необходимо в современной экономике? Обоснуйте с точки зрения микроэкономики."
+        },
+        en: {
+            title: "Topic 1: Introduction to Economics. Micro and Macroeconomics",
+            content: `
+                <p>Economics is a social science that studies how individuals, governments, and societies manage <b>scarce resources</b> to satisfy unlimited wants. The core economic problem is scarcity: because resources like time, money, and raw materials are limited, we must make choices. Every choice involves an opportunity cost—the value of the next best alternative forgone.</p><br>
+                <p><b>Economics is divided into two major branches:</b></p>
+                <ul>
+                    <li><b>Microeconomics:</b> The study of individuals and business decisions. It looks at how consumers spend their income and how businesses set prices and production levels. It deals with supply and demand in specific markets.</li>
+                    <li><b>Macroeconomics:</b> The study of the economy as a whole. It examines aggregate variables such as Gross Domestic Product (GDP), inflation rates, unemployment, and national fiscal policies.</li>
+                </ul><br>
+                <p>Economic systems vary based on how they answer the basic questions of production. While a <b>market economy</b> relies on price signals, a <b>command economy</b> is controlled by the government. Most modern nations use a <b>mixed economy</b>, balancing free-market principles with government oversight to provide public goods and services.</p><br>
+                <p><b>The Three Basic Questions:</b> Every society must determine: "What to produce?", "How to produce?", and "For whom to produce?".</p>
+            `,
+            task: "In your opinion, why is government intervention necessary in a modern economy? Provide a justification from a microeconomic perspective."
+        }
+    },
+    {
+        // 2-MAVZU
+        uz: {
+            title: "2-mavzu: Talab, Taklif va Bozor muvozanati",
+            content: `
+                <p>Bozor iqtisodiyotining asosini talab va taklif mexanizmi tashkil etadi. <b>Talab</b> — bu iste'molchilarning ma'lum vaqt oralig'ida, ma'lum narxda sotib olishga tayyor bo'lgan tovar va xizmatlari miqdoridir. <i>Talab qonuniga</i> ko'ra, mahsulot narxi oshsa, unga bo'lgan talab miqdori kamayadi (teskari bog'liqlik).</p><br>
+                <p><b>Taklif</b> — bu sotuvchilar (ishlab chiqaruvchilar)ning ma'lum narxda bozorga chiqarishga tayyor bo'lgan mahsulot miqdoridir. <i>Taklif qonuniga</i> muvofiq, narxning oshishi taklif miqdorining ham oshishiga olib keladi (to'g'ri bog'liqlik), chunki yuqori narx ko'proq foyda olish imkonini beradi.</p><br>
+                <p><b>Bozor muvozanati:</b> Bu talab miqdori taklif miqdoriga teng bo'lgan holatdir. Ushbu nuqtada shakllangan narx "muvozanat narxi" deb ataladi. Agar narx muvozanatdan yuqori bo'lsa, bozorda <b>ortiqchalik (surplus)</b>, agar past bo'lsa <b>taqchillik (shortage)</b> yuzaga keladi. Bozor mexanizmi o'z-o'zini tartibga solish orqali yana muvozanatga qaytishga intiladi.</p><br>
+                <p>Talab va taklifga narxdan tashqari omillar ham ta'sir qiladi: iste'molchilar daromadi, modaga bo'lgan qiziqish, xom-ashyo narxi va texnologik yangiliklar.</p>
+            `,
+            task: "Tasavvur qiling, bozorda yangi texnologiya paydo bo'ldi va u ishlab chiqarish xarajatlarini kamaytirdi. Bu taklif egri chizig'iga va muvozanat narxiga qanday ta'sir qiladi?"
+        },
+        ru: {
+            title: "Тема 2: Спрос, Предложение и Рыночное равновесие",
+            content: `
+                <p>Механизм спроса и предложения является фундаментом рыночной экономики. <b>Спрос</b> — это количество товара, которое потребители готовы купить по определенной цене в определенный период времени. Согласно <i>закону спроса</i>, существует обратная зависимость между ценой и величиной спроса: чем выше цена, тем меньше желания у покупателей приобретать этот товар.</p><br>
+                <p><b>Предложение</b> — это количество товара, которое производители готовы предложить на рынке по определенной цене. <i>Закон предложения</i> гласит, что с ростом цены величина предложения увеличивается, так как производство становится более прибыльным.</p><br>
+                <p><b>Рыночное равновесие</b> достигается в точке пересечения кривых спроса и предложения. В этой точке объем спроса равен объему предложения, и формируется равновесная цена. Если цена устанавливается выше равновесной, возникает <b>излишек</b> товара, если ниже — <b>дефицит</b>. Рынок стремится к равновесию через механизм свободного ценообразования.</p><br>
+                <p>На спрос и предложение влияют неценовые факторы: доходы населения, вкусы потребителей, налоги, субсидии и цены на ресурсы.</p>
+            `,
+            task: "Представьте, что на рынке появилась новая технология, снижающая издержки производства. Как это повлияет на кривую предложения и равновесную цену?"
+        },
+        en: {
+            title: "Topic 2: Supply, Demand, and Market Equilibrium",
+            content: `
+                <p>The interaction of supply and demand determines the prices and quantities of goods in a market. <b>Demand</b> refers to the amount of a product that consumers are willing and able to purchase at various prices. The <i>Law of Demand</i> states that, ceteris paribus, as the price of a good increases, the quantity demanded decreases.</p><br>
+                <p><b>Supply</b> represents the quantity of a product that producers are willing to provide to the market. The <i>Law of Supply</i> states that as the price of a good increases, the quantity supplied also increases, as higher prices offer higher profit incentives for firms.</p><br>
+                <p><b>Market Equilibrium</b> occurs when the quantity demanded equals the quantity supplied. The price at this intersection is called the equilibrium price. If the market price is above equilibrium, a <b>surplus</b> exists, putting downward pressure on prices. If it is below, a <b>shortage</b> occurs, leading to price increases. </p><br>
+                <p>Non-price factors also shift these curves, such as changes in consumer preferences, income levels, technological advancements, and the cost of production inputs.</p>
+            `,
+            task: "Imagine a new technology is introduced that significantly reduces production costs. How will this affect the supply curve and the equilibrium price?"
+        }
+    },
+    {
+        // 3-MAVZU
+        uz: {
+            title: "3-mavzu: Talab va Taklif elastikligi",
+            content: `
+                <p><b>Elastiklik</b> — bir iqtisodiy o'zgaruvchining boshqa bir o'zgaruvchining o'zgarishiga nisbatan sezgirlik darajasidir. Eng ko'p o'rganiladigan tur — talabning narx bo'yicha elastikligi. U narx 1% ga o'zgarganda talab qilinadigan miqdor necha foizga o'zgarishini ko'rsatadi.</p><br>
+                <p><b>Talab turlari:</b></p>
+                <ul>
+                    <li><b>Elastik talab (E > 1):</b> Narxning ozgina o'zgarishi talabning katta o'zgarishiga sabab bo'ladi (masalan, hashamatli buyumlar, zargarlik buyumlari).</li>
+                    <li><b>Noelastik talab (E < 1):</b> Narx sezilarli o'zgarsa ham, talab miqdori deyarli o'zgarmaydi (masalan, non, tuz, dori-darmonlar).</li>
+                    <li><b>Birlik elastiklik (E = 1):</b> Narx va talab miqdori bir xil foizda o'zgaradi.</li>
+                </ul><br>
+                <p>Elastiklikka ta'sir qiluvchi omillar: o'rinbosar tovarlarning mavjudligi, tovarning iste'mol byudjetidagi ulushi va vaqt omili. Uzoq muddatda talab ko'proq elastik bo'ladi, chunki iste'molchilar muqobil variantlarni topishga ulgurishadi. Shuningdek, <b>daromad bo'yicha elastiklik</b> tushunchasi ham mavjud bo'lib, u daromad oshganda "normal" va "past sifatli" tovarlarga bo'lgan munosabatni belgilaydi.</p>
+            `,
+            task: "Benzin narxi 20% ga oshsa ham, odamlar uni deyarli avvalgidek sotib olishda davom etishsa, bu qanday elastiklikka misol bo'ladi?"
+        },
+        ru: {
+            title: "Тема 3: Эластичность спроса и предложения",
+            content: `
+                <p><b>Эластичность</b> — это мера реагирования одной переменной на изменение другой. Ценовая эластичность спроса показывает, насколько чувствителен потребитель к изменению цены. Если небольшое изменение цены приводит к значительному изменению объема покупок, спрос считается эластичным.</p><br>
+                <p><b>Основные виды эластичности спроса:</b></p>
+                <ul>
+                    <li><b>Эластичный спрос (E > 1):</b> Типичен для товаров роскоши или товаров с множеством заменителей.</li>
+                    <li><b>Неэластичный спрос (E < 1):</b> Характерен для товаров первой необходимости (соль, инсулин, базовые продукты питания).</li>
+                    <li><b>Совершенно неэластичный спрос (E = 0):</b> Потребители покупают одно и то же количество товара при любой цене.</li>
+                </ul><br>
+                <p>Эластичность предложения также важна — она показывает, насколько быстро производители могут адаптировать объем выпуска к изменению рыночной цены. На это сильно влияет фактор времени: в краткосрочном периоде предложение обычно неэластично, так как расширение производства требует времени на закупку оборудования и наем персонала.</p>
+            `,
+            task: "Если цена на бензин вырастет на 20%, но объем потребления почти не изменится, о каком типе эластичности это свидетельствует?"
+        },
+        en: {
+            title: "Topic 3: Elasticity of Supply and Demand",
+            content: `
+                <p><b>Elasticity</b> is a measure of how much the quantity demanded or supplied of a good responds to a change in its price. Price Elasticity of Demand (PED) calculates the percentage change in quantity demanded divided by the percentage change in price.</p><br>
+                <p><b>Degrees of Elasticity:</b></p>
+                <ul>
+                    <li><b>Elastic Demand:</b> When the percentage change in quantity is greater than the percentage change in price. This usually applies to luxury goods or products with many substitutes.</li>
+                    <li><b>Inelastic Demand:</b> When consumers are relatively unresponsive to price changes. This is common for necessities like electricity, water, or life-saving medicines.</li>
+                    <li><b>Unitary Elasticity:</b> When the percentage change in quantity equals the percentage change in price.</li>
+                </ul><br>
+                <p>Factors determining elasticity include the availability of close substitutes, whether the good is a necessity or a luxury, and the passage of time. Over longer periods, demand tends to become more elastic as consumers find alternatives. Income elasticity of demand is another vital metric, distinguishing between normal goods (demand rises as income rises) and inferior goods.</p>
+            `,
+            task: "If the price of gasoline increases by 20%, but people continue to buy almost the same amount, what kind of elasticity is being demonstrated?"
+        }
+    },
+    {
+        // 4-MAVZU
+        uz: {
+            title: "4-mavzu: Iste'molchi xulq-atvori va Nafllik nazariyasi",
+            content: `
+                <p>Iste'molchi xulq-atvori nazariyasi — bu insonlarning cheklangan daromad sharoitida maksimal qoniqish (nafllik) olish uchun tovarlarni qanday tanlashini o'rganuvchi sohadir. <b>Nafllik (Utility)</b> — bu iste'molchi uchun mahsulotning foydalilik darajasi. U subyektiv tushuncha bo'lib, har bir inson uchun turlicha bo'lishi mumkin.</p><br>
+                <p><b>Asosiy tushunchalar:</b></p>
+                <ul>
+                    <li><b>Umumiy nafllik (TU):</b> Iste'mol qilingan barcha tovar birliklaridan olingan umumiy qoniqish.</li>
+                    <li><b>Chekli nafllik (MU):</b> Tovarning qo'shimcha bir birligini iste'mol qilish natijasida olingan qo'shimcha qoniqish.</li>
+                </ul><br>
+                <p><b>Chekli nafllikning kamayish qonuni:</b> Ma'lum bir vaqt ichida tovar iste'moli ortib borgan sari, har bir keyingi birlikdan olinadigan qo'shimcha nafllik kamayib boradi. Masalan, och qolgan odam uchun birinchi bo'lak non juda katta nafllik beradi, beshinchisi esa kamroq, o'ninchisi esa hatto manfiy nafllik (zarar) keltirishi mumkin.</p><br>
+                <p>Iste'molchi muvozanati — bu uning byudjeti doirasida har bir sarflangan pul birligi (so'm, dollar) uchun teng miqdorda chekli nafllik olinadigan holatdir. Buni <b>befarqlik egri chiziqlari</b> va <b>byudjet chiziqlari</b> orqali grafik usulda tahlil qilish mumkin.</p>
+            `,
+            task: "Nima uchun odamlar o'zlari uchun eng foydali bo'lgan (naflligi yuqori) tovarlarni doim ham sotib ololmaydilar? Iqtisodiy cheklovni tushuntiring."
+        },
+        ru: {
+            title: "Тема 4: Поведение потребителя и Теория полезности",
+            content: `
+                <p>Теория поведения потребителя объясняет, как люди распределяют свои ограниченные доходы для приобретения товаров и услуг с целью получения максимального удовлетворения. Центральное понятие здесь — <b>полезность (Utility)</b>. Это субъективное ощущение удовлетворения от потребления блага.</p><br>
+                <p><b>Различают два вида полезности:</b></p>
+                <ul>
+                    <li><b>Общая полезность (TU):</b> Совокупное удовлетворение от потребления определенного количества единиц блага.</li>
+                    <li><b>Предельная полезность (MU):</b> Удовлетворение, получаемое от потребления каждой дополнительной единицы товара.</li>
+                </ul><br>
+                <p><b>Закон убывающей предельной полезности:</b> По мере того как потребитель увеличивает объем потребления одного и того же блага, предельная полезность каждой последующей единицы снижается. Этот закон объясняет, почему кривая спроса имеет нисходящий характер.</p><br>
+                <p>Потребитель достигает <b>равновесия</b>, когда отношение предельной полезности к цене для всех покупаемых товаров становится одинаковым. Графически это описывается с помощью кривых безразличия (предпочтения) и бюджетной линии (возможности).</p>
+            `,
+            task: "Почему люди не всегда покупают товары с самой высокой полезностью? Объясните роль бюджетного ограничения."
+        },
+        en: {
+            title: "Topic 4: Consumer Behavior and Utility Theory",
+            content: `
+                <p>Consumer behavior theory analyzes how individuals make decisions to spend their available resources (money and time) on different goods to maximize their satisfaction. <b>Utility</b> is the economic term for satisfaction or happiness derived from consuming a product.</p><br>
+                <p><b>Key Concepts:</b></p>
+                <ul>
+                    <li><b>Total Utility (TU):</b> The overall level of satisfaction from consuming a specific total quantity of a good.</li>
+                    <li><b>Marginal Utility (MU):</b> The extra satisfaction a consumer gets from consuming one additional unit of a product.</li>
+                </ul><br>
+                <p><b>The Law of Diminishing Marginal Utility:</b> This law states that as a consumer increases the consumption of a good, the marginal utility of each additional unit declines. For example, the first glass of water provides immense satisfaction when you are thirsty, but the fourth glass provides significantly less.</p><br>
+                <p>A consumer reaches <b>equilibrium</b> when they allocate their budget such that the last dollar spent on each product yields the same amount of marginal utility. This is visually represented through <b>indifference curves</b>, which show combinations of goods providing equal satisfaction, and <b>budget lines</b>, which show what the consumer can afford.</p>
+            `,
+            task: "Why don't people always buy the goods that provide the highest utility? Explain the role of economic constraints."
+        }
+    },
+    {
+        // 5-MAVZU
+        uz: {
+            title: "5-mavzu: Ishlab chiqarish va Xarajatlar nazariyasi",
+            content: `
+                <p>Har qanday firma yoki korxonaning asosiy maqsadi — resurslardan foydalangan holda mahsulot ishlab chiqarish va maksimal foyda olishdir. <b>Ishlab chiqarish funksiyasi</b> resurslar (mehnat, kapital, yer) miqdori va maksimal mahsulot hajmi o'rtasidagi texnik bog'liqlikni ifodalaydi.</p><br>
+                <p><b>Xarajatlar (Costs) ikki turga bo'linadi:</b></p>
+                <ul>
+                    <li><b>O'zgarmas xarajatlar (FC):</b> Mahsulot ishlab chiqarish hajmi o'zgarsa ham o'zgarmaydigan sarflar (ijara haqi, uskunalarning amortizatsiyasi, ma'muriyat maoshi).</li>
+                    <li><b>O'zgaruvchan xarajatlar (VC):</b> Ishlab chiqarish hajmiga qarab o'zgaradigan sarflar (xom-ashyo, elektr energiyasi, ishchilarning ishbay maoshi).</li>
+                </ul><br>
+                <p><b>Umumiy xarajatlar (TC)</b> — bu FC va VC ning yig'indisidir. Shuningdek, iqtisodiyotda <b>o'rtacha xarajatlar (ATC)</b> va <b>chekli xarajatlar (MC)</b> tushunchalari juda muhim. Chekli xarajat — bu bitta qo'shimcha mahsulot ishlab chiqarish uchun ketadigan sarf. <br><b>Masshtab samarasi:</b> Agar ishlab chiqarish hajmi kengaysa va natijada bir birlik mahsulotga to'g'ri keladigan o'rtacha xarajatlar kamaysa, bu ijobiy masshtab samarasi deyiladi. Bu yirik korxonalarning kichiklariga nisbatan ustunligini belgilaydi.</p>
+            `,
+            task: "Tikuvchilik sexida mato sotib olish va bino ijarasi qaysi turdagi xarajatlarga (FC yoki VC) kiradi? Izohlang."
+        },
+        ru: {
+            title: "Тема 5: Теория производства и Издержек",
+            content: `
+                <p>Цель любого предприятия — преобразование ресурсов (факторов производства) в готовую продукцию для получения прибыли. <b>Производственная функция</b> описывает зависимость между количеством используемых ресурсов и объемом выпуска.</p><br>
+                <p><b>Экономические издержки делятся на:</b></p>
+                <ul>
+                    <li><b>Постоянные издержки (FC):</b> Не меняются при изменении объема производства (аренда, проценты по кредитам, страховые взносы).</li>
+                    <li><b>Переменные издержки (VC):</b> Изменяются пропорционально объему выпуска (сырье, материалы, оплата труда рабочих).</li>
+                </ul><br>
+                <p><b>Общие издержки (TC)</b> представляют собой сумму постоянных и переменных затрат. Важнейшим показателем являются <b>предельные издержки (MC)</b> — прирост общих издержек при производстве дополнительной единицы продукции. <br><b>Эффект масштаба:</b> При расширении производства средние издержки на единицу товара могут снижаться (положительный эффект масштаба). Это происходит за счет специализации труда и более эффективного использования оборудования в крупных компаниях.</p>
+            `,
+            task: "На швейной фабрике закупка ткани и аренда помещения — к каким типам издержек (FC или VC) они относятся? Обоснуйте."
+        },
+        en: {
+            title: "Topic 5: Theory of Production and Costs",
+            content: `
+                <p>Production is the process of turning inputs (factors of production such as land, labor, and capital) into outputs (goods and services). A <b>production function</b> shows the maximum output a firm can produce with a given set of inputs.</p><br>
+                <p><b>Economic Costs are categorized as:</b></p>
+                <ul>
+                    <li><b>Fixed Costs (FC):</b> Costs that do not change with the level of output, such as rent, salaries of top management, and insurance.</li>
+                    <li><b>Variable Costs (VC):</b> Costs that change as output changes, such as raw materials and direct labor wages.</li>
+                </ul><br>
+                <p><b>Total Cost (TC)</b> is the sum of fixed and variable costs. Economists also focus on <b>Marginal Cost (MC)</b>, which is the cost of producing one additional unit of output. <br><b>Economies of Scale:</b> This occurs when a firm increases its scale of production and its average total cost (ATC) decreases. This provides large firms with a competitive advantage over smaller ones through better resource utilization and specialization.</p>
+            `,
+            task: "In a garment factory, the purchase of fabric and the rent of the building—which cost types (FC or VC) do they belong to? Explain."
+        }
+    },
+    {
+        // 6-MAVZU
+        uz: {
+            title: "6-mavzu: Bozor tuzilmalari: Mukammal raqobat va Monopoliya",
+            content: `
+                <p>Bozor tuzilmasi — bu bozorda sotuvchilar va xaridorlarning soni, mahsulotning turi hamda bozorga kirish to'siqlari bilan belgilanadigan holatdir. Ikki chekka nuqta — mukammal raqobat va sof monopoliya.</p><br>
+                <p><b>Mukammal raqobat:</b></p>
+                <ul>
+                    <li>Bozorda juda ko'p sotuvchi va xaridor bor.</li>
+                    <li>Mahsulotlar bir xil (standart).</li>
+                    <li>Hech bir sotuvchi narxga ta'sir qila olmaydi (narxni bozor belgilaydi).</li>
+                    <li>Bozorga kirish va chiqish mutlaqo erkin.</li>
+                </ul><br>
+                <p><b>Sof Monopoliya:</b></p>
+                <ul>
+                    <li>Bozorda faqat bitta sotuvchi bor.</li>
+                    <li>Mahsulot noyob bo'lib, o'rinbosarlari yo'q.</li>
+                    <li>Sotuvchi narxni o'zi belgilaydi (Price maker).</li>
+                    <li>Bozorga kirish uchun juda kuchli to'siqlar (patentlar, litsenziyalar, katta kapital) mavjud.</li>
+                </ul><br>
+                <p>Monopoliya ko'pincha jamiyat uchun samarasiz hisoblanadi, chunki u narxlarni oshiradi va ishlab chiqarish hajmini kamaytiradi. Shu sababli davlatlar <b>antimonopol qonunlar</b> orqali raqobatni himoya qiladilar.</p>
+            `,
+            task: "Nima uchun qishloq xo'jaligi mahsulotlari (masalan, bug'doy) bozori mukammal raqobatga yaqin deb hisoblanadi?"
+        },
+        ru: {
+            title: "Тема 6: Рыночные структуры: Совершенная конкуренция и Монополия",
+            content: `
+                <p>Рыночная структура характеризуется количеством продавцов и покупателей на рынке, типом продукта и легкостью входа и выхода. Две противоположные модели — совершенная конкуренция и чистая монополия.</p><br>
+                <p><b>Совершенная конкуренция:</b></p>
+                <ul>
+                    <li>Огромное количество мелких фирм.</li>
+                    <li>Продукция идентична (однородна).</li>
+                    <li>Продавцы не влияют на рыночную цену (принимают её).</li>
+                    <li>Отсутствие барьеров для входа новых игроков.</li>
+                </ul><br>
+                <p><b>Чистая монополия:</b></p>
+                <ul>
+                    <li>Единственный производитель на всем рынке.</li>
+                    <li>Продукт уникален и не имеет близких заменителей.</li>
+                    <li>Фирма полностью контролирует цену.</li>
+                    <li>Вход на рынок заблокирован (высокие барьеры).</li>
+                </ul><br>
+                <p>Монополия часто ведет к неэффективному распределению ресурсов. Государство обычно регулирует естественные монополии (например, коммунальные службы) и борется с искусственными монополиями для защиты прав потребителей.</p>
+            `,
+            task: "Почему рынок сельскохозяйственной продукции (например, пшеницы) считается близким к совершенной конкуренции?"
+        },
+        en: {
+            title: "Topic 6: Market Structures: Perfect Competition and Monopoly",
+            content: `
+                <p>Market structures are defined by the number of firms, the nature of the product, and the barriers to entry. The two extremes of the spectrum are perfect competition and pure monopoly.</p><br>
+                <p><b>Perfect Competition:</b></p>
+                <ul>
+                    <li>A very large number of small firms.</li>
+                    <li>The product is homogeneous (identical).</li>
+                    <li>Firms are "price takers"—they have no control over the market price.</li>
+                    <li>Easy entry and exit from the industry.</li>
+                </ul><br>
+                <p><b>Pure Monopoly:</b></p>
+                <ul>
+                    <li>One single firm dominates the entire market.</li>
+                    <li>The product is unique with no close substitutes.</li>
+                    <li>The firm is a "price maker"—it sets the price to maximize profit.</li>
+                    <li>Extremely high barriers to entry (patents, control over resources).</li>
+                </ul><br>
+                <p>Monopolies can lead to market failure because they charge higher prices and produce less than the socially optimal amount. Governments use <b>antitrust laws</b> to prevent harmful monopolies and promote competition.</p>
+            `,
+            task: "Why is the market for agricultural products (e.g., wheat) considered close to perfect competition?"
+        }
+    },
+    {
+        // 7-MAVZU
+        uz: {
+            title: "7-mavzu: Oligopoliya va Monopolistik raqobat",
+            content: `
+                <p>Haqiqiy hayotda mukammal raqobat yoki sof monopoliya kam uchraydi. Aksariyat bozorlar <b>nomukammal raqobat</b> shakliga ega: monopolistik raqobat va oligopoliya.</p><br>
+                <p><b>Monopolistik raqobat:</b></p>
+                <ul>
+                    <li>Ko'p sonli sotuvchilar mavjud.</li>
+                    <li>Mahsulotlar <b>differensiallashgan</b> (o'xshash, lekin brendi, sifati, dizayni bilan farq qiladi).</li>
+                    <li>Narxga qisman ta'sir qilish imkoniyati bor.</li>
+                    <li>Reklama va brending raqobatning asosiy quroli (masalan: restoranlar, kiyim-kechak do'konlari, shampunlar).</li>
+                </ul><br>
+                <p><b>Oligopoliya:</b></p>
+                <ul>
+                    <li>Bozorni bir nechta yirik korxonalar (3 tadan 10 tagacha) nazorat qiladi.</li>
+                    <li>Ular o'rtasida strategik bog'liqlik mavjud (birining narx o'zgartirishi boshqasiga ta'sir qiladi).</li>
+                    <li>Bozorga kirish qiyin.</li>
+                    <li>Ko'pincha "narxlar urushi" yoki "kartel" (kelishuv) tuzish ehtimoli yuqori (masalan: avtomobil ishlab chiqaruvchilar, aviatsiya, neft qazib olish).</li>
+                </ul>
+            `,
+            task: "Smartfonlar bozorini (Apple, Samsung, Xiaomi) qaysi bozor tuzilmasiga kiritish mumkin? Sababini ayting."
+        },
+        ru: {
+            title: "Тема 7: Олигополия и Монополистическая конкуренция",
+            content: `
+                <p>В реальности рынки чаще всего находятся в состоянии <b>несовершенной конкуренции</b>. Это монополистическая конкуренция и олигополия.</p><br>
+                <p><b>Монополистическая конкуренция:</b></p>
+                <ul>
+                    <li>Множество продавцов.</li>
+                    <li>Продукция <b>дифференцирована</b> (различается качеством, упаковкой, имиджем).</li>
+                    <li>Относительно легкий вход на рынок.</li>
+                    <li>Активное использование рекламы (Примеры: рынок косметики, кафе, розничная торговля).</li>
+                </ul><br>
+                <p><b>Олигополия:</b></p>
+                <ul>
+                    <li>Небольшое количество крупных фирм господствует на рынке.</li>
+                    <li>Фирмы взаимозависимы: действия одного игрока вызывают реакцию других.</li>
+                    <li>Высокие барьеры для входа.</li>
+                    <li>Часто наблюдается неценовая конкуренция (Примеры: производство стали, авиаперевозки, мобильная связь).</li>
+                </ul><br>
+                <p>Олигополисты иногда вступают в тайные сговоры (картели) для удержания высоких цен, что преследуется по закону во многих странах.</p>
+            `,
+            task: "К какой рыночной структуре относится рынок смартфонов (Apple, Samsung, Xiaomi)? Объясните причину."
+        },
+        en: {
+            title: "Topic 7: Oligopoly and Monopolistic Competition",
+            content: `
+                <p>Most real-world industries fall into the category of <b>imperfect competition</b>. This includes monopolistic competition and oligopoly.</p><br>
+                <p><b>Monopolistic Competition:</b></p>
+                <ul>
+                    <li>Many firms selling products that are <b>differentiated</b> (similar but not identical).</li>
+                    <li>Firms compete on factors like quality, brand identity, and service.</li>
+                    <li>Relatively low barriers to entry.</li>
+                    <li>Examples: The clothing industry, fast-food restaurants, and hairdressing.</li>
+                </ul><br>
+                <p><b>Oligopoly:</b></p>
+                <ul>
+                    <li>A market structure dominated by a few large firms.</li>
+                    <li>High interdependence: if one firm cuts prices, others will likely follow.</li>
+                    <li>Significant barriers to entry (high startup costs).</li>
+                    <li>Examples: The automobile industry, oil producers, and telecommunication providers.</li>
+                </ul><br>
+                <p>In an oligopoly, firms might engage in <b>collusion</b> to act like a monopoly and increase profits, which is why they are often strictly monitored by regulatory bodies.</p>
+            `,
+            task: "Which market structure does the smartphone market (Apple, Samsung, Xiaomi) belong to? Give your reasons."
+        }
+    },
+    {
+        // 8-MAVZU
+        uz: {
+            title: "8-mavzu: Makroiqtisodiyot asoslari va YaIM",
+            content: `
+                <p>Makroiqtisodiyot butun mamlakat darajasidagi iqtisodiy barqarorlik va o'sishni o'rganadi. Uning eng muhim ko'rsatkichi <b>Yalpi Ichki Mahsulot (YaIM)</b> hisoblanadi. YaIM — bu ma'lum bir muddat (yil) davomida mamlakat hududida ishlab chiqarilgan barcha yakuniy tovar va xizmatlarning umumiy bozor qiymatidir.</p><br>
+                <p><b>YaIMni hisoblashda quyidagilar hisobga olinmaydi:</b></p>
+                <ul>
+                    <li>Oraliq mahsulotlar (masalan, mashina uchun sotib olingan shina).</li>
+                    <li>Uyda o'zi uchun qilingan mehnat (ovqat pishirish, uy tozalash).</li>
+                    <li>Qora bozor yoki yashirin iqtisodiyot.</li>
+                    <li>Transfert to'lovlari (nafaqa, stipendiya).</li>
+                </ul><br>
+                <p><b>Nominal YaIM</b> joriy yil narxlarida hisoblanadi. <b>Real YaIM</b> esa narxlar o'zgarishini (inflyatsiyani) hisobga olib, o'zgarmas narxlarda hisoblanadi. Iqtisodiy o'sishni faqat Real YaIM orqali to'g'ri baholash mumkin. Shuningdek, <b>Aholi jon boshiga YaIM</b> ko'rsatkichi mamlakatdagi turmush darajasini o'lchash uchun ishlatiladi.</p>
+            `,
+            task: "Nima uchun oraliq mahsulotlar YaIM tarkibiga kiritilmaydi? 'Ikki marta hisoblash' tushunchasini izohlang."
+        },
+        ru: {
+            title: "Тема 8: Основы макроэкономики и ВВП",
+            content: `
+                <p>Макроэкономика исследует экономические процессы на уровне всей страны. Главным индикатором состояния экономики является <b>Валовой Внутренний Продукт (ВВП)</b>. ВВП — это совокупная рыночная стоимость всех конечных товаров и услуг, произведенных внутри страны за определенный период времени.</p><br>
+                <p><b>В состав ВВП не входят:</b></p>
+                <ul>
+                    <li>Промежуточные товары (используемые для производства других товаров).</li>
+                    <li>Перепродажа подержанных вещей.</li>
+                    <li>Теневая экономика и нелегальные сделки.</li>
+                    <li>Государственные пособия, пенсии и стипендии (трансферты).</li>
+                </ul><br>
+                <p>Существует <b>Номинальный ВВП</b> (в текущих ценах) и <b>Реальный ВВП</b> (скорректированный на уровень инфляции). Реальный ВВП позволяет понять, выросло ли фактическое производство товаров или просто поднялись цены. Показатель <b>ВВП на душу населения</b> помогает сравнивать уровень жизни в разных странах.</p>
+            `,
+            task: "Почему промежуточные товары не включаются в ВВП? Поясните понятие 'двойного счета'."
+        },
+        en: {
+            title: "Topic 8: Macroeconomics Basics and GDP",
+            content: `
+                <p>Macroeconomics studies the behavior of the economy as a whole, focusing on issues like growth, stability, and national income. The most widely used measure of an economy's health is <b>Gross Domestic Product (GDP)</b>. GDP is the total market value of all final goods and services produced within a country's borders in a given time period.</p><br>
+                <p><b>What is excluded from GDP:</b></p>
+                <ul>
+                    <li>Intermediate goods (goods used to produce other goods).</li>
+                    <li>Second-hand sales (e.g., selling a used car).</li>
+                    <li>Non-market activities (unpaid housework).</li>
+                    <li>Transfer payments (unemployment benefits, social security).</li>
+                </ul><br>
+                <p><b>Nominal GDP</b> is calculated using current prices and does not account for inflation. <b>Real GDP</b> is adjusted for inflation and uses constant prices from a base year, making it a better measure of actual economic growth. <b>GDP per capita</b> is often used as an indicator of a country's standard of living.</p>
+            `,
+            task: "Why are intermediate goods excluded from GDP? Explain the concept of 'double counting'."
+        }
+    },
+    {
+        // 9-MAVZU
+        uz: {
+            title: "9-mavzu: Inflyatsiya turlari va sabablari",
+            content: `
+                <p><b>Inflyatsiya</b> — bu mamlakatda narxlarning umumiy darajasi oshishi va pulning xarid qobiliyati pasayishi jarayonidir. Inflyatsiya vaqtida bir xil miqdordagi pulga avvalgidan kamroq tovar sotib olish mumkin bo'ladi.</p><br>
+                <p><b>Asosiy sabablari:</b></p>
+                <ul>
+                    <li><b>Talab inflyatsiyasi:</b> "Ko'p miqdordagi pul kam miqdordagi tovar ortidan quvishi". Yalpi talab ishlab chiqarish imkoniyatidan tez o'ssa yuzaga keladi.</li>
+                    <li><b>Xarajatlar inflyatsiyasi:</b> Ishlab chiqarish resurslari (neft, gaz, xom-ashyo) narxi oshishi natijasida mahsulot tannarxi ko'tarilishi.</li>
+                </ul><br>
+                <p><b>Inflyatsiya darajalari:</b> Mo'tadil (yiliga 3-5%), jadal (yiliga 10-50%) va giperinflyatsiya (oyiga 50% dan ortiq). Giperinflyatsiya iqtisodiyotni butunlay izdan chiqaradi, pul o'z qiymatini yo'qotadi va odamlar barter tizimiga o'tadilar. Inflyatsiyaga qarshi kurashish uchun Markaziy banklar odatda <b>qayta moliyalash stavkasini</b> oshiradilar.</p>
+            `,
+            task: "Inflyatsiya kimlar uchun foydali (masalan, qarzdorlarmi yoki qarz beruvchilar)? Fikringizni asoslang."
+        },
+        ru: {
+            title: "Тема 9: Виды и причины Инфляции",
+            content: `
+                <p><b>Инфляция</b> — это устойчивая тенденция к повышению общего уровня цен, сопровождающаяся обесцениванием денег. При инфляции на одну и ту же сумму денег со временем можно купить всё меньше товаров.</p><br>
+                <p><b>Два основных механизма инфляции:</b></p>
+                <ul>
+                    <li><b>Инфляция спроса:</b> Возникает, когда совокупный спрос превышает возможности производства (избыток денег у населения).</li>
+                    <li><b>Инфляция издержек:</b> Вызвана ростом цен на ресурсы (энергоносители, сырье) или повышением налогов и зарплат, что толкает цены вверх.</li>
+                </ul><br>
+                <p>Инфляция бывает умеренной, галопирующей и гиперинфляцией. <b>Гиперинфляция</b> — это катастрофический рост цен, который разрушает финансовую систему страны. Для сдерживания инфляции Центральные банки используют денежно-кредитную политику, регулируя процентные ставки и объем денег в обращении.</p>
+            `,
+            task: "Кому выгодна инфляция — должникам или кредиторам? Обоснуйте свой ответ."
+        },
+        en: {
+            title: "Topic 9: Types and Causes of Inflation",
+            content: `
+                <p><b>Inflation</b> is a general increase in prices and a fall in the purchasing value of money. When inflation occurs, each unit of currency buys fewer goods and services than before.</p><br>
+                <p><b>Primary Causes:</b></p>
+                <ul>
+                    <li><b>Demand-Pull Inflation:</b> Occurs when aggregate demand for goods and services exceeds aggregate supply. Often described as "too much money chasing too few goods."</li>
+                    <li><b>Cost-Push Inflation:</b> Occurs when the costs of production increase (e.g., higher wages or raw material prices), forcing companies to raise their prices to maintain profit margins.</li>
+                </ul><br>
+                <p>Inflation is measured by the Consumer Price Index (CPI). While mild inflation (around 2%) is often seen as a sign of a healthy growing economy, <b>hyperinflation</b> is devastating, leading to a total loss of confidence in the national currency. Central banks manage inflation primarily by adjusting <b>interest rates</b>.</p>
+            `,
+            task: "Who benefits from inflation: debtors or creditors? Justify your answer."
+        }
+    },
+    {
+        // 10-MAVZU
+        uz: {
+            title: "10-mavzu: Ishsizlik muammosi va uning turlari",
+            content: `
+                <p>Ishsizlik — bu mehnatga layoqatli aholining bir qismi ish qidirayotgani, lekin munosib ish topa olmayotgan holatidir. Ishsizlik nafaqat iqtisodiy, balki jiddiy ijtimoiy muammo hamdir.</p><br>
+                <p><b>Ishsizlikning 3 ta asosiy turi:</b></p>
+                <ul>
+                    <li><b>Friktsion ishsizlik:</b> Odamlar bir ishdan ikkinchisiga o'tayotganda yoki o'qishni bitirib birinchi marta ish qidirayotganda yuzaga keladigan vaqtinchalik holat.</li>
+                    <li><b>Strukturaviy ishsizlik:</b> Iqtisodiyotdagi tarkibiy o'zgarishlar (texnologiya rivoji) tufayli ba'zi kasblarga ehtiyoj qolmasligi.</li>
+                    <li><b>Siklik ishsizlik:</b> Iqtisodiy inqiroz va pasayish davrida yalpi talab kamayishi natijasida yuzaga keladi.</li>
+                </ul><br>
+                <p>Friktsion va strukturaviy ishsizlik yig'indisi <b>"Ishsizlikning tabiiy darajasi"</b> deyiladi. To'liq bandlik deganda ishsizlik nolga teng bo'lishi emas, balki faqat tabiiy ishsizlik mavjudligi tushuniladi. <b>Ouken qonuni</b> ishsizlikning ortishi YaIMning qanchalik kamayishiga olib kelishini ko'rsatib beradi.</p>
+            `,
+            task: "Sizningcha, ishsizlikning qaysi turi jamiyat uchun eng xavfli va nima uchun?"
+        },
+        ru: {
+            title: "Тема 10: Проблема безработицы и её виды",
+            content: `
+                <p>Безработица — это состояние, при котором люди, желающие и способные работать, не могут найти подходящие вакансии. Уровень безработицы является ключевым показателем макроэкономической стабильности.</p><br>
+                <p><b>Основные формы безработицы:</b></p>
+                <ul>
+                    <li><b>Фрикционная:</b> Связана с поиском или ожиданием работы в краткосрочном периоде (переезд, смена квалификации).</li>
+                    <li><b>Структурная:</b> Возникает, когда навыки работников не соответствуют современным требованиям рынка из-за технического прогресса.</li>
+                    <li><b>Циклическая:</b> Вызвана спадом в экономическом цикле, когда общий спрос на товары и рабочую силу падает.</li>
+                </ul><br>
+                <p>Сумма фрикционной и структурной безработицы составляет <b>естественный уровень безработицы</b>. Полная занятость не означает отсутствие безработицы вообще, а лишь отсутствие циклической её формы. <b>Закон Оукена</b> гласит: если фактический уровень безработицы превышает естественный на 1%, то отставание реального ВВП составляет около 2-3%.</p>
+            `,
+            task: "Какой вид безработицы, по вашему мнению, является наиболее опасным для общества и почему?"
+        },
+        en: {
+            title: "Topic 10: Unemployment and Its Types",
+            content: `
+                <p>Unemployment occurs when people who are willing and able to work are actively seeking jobs but cannot find them. It is a critical indicator of economic performance and social well-being.</p><br>
+                <p><b>There are three main types of unemployment:</b></p>
+                <ul>
+                    <li><b>Frictional Unemployment:</b> Temporary unemployment that occurs when people are between jobs or entering the labor market for the first time.</li>
+                    <li><b>Structural Unemployment:</b> Occurs when there is a mismatch between the skills workers offer and the skills demanded by employers (often due to technological changes).</li>
+                    <li><b>Cyclical Unemployment:</b> Linked to the business cycle; it rises during economic recessions and falls during periods of economic growth.</li>
+                </ul><br>
+                <p>The combination of frictional and structural unemployment is known as the <b>Natural Rate of Unemployment</b>. An economy is considered to have "full employment" when cyclical unemployment is zero. <b>Okun's Law</b> quantifies the relationship between unemployment and losses in a country's GDP.</p>
+            `,
+            task: "Which type of unemployment do you think is the most harmful to society, and why?"
+        }
+    },
+    {
+        // 11-MAVZU
+        uz: {
+            title: "11-mavzu: Davlat byudjeti va Soliq tizimi",
+            content: `
+                <p><b>Davlat byudjeti</b> — bu davlatning bir yil davomida kutilayotgan daromadlari va xarajatlarining moliyaviy rejasidir. Byudjetning asosiy daromad manbai soliqlardir.</p><br>
+                <p><b>Byudjet holatlari:</b></p>
+                <ul>
+                    <li><b>Profilitsit:</b> Daromadlar xarajatlardan ko'p bo'lsa.</li>
+                    <li><b>Defitsit:</b> Xarajatlar daromadlardan ko'p bo'lsa (bu davlat qarzining oshishiga olib keladi).</li>
+                    <li><b>Balanslashgan byudjet:</b> Daromad va xarajatlar teng bo'lsa.</li>
+                </ul><br>
+                <p>Soliqlar <b>to'g'ridan-to'g'ri</b> (daromad solig'i, foyda solig'i) va <b>egri</b> (QQS, aksiz) turlarga bo'linadi. <b>Laffer egri chizig'i</b> nazariyasiga ko'ra, soliq stavkalari ma'lum bir nuqtadan oshib ketsa, odamlar ishlashdan manfaatdor bo'lmay qoladilar va byudjet tushumlari kamayadi. Soliqlar orqali davlat daromadlarni qayta taqsimlaydi va ijtimoiy himoyani ta'minlaydi.</p>
+            `,
+            task: "Byudjet taqchilligi (defitsit) bo'lganda davlat uni qanday yo'llar bilan qoplashi mumkin?"
+        },
+        ru: {
+            title: "Тема 11: Государственный бюджет и Налоговая система",
+            content: `
+                <p><b>Государственный бюджет</b> — это основной финансовый план страны, определяющий доходы и расходы государства на год. Основную часть доходов бюджета составляют налоги.</p><br>
+                <p><b>Состояния бюджета:</b></p>
+                <ul>
+                    <li><b>Профицит:</b> Доходы превышают расходы.</li>
+                    <li><b>Дефицит:</b> Расходы превышают доходы (ведёт к росту государственного долга).</li>
+                    <li><b>Сбалансированный:</b> Доходы равны расходам.</li>
+                </ul><br>
+                <p>Налоги делятся на <b>прямые</b> (на доходы физических лиц, на прибыль организаций) и <b>косвенные</b> (НДС, акцизы). <b>Кривая Лаффера</b> демонстрирует зависимость между налоговыми ставками и объемом налоговых поступлений: слишком высокие налоги снижают деловую активность и ведут к уходу бизнеса в тень.</p>
+            `,
+            task: "Какими способами государство может покрыть дефицит бюджета?"
+        },
+        en: {
+            title: "Topic 11: Government Budget and Taxation",
+            content: `
+                <p>The <b>Government Budget</b> is an annual financial statement presenting the government's proposed revenues and spending. The primary source of government revenue is taxation.</p><br>
+                <p><b>Budgetary Positions:</b></p>
+                <ul>
+                    <li><b>Surplus:</b> When tax revenue exceeds government spending.</li>
+                    <li><b>Deficit:</b> When spending exceeds revenue, often requiring the government to borrow money, leading to national debt.</li>
+                    <li><b>Balanced:</b> When spending equals revenue.</li>
+                </ul><br>
+                <p>Taxes can be <b>direct</b> (income tax, corporate tax) or <b>indirect</b> (Value Added Tax, sales tax). The <b>Laffer Curve</b> suggests that there is an optimal tax rate that maximizes revenue; exceeding this rate discourages work and investment, ultimately reducing total tax collection.</p>
+            `,
+            task: "How can a government finance a budget deficit? Mention at least two methods."
+        }
+    },
+    {
+        // 12-MAVZU
+        uz: {
+            title: "12-mavzu: Markaziy bank va Pul-kredit siyosati",
+            content: `
+                <p>Markaziy bank — mamlakatning bosh banki bo'lib, pul muomalasini tartibga soladi va milliy valyuta barqarorligini ta'minlaydi. U <b>"banklar banki"</b> deb ham ataladi.</p><br>
+                <p><b>Pul-kredit siyosatining asosiy qurollari:</b></p>
+                <ul>
+                    <li><b>Qayta moliyalash stavkasi:</b> Markaziy bank tijorat banklariga beradigan kreditlar foizi. Bu stavka oshsa, kreditlar qimmatlashadi va iqtisodiy faollik pasayadi (inflyatsiyani jilovlash uchun).</li>
+                    <li><b>Majburiy zahira me'yorlari:</b> Tijorat banklari Markaziy bankda saqlashi shart bo'lgan mablag' ulushi.</li>
+                    <li><b>Ochiq bozordagi operatsiyalar:</b> Davlat qimmatli qog'ozlarini sotib olish yoki sotish.</li>
+                </ul><br>
+                <p>Markaziy bank mustaqil bo'lishi iqtisodiyot uchun juda muhimdir, chunki bu hukumatning qisqa muddatli siyosiy maqsadlari uchun "pul bosib chiqarish" vasvasasidan himoya qiladi.</p>
+            `,
+            task: "Inflyatsiya kuchaygan paytda Markaziy bank foiz stavkalarini oshirishi kerakmi yoki tushirishi? Sababini tushuntiring."
+        },
+        ru: {
+            title: "Тема 12: Центральный банк и Денежно-кредитная политика",
+            content: `
+                <p>Центральный банк (ЦБ) — это государственный орган, отвечающий за эмиссию денег и стабильность финансовой системы. Он регулирует деятельность коммерческих банков и уровень инфляции.</p><br>
+                <p><b>Инструменты денежно-кредитной политики:</b></p>
+                <ul>
+                    <li><b>Ключевая ставка:</b> Процент, под который ЦБ кредитует коммерческие банки. Повышение ставки делает кредиты дороже, ограничивая потребление и инфляцию.</li>
+                    <li><b>Нормы обязательных резервов:</b> Доля депозитов, которую банки обязаны хранить в ЦБ.</li>
+                    <li><b>Операции на открытом рынке:</b> Купля-продажа государственных облигаций для регулирования денежной массы.</li>
+                </ul><br>
+                <p>ЦБ стремится поддерживать <b>ценовую стабильность</b>. В условиях кризиса он может проводить политику "дешевых денег" (снижение ставок), чтобы стимулировать рост производства.</p>
+            `,
+            task: "В период высокой инфляции Центральный банк должен повышать или понижать ключевую ставку? Объясните почему."
+        },
+        en: {
+            title: "Topic 12: Central Banking and Monetary Policy",
+            content: `
+                <p>The Central Bank is the primary monetary authority of a country. Its main goals are to control inflation, stabilize the national currency, and maintain a sound financial system. It acts as the <b>"lender of last resort"</b> for commercial banks.</p><br>
+                <p><b>Tools of Monetary Policy:</b></p>
+                <ul>
+                    <li><b>Interest Rates (Policy Rate):</b> By changing the rate at which it lends to commercial banks, the Central Bank influences all other interest rates in the economy.</li>
+                    <li><b>Reserve Requirements:</b> The percentage of deposits that banks must keep in reserve and not lend out.</li>
+                    <li><b>Open Market Operations:</b> Buying or selling government bonds to increase or decrease the amount of money circulating in the economy.</li>
+                </ul><br>
+                <p>A <b>tight monetary policy</b> (higher rates) is used to cool down an overheating economy and fight inflation, while an <b>expansionary policy</b> (lower rates) is used to encourage spending during a recession.</p>
+            `,
+            task: "Should the Central Bank raise or lower interest rates during high inflation? Explain the reasoning."
+        }
+    },
+    {
+        // 13-MAVZU
+        uz: {
+            title: "13-mavzu: Xalqaro savdo va Tashqi iqtisodiy faoliyat",
+            content: `
+                <p>Hech bir mamlakat o'zi uchun zarur bo'lgan barcha narsani birdek samarali ishlab chiqara olmaydi. Shuning uchun davlatlar o'rtasida <b>xalqaro savdo</b> shakllanadi.</p><br>
+                <p><b>Asosiy nazariyalar:</b></p>
+                <ul>
+                    <li><b>Mutloq ustunlik (Adam Smit):</b> Mamlakat mahsulotni boshqalarga qaraganda kamroq xarajat bilan ishlab chiqara olsa.</li>
+                    <li><b>Nisbiy (Qiyosiy) ustunlik (David Rikardo):</b> Mamlakat mahsulotni boshqa tovarlarga nisbatan pastroq muqobil xarajat bilan ishlab chiqara olsa.</li>
+                </ul><br>
+                <p><b>Savdo siyosati turlari:</b></p>
+                <ul>
+                    <li><b>Proteksionizm:</b> Mahalliy ishlab chiqaruvchilarni himoya qilish uchun importga boj va kvotalar qo'yish.</li>
+                    <li><b>Erkin savdo (Libertarizm):</b> To'siqlarni olib tashlash va xalqaro raqobatga yo'l ochish.</li>
+                </ul><br>
+                <p>Eksport va import o'rtasidagi farq <b>savdo balansi</b> deyiladi. Agar eksport importdan ko'p bo'lsa — ijobiy saldo, aksincha bo'lsa — salbiy saldo (defitsit) yuzaga keladi.</p>
+            `,
+            task: "Nima uchun davlatlar o'z bozorlarini import tovarlardan himoya qilishga (bojlar qo'yishga) harakat qiladilar?"
+        },
+        ru: {
+            title: "Тема 13: Международная торговля и Внешнеэкономическая деятельность",
+            content: `
+                <p>Международная торговля позволяет странам потреблять больше товаров, чем они могли бы произвести самостоятельно. Основой торговли является специализация.</p><br>
+                <p><b>Ключевые принципы:</b></p>
+                <ul>
+                    <li><b>Абсолютное преимущество:</b> Способность производить товар с меньшими затратами ресурсов.</li>
+                    <li><b>Сравнительное преимущество:</b> Способность производить товар с меньшими альтернативными издержками (пожертвовав меньшим количеством других благ).</li>
+                </ul><br>
+                <p><b>Торговая политика:</b></p>
+                <ul>
+                    <li><b>Протекционизм:</b> Защита отечественного бизнеса через импортные пошлины и квоты.</li>
+                    <li><b>Фритредерство (Свободная торговля):</b> Политика минимального вмешательства государства в международный обмен.</li>
+                </ul><br>
+                <p>Разница между экспортом и импортом называется <b>торговым балансом</b>. Глобализация делает экономики стран более зависимыми друг от друга.</p>
+            `,
+            task: "Почему страны стараются защищать свои рынки от импортных товаров с помощью пошлин?"
+        },
+        en: {
+            title: "Topic 13: International Trade and Global Economy",
+            content: `
+                <p>International trade is the exchange of goods and services across national borders. It allows countries to specialize in what they do best and access goods they cannot produce domestically.</p><br>
+                <p><b>Economic Principles:</b></p>
+                <ul>
+                    <li><b>Absolute Advantage:</b> When a country can produce more of a good using the same amount of resources as another country.</li>
+                    <li><b>Comparative Advantage:</b> When a country can produce a good at a lower opportunity cost than another country. This is the basis for most modern trade.</li>
+                </ul><br>
+                <p><b>Trade Policies:</b></p>
+                <ul>
+                    <li><b>Protectionism:</b> Policies like tariffs (taxes on imports) and quotas aimed at protecting domestic industries from foreign competition.</li>
+                    <li><b>Free Trade:</b> A policy where governments do not restrict imports or exports, encouraging global efficiency.</li>
+                </ul><br>
+                <p>The <b>Trade Balance</b> is the difference between the value of a country's exports and imports. A surplus occurs when exports exceed imports.</p>
+            `,
+            task: "Why do governments try to protect their domestic markets from imported goods using tariffs?"
+        }
+    },
+    {
+        // 14-MAVZU
+        uz: {
+            title: "14-mavzu: Iqtisodiy o'sish va Barqaror rivojlanish",
+            content: `
+                <p><b>Iqtisodiy o'sish</b> — bu mamlakatda ishlab chiqarilgan tovar va xizmatlar real hajmining uzoq muddatli o'sishidir. U odatda Real YaIMning yillik o'sish foizi bilan o'lchanadi.</p><br>
+                <p><b>O'sish omillari:</b></p>
+                <ul>
+                    <li><b>Ekstansiv o'sish:</b> Resurslar miqdorini oshirish hisobiga (ko'proq yer, ko'proq ishchi, ko'proq uskuna).</li>
+                    <li><b>Intensiv o'sish:</b> Sifatni yaxshilash va texnologiya hisobiga (bilim, innovatsiya, samaradorlik).</li>
+                </ul><br>
+                <p>Hozirgi kunda nafaqat miqdoriy o'sish, balki <b>Barqaror rivojlanish</b> tushunchasi ham juda muhim. Bu kelajak avlodlarning o'z ehtiyojlarini qondirish imkoniyatiga zarar yetkazmagan holda hozirgi ehtiyojlarni qondirishdir. Bu o'z ichiga ekologik tozalik, ijtimoiy tenglik va resurslarni tejashni oladi. Inson kapitaliga (ta'lim va sog'liqni saqlash) investitsiya kiritish uzoq muddatli barqaror o'sishning eng ishonchli yo'lidir.</p>
+            `,
+            task: "Nima uchun faqat YaIM o'sishi mamlakat rivojlanishining yagona ko'rsatkichi bo'la olmaydi? Ekologik omillarni hisobga oling."
+        },
+        ru: {
+            title: "Тема 14: Экономический рост и Устойчивое развитие",
+            content: `
+                <p><b>Экономический рост</b> — это долгосрочное увеличение производственных мощностей страны, выраженное в росте реального ВВП. Он является основой для повышения благосостояния населения.</p><br>
+                <p><b>Пути достижения роста:</b></p>
+                <ul>
+                    <li><b>Экстенсивный:</b> За счет вовлечения дополнительных ресурсов (больше рабочих, больше сырья).</li>
+                    <li><b>Интенсивный:</b> За счет научно-технического прогресса и повышения производительности труда.</li>
+                </ul><br>
+                <p>Современная парадигма — <b>Устойчивое развитие</b>. Это рост, который учитывает интересы будущих поколений, минимизирует ущерб экологии и борется с социальным неравенством. Важную роль играет развитие человеческого капитала. Государства все чаще используют <b>Индекс человеческого развития (ИЧР)</b> наряду с ВВП для оценки реального прогресса нации.</p>
+            `,
+            task: "Почему рост ВВП не может быть единственным показателем развития страны? Учтите экологические факторы."
+        },
+        en: {
+            title: "Topic 14: Economic Growth and Sustainable Development",
+            content: `
+                <p><b>Economic Growth</b> is the increase in the capacity of an economy to produce goods and services, compared from one period of time to another. It is usually measured as the percentage rate of increase in real Gross Domestic Product.</p><br>
+                <p><b>Sources of Growth:</b></p>
+                <ul>
+                    <li><b>Extensive Growth:</b> Increasing the quantity of inputs (labor, land, capital).</li>
+                    <li><b>Intensive Growth:</b> Increasing the quality of inputs and efficiency through technological progress and innovation.</li>
+                </ul><br>
+                <p>Today, the focus is shifting toward <b>Sustainable Development</b>—growth that meets the needs of the present without compromising the ability of future generations to meet their own needs. This involves protecting the environment, ensuring social equity, and investing in <b>Human Capital</b> (education and health). True progress is often measured by the Human Development Index (HDI) rather than GDP alone.</p>
+            `,
+            task: "Why is GDP growth alone not a sufficient indicator of a country's development? Consider environmental and social factors."
+        }
+    }
+];
+// --- LOGIKA VA DOM ELEMENTLAR ---
+let currentLang = 'uz';
+let currentLessonIndex = 0;
+
+const langSelect = document.getElementById('langSelect');
+if (langSelect) {
+    langSelect.addEventListener('change', (e) => {
+        currentLang = e.target.value;
+        updateUI();
+        selectLesson(currentLessonIndex);
+    });
+}
+
+function updateUI() {
+    const t = uiTranslations[currentLang];
+    
+    const btnPrimary = document.querySelector('.btn-primary');
+    if (btnPrimary) btnPrimary.innerText = t.home;
+    
+    const btnComplete = document.querySelector('.btn-complete');
+    if (btnComplete) btnComplete.innerText = t.complete;
+    
+    const taskHeader = document.querySelector('.task-header span');
+    if (taskHeader) taskHeader.innerText = t.task;
+}
+
+function selectLesson(index) {
+    currentLessonIndex = index;
+    const lesson = courseData[index][currentLang];
+    
+    document.getElementById("lessonTitle").innerText = lesson.title;
+    document.getElementById("lessonContent").innerHTML = lesson.content;
+    document.getElementById("lessonTask").innerText = lesson.task;
+    
+    renderLessons();
+}
+
+function renderLessons() {
+    const list = document.getElementById("lessonList");
+    list.innerHTML = ""; 
+    
+    courseData.forEach((lesson, index) => {
+        const li = document.createElement("li");
+        li.className = `lesson-item ${index === currentLessonIndex ? 'active' : ''}`;
+        
+        const fullTitle = lesson[currentLang].title;
+        const shortTitle = fullTitle.includes(":") ? fullTitle.split(":")[1].trim() : fullTitle;
+        
+        li.innerHTML = `<strong>${index + 1}.</strong> ${shortTitle}`;
+        li.onclick = () => selectLesson(index);
+        list.appendChild(li);
+    });
+}
+
+function markAsDone() {
+    alert(uiTranslations[currentLang].alert);
+    if(currentLessonIndex < courseData.length - 1) {
+        selectLesson(currentLessonIndex + 1);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateUI();
+    renderLessons();
+    selectLesson(0);
+});
+</script>
+</body>
+</html>

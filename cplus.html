@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Full Course | Interactive Platform</title>
+    <link rel="stylesheet" href="text.css">
+    <!-- Highlight.js for code formatting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="kurs.html#kurslar jadvali">Boshqa kurslar</a>
+            <a href="#" class="active">Darslar</a>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active" id="nav-logo">C++ Course</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <select id="lang-select" class="lang-dropdown">
+                <option value="uz">O'zbekcha</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+            <button class="btn-outline" id="theme-toggle" title="Toggle Theme">🌙</button>
+            <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+        </div>
+    </nav>
+
+    <div class="course-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3 id="sidebar-title">Darslar ro'yxati</h3>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-indicator" style="width: 0%;"></div>
+                </div>
+                <small id="progress-text">0 / 12 Bajarildi</small>
+            </div>
+            <ul class="lesson-list" id="lesson-list">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </ul>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+            <div class="lesson-card animate-fade-up">
+                <h2 id="lesson-title">Dars Yuklanmoqda...</h2>
+                <div class="glowing-line"></div>
+                
+                <div class="theory-section" id="lesson-theory">
+                    <!-- Dars matni shu yerga chiqadi -->
+                </div>
+
+                <div class="task-window">
+                    <div class="task-header" id="task-header-title">⚡ Amaliy topshiriq</div>
+                    <div class="task-body" id="lesson-task">
+                        <!-- Topshiriq chiqadi -->
+                    </div>
+                    <div class="task-footer">
+                        <button class="btn-complete" id="btn-complete">Tugatdim ✔</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+
+// 12 ta C++ darsligi bo'yicha to'liq va kengaytirilgan baza (UZ, RU, EN)
+const lessonsData = [
+    {
+        id: 1,
+        title: {
+            uz: "1. C++ ga kirish va Asosiy Tuzilish",
+            ru: "1. Введение в C++ и Базовая Структура",
+            en: "1. Introduction to C++ & Basic Structure"
+        },
+        theory: {
+            uz: `<p><strong>C++</strong> — bu yuqori unumdorlikka ega, ob'ektga yo'naltirilgan va kompilatsiya qilinadigan dasturlash tili. U Bjarne Stroustrup tomonidan 1979-yilda C tilining kengaytmasi sifatida yaratilgan.</p>
+                <p>Har qanday standart C++ dasturi quyidagi asosiy qismlardan tashkil topadi:</p>
+                <ul>
+                    <li><code>#include &lt;iostream&gt;</code> — kiritish va chiqarish (cout, cin) kutubxonasini ulash.</li>
+                    <li><code>using namespace std;</code> — standart nomlar maydonidan foydalanish.</li>
+                    <li><code>int main()</code> — dasturning kirish nuqtasi bo'lgan asosiy funksiya.</li>
+                    <li><code>return 0;</code> — dastur muvaffaqiyatli yakunlanganini bildiradi.</li>
+                </ul>
+                <h3>C++ Dastur strukturasi:</h3>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Salom, Dunyo!" &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            ru: `<p><strong>C++</strong> — это высокопроизводительный компилируемый язык программирования. Он был создан Бьёрном Страуструпом в 1979 году как расширение языка C.</p>
+                <p>Любая стандартная программа на C++ состоит из следующих компонентов:</p>
+                <ul>
+                    <li><code>#include &lt;iostream&gt;</code> — подключение библиотеки ввода-вывода (cout, cin).</li>
+                    <li><code>using namespace std;</code> — использование стандартного пространства имен.</li>
+                    <li><code>int main()</code> — главная функция, точка входа в программу.</li>
+                    <li><code>return 0;</code> — сигнал об успешном завершении программы.</li>
+                </ul>
+                <h3>Базовая структура программы C++:</h3>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Привет, мир!" &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            en: `<p><strong>C++</strong> is a high-performance, compiled, general-purpose programming language created by Bjarne Stroustrup in 1979 as an extension of C.</p>
+                <p>Every standard C++ application follows a basic entry structure:</p>
+                <ul>
+                    <li><code>#include &lt;iostream&gt;</code> — header file library for input/output streaming operations.</li>
+                    <li><code>using namespace std;</code> — avoids prefixing <code>std::</code> before standard commands.</li>
+                    <li><code>int main()</code> — the main entry function of the program.</li>
+                    <li><code>return 0;</code> — terminates the main function safely.</li>
+                </ul>
+                <h3>Basic C++ Program Structure:</h3>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello World!" &lt;&lt; endl;
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "Standart C++ strukturasi yordamida ekranga o'z ismingiz va 'C++ kursiga xush kelibsiz!' degan matnni ikkita alohida qatorda chiqaring.",
+            ru: "Используя базовую структуру C++, выведите на экран ваше имя и текст 'Добро пожаловать в курс C++!' на двух разных строках.",
+            en: "Using the basic C++ structure, display your name and 'Welcome to C++ course!' on two separate lines."
+        }
+    },
+    {
+        id: 2,
+        title: {
+            uz: "2. O'zgaruvchilar va Ma'lumot turlari",
+            ru: "2. Переменные и Типы данных",
+            en: "2. Variables and Data Types"
+        },
+        theory: {
+            uz: `<p>O'zgaruvchi — bu kompyuter xotirasida ma'lumot saqlash uchun ajratilgan nomlangan joydir.</p>
+                <h3>Asosiy ma'lumot turlari:</h3>
+                <ul>
+                    <li><code>int</code> — butun sonlar (masalan: <code>10</code>, <code>-5</code>).</li>
+                    <li><code>double</code> / <code>float</code> — haqiqiy sonlar (masalan: <code>3.14</code>, <code>9.99</code>).</li>
+                    <li><code>char</code> — bitta belgi (masalan: <code>'A'</code>).</li>
+                    <li><code>string</code> — matnlar (masalan: <code>"C++ Dasturlash"</code>).</li>
+                    <li><code>bool</code> — mantiqiy qiymat (<code>true</code> / <code>false</code>).</li>
+                </ul>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int yosh = 20;
+    double narx = 19.99;
+    char belgi = 'A';
+    string ism = "Ali";
+    bool talabami = true;
+
+    cout &lt;&lt; "Ism: " &lt;&lt; ism &lt;&lt; ", Yosh: " &lt;&lt; yosh &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            ru: `<p>Переменная — это поименованная область памяти для хранения данных. В C++ каждая переменная должна иметь тип.</p>
+                <h3>Основные типы данных:</h3>
+                <ul>
+                    <li><code>int</code> — целые числа (например: <code>10</code>, <code>-5</code>).</li>
+                    <li><code>double</code> / <code>float</code> — числа с плавающей точкой (например: <code>3.14</code>).</li>
+                    <li><code>char</code> — одиночный символ в одинарных кавычках (например: <code>'A'</code>).</li>
+                    <li><code>string</code> — текстовая строка (например: <code>"C++"</code>).</li>
+                    <li><code>bool</code> — логический тип (<code>true</code> или <code>false</code>).</li>
+                </ul>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int age = 20;
+    double price = 19.99;
+    char grade = 'A';
+    string name = "Алекс";
+
+    cout &lt;&lt; "Имя: " &lt;&lt; name &lt;&lt; ", Возраст: " &lt;&lt; age &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            en: `<p>A variable is a container for storing data values. C++ requires an explicit type declaration.</p>
+                <h3>Fundamental Data Types:</h3>
+                <ul>
+                    <li><code>int</code> — integers (e.g., <code>10</code>, <code>-5</code>).</li>
+                    <li><code>double</code> / <code>float</code> — floating-point numbers (e.g., <code>3.14</code>).</li>
+                    <li><code>char</code> — single character (e.g., <code>'A'</code>).</li>
+                    <li><code>string</code> — text sequence (e.g., <code>"C++ Coding"</code>).</li>
+                    <li><code>bool</code> — boolean (<code>true</code> or <code>false</code>).</li>
+                </ul>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int age = 20;
+    double price = 19.99;
+    string name = "Alex";
+
+    cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; ", Age: " &lt;&lt; age &lt;&lt; endl;
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "Talabaning ismi (string), yoshi (int) va uning o'rtacha bahosi (double) uchun o'zgaruvchilar e'lon qiling va ularning qiymatlarini konsolga chiqaring.",
+            ru: "Объявите переменные для имени студента (string), возраста (int) и среднего балла (double), а затем выведите их значения в консоль.",
+            en: "Declare variables for a student's name (string), age (int), and GPA (double), then print their values to the console."
+        }
+    },
+    {
+        id: 3,
+        title: {
+            uz: "3. Ma'lumotlarni Kiritish va Chiqarish (cin / cout)",
+            ru: "3. Ввод и Вывод данных (cin / cout)",
+            en: "3. Input and Output (cin / cout)"
+        },
+        theory: {
+            uz: `<p>Ekranga chiqarish uchun <code>cout</code> (<code>&lt;&lt;</code>), foydalanuvchidan kiritishni olish uchun <code>cin</code> (<code>&gt;&gt;</code>) ishlatiladi.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int x, y;
+    cout &lt;&lt; "Ikkita son kiriting: ";
+    cin &gt;&gt; x &gt;&gt; y;
+    
+    cout &lt;&lt; "Yig'indi: " &lt;&lt; (x + y) &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            ru: `<p>Вывод данных выполняется через <code>cout</code> (<code>&lt;&lt;</code>), а ввод — через <code>cin</code> (<code>&gt;&gt;</code>).</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x, y;
+    cout &lt;&lt; "Введите два числа: ";
+    cin &gt;&gt; x &gt;&gt; y;
+    
+    cout &lt;&lt; "Сумма: " &lt;&lt; (x + y) &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            en: `<p>Data visual streaming goes to screen via <code>cout</code> (<code>&lt;&lt;</code>) and input is captured with <code>cin</code> (<code>&gt;&gt;</code>).</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x, y;
+    cout &lt;&lt; "Enter two numbers: ";
+    cin &gt;&gt; x &gt;&gt; y;
+    
+    cout &lt;&lt; "Sum: " &lt;&lt; (x + y) &lt;&lt; endl;
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "Foydalanuvchidan to'rtburchakning bo'yi va enini kiritishni so'rang hamda uning yuzasini (S = a * b) hisoblab ekranga chiqaring.",
+            ru: "Запросите у пользователя длину и ширину прямоугольника, вычислите и выведите его площадь (S = a * b).",
+            en: "Prompt the user to enter the length and width of a rectangle, then compute and output its area (Area = width * height)."
+        }
+    },
+    {
+        id: 4,
+        title: {
+            uz: "4. Shart Operatorlari (if, else if, else)",
+            ru: "4. Условные операторы (if, else if, else)",
+            en: "4. Conditional Statements (if, else if, else)"
+        },
+        theory: {
+            uz: `<p>Shart bajarilishiga qarab kod qismlarini ishga tushirish uchun <code>if</code>, <code>else if</code> va <code>else</code> ishlatiladi.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int ball = 85;
+
+    if (ball &gt;= 90) {
+        cout &lt;&lt; "A'lo (5)" &lt;&lt; endl;
+    } else if (ball &gt;= 70) {
+        cout &lt;&lt; "Yaxshi (4)" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Qoniqarsiz" &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>`,
+            ru: `<p>Условные операторы позволяют выполнять разные блоки кода в зависимости от условий.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int score = 85;
+
+    if (score &gt;= 90) {
+        cout &lt;&lt; "Отлично" &lt;&lt; endl;
+    } else if (score &gt;= 70) {
+        cout &lt;&lt; "Хорошо" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Удовлетворительно" &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>`,
+            en: `<p>Conditionals direct program logic depending on runtime criteria evaluation.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int score = 85;
+
+    if (score &gt;= 90) {
+        cout &lt;&lt; "Grade A" &lt;&lt; endl;
+    } else if (score &gt;= 70) {
+        cout &lt;&lt; "Grade B" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Grade C" &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "Foydalanuvchi kiritgan sonning juft yoki toq ekanligini, shuningdek musbat yoki manfiyligini aniqlaydigan dastur yozing.",
+            ru: "Напишите программу, которая проверяет, является ли введенное число четным/нечетным и положительным/отрицательным.",
+            en: "Write a program that checks whether an input integer is even or odd, as well as positive or negative."
+        }
+    },
+    {
+        id: 5,
+        title: {
+            uz: "5. Switch-Case Operatori",
+            ru: "5. Переключатель Switch-Case",
+            en: "5. Switch-Case Statements"
+        },
+        theory: {
+            uz: `<p>Ko'p shartli tanlovlarni amalga oshirishda <code>switch-case</code> qulay variant hisoblanadi.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int kun = 3;
+    switch(kun) {
+        case 1: cout &lt;&lt; "Dushanba"; break;
+        case 2: cout &lt;&lt; "Seshanba"; break;
+        case 3: cout &lt;&lt; "Chorshanba"; break;
+        default: cout &lt;&lt; "Noto'g'ri kun!";
+    }
+    return 0;
+}</code></pre>`,
+            ru: `<p>Конструкция <code>switch-case</code> используется для выбора одного из вариантов значений.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int day = 3;
+    switch(day) {
+        case 1: cout &lt;&lt; "Понедельник"; break;
+        case 2: cout &lt;&lt; "Вторник"; break;
+        case 3: cout &lt;&lt; "Среда"; break;
+        default: cout &lt;&lt; "Неверный день!";
+    }
+    return 0;
+}</code></pre>`,
+            en: `<p>The <code>switch-case</code> statement simplifies multi-branch logic matching integral values.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int day = 3;
+    switch(day) {
+        case 1: cout &lt;&lt; "Monday"; break;
+        case 2: cout &lt;&lt; "Tuesday"; break;
+        case 3: cout &lt;&lt; "Wednesday"; break;
+        default: cout &lt;&lt; "Invalid day!";
+    }
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "Switch-case yordamida oddiy kalkulyator yarating (+, -, *, / amallarini bajarsin).",
+            ru: "Создайте простой калькулятор с помощью switch-case (выполняющий операции +, -, *, /).",
+            en: "Build a basic calculator using switch-case that executes operations (+, -, *, /) on two numbers."
+        }
+    },
+    {
+        id: 6,
+        title: {
+            uz: "6. Sikllar (for, while, do-while)",
+            ru: "6. Циклы (for, while, do-while)",
+            en: "6. Loops (for, while, do-while)"
+        },
+        theory: {
+            uz: `<p>Sikllar kod blokini bir necha marotaba takrorlash uchun xizmat qiladi.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 5; i++) {
+        cout &lt;&lt; i &lt;&lt; " ";
+    }
+    return 0;
+}</code></pre>`,
+            ru: `<p>Циклы позволяют выполнять один и тот же блок кода многократно.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 5; i++) {
+        cout &lt;&lt; i &lt;&lt; " ";
+    }
+    return 0;
+}</code></pre>`,
+            en: `<p>Loops allow repeated conditional execution of code statements.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 5; i++) {
+        cout &lt;&lt; i &lt;&lt; " ";
+    }
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "Foydalanuvchi kiritgan N sonigacha bo'lgan barcha juft sonlar yig'indisini <code>for</code> sikli yordamida hisoblang.",
+            ru: "Используя цикл <code>for</code>, вычислите сумму всех четных чисел от 1 до числа N.",
+            en: "Using a <code>for</code> loop, compute the sum of all even numbers from 1 to N specified by the user."
+        }
+    },
+    {
+        id: 7,
+        title: {
+            uz: "7. Bir o'lchamli Massivlar (Arrays)",
+            ru: "7. Одномерные Массивы (Arrays)",
+            en: "7. Arrays"
+        },
+        theory: {
+            uz: `<p>Massiv — bir xil turdagi elementlar to'plami. Indekslash 0 dan boshlanadi.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int sonlar[5] = {10, 20, 30, 40, 50};
+    for (int i = 0; i &lt; 5; i++) {
+        cout &lt;&lt; sonlar[i] &lt;&lt; " ";
+    }
+    return 0;
+}</code></pre>`,
+            ru: `<p>Массив хранит элементы одного типа в непрерывной памяти.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int numbers[5] = {10, 20, 30, 40, 50};
+    for (int i = 0; i &lt; 5; i++) {
+        cout &lt;&lt; numbers[i] &lt;&lt; " ";
+    }
+    return 0;
+}</code></pre>`,
+            en: `<p>An array stores a fixed-size sequential collection of elements of the same data type.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int numbers[5] = {10, 20, 30, 40, 50};
+    for (int i = 0; i &lt; 5; i++) {
+        cout &lt;&lt; numbers[i] &lt;&lt; " ";
+    }
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "5 ta butun sondan iborat massiv yarating va undagi eng katta (maximum) elementni topuvchi dastur tuzing.",
+            ru: "Создайте массив из 5 целых чисел и напишите программу для поиска максимального элемента.",
+            en: "Create an array of 5 integers and write a C++ program to identify the maximum element value."
+        }
+    },
+    {
+        id: 8,
+        title: {
+            uz: "8. Funksiyalar (Functions)",
+            ru: "8. Функции (Functions)",
+            en: "8. Functions"
+        },
+        theory: {
+            uz: `<p>Funksiya — ma'lum vazifani bajaruvchi qayta ishlatiladigan kod blokidir.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int qoshish(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    cout &lt;&lt; "Natija: " &lt;&lt; qoshish(10, 20) &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            ru: `<p>Функция — изолированный блок кода, выполняющий конкретную задачу.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    cout &lt;&lt; "Результат: " &lt;&lt; add(10, 20) &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            en: `<p>Functions structure code into modular, reusable blocks.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    cout &lt;&lt; "Result: " &lt;&lt; add(10, 20) &lt;&lt; endl;
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "Berilgan sonning kvadratini hisoblab qaytaruvchi <code>kvadrat(int n)</code> nomli funksiya yarating va uni main() ichida sinang.",
+            ru: "Создайте функцию <code>kvadrat(int n)</code>, возвращающую квадрат числа, и протестируйте ее.",
+            en: "Construct a function <code>kvadrat(int n)</code> returning the squared integer value, then test it inside main()."
+        }
+    },
+    {
+        id: 9,
+        title: {
+            uz: "9. Ko'rsatkichlar va Havolalar (Pointers & References)",
+            ru: "9. Указатели и Ссылки (Pointers & References)",
+            en: "9. Pointers and References"
+        },
+        theory: {
+            uz: `<p><strong>Pointer (Ko'rsatkich)</strong> — boshqa o'zgaruvchining xotiradagi manzilini saqlaydi.</p>
+                <ul>
+                    <li><code>&</code> — manzilni olish operatori.</li>
+                    <li><code>*</code> — ko'rsatkich orqali qiymatga murojaat qilish.</li>
+                </ul>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int son = 42;
+    int* ptr = &son;
+
+    cout &lt;&lt; "Qiymat: " &lt;&lt; son &lt;&lt; endl;
+    cout &lt;&lt; "Manzil: " &lt;&lt; ptr &lt;&lt; endl;
+    cout &lt;&lt; "Pointer orqali: " &lt;&lt; *ptr &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            ru: `<p><strong>Указатель (Pointer)</strong> — переменная, содержащая адрес памяти другой переменной.</p>
+                <ul>
+                    <li><code>&</code> — оператор взятия адреса.</li>
+                    <li><code>*</code> — оператор разименования.</li>
+                </ul>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int val = 42;
+    int* ptr = &val;
+
+    cout &lt;&lt; "Значение: " &lt;&lt; val &lt;&lt; endl;
+    cout &lt;&lt; "Адрес: " &lt;&lt; ptr &lt;&lt; endl;
+    cout &lt;&lt; "Через указатель: " &lt;&lt; *ptr &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            en: `<p><strong>Pointer</strong> is a variable holding memory address of another variable.</p>
+                <ul>
+                    <li><code>&</code> — Address-of operator.</li>
+                    <li><code>*</code> — Dereference operator.</li>
+                </ul>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int val = 42;
+    int* ptr = &val;
+
+    cout &lt;&lt; "Value: " &lt;&lt; val &lt;&lt; endl;
+    cout &lt;&lt; "Address: " &lt;&lt; ptr &lt;&lt; endl;
+    cout &lt;&lt; "Via Pointer: " &lt;&lt; *ptr &lt;&lt; endl;
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "Ikkita o'zgaruvchi qiymatini ko'rsatkichlar (pointer) yordamida almashtiruvchi (swap) funksiya tuzing.",
+            ru: "Напишите функцию swap, меняющую местами значения двух переменных с помощью указателей.",
+            en: "Write a swap function that exchanges the values of two variables using pointers."
+        }
+    },
+    {
+        id: 10,
+        title: {
+            uz: "10. Strukturalar (struct)",
+            ru: "10. Структуры (struct)",
+            en: "10. Structures (struct)"
+        },
+        theory: {
+            uz: `<p><code>struct</code> — har xil turdagi ma'lumotlarni bitta nom ostida guruhlash imkonini beradi.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Talaba {
+    string ism;
+    int yosh;
+    double gpa;
+};
+
+int main() {
+    Talaba t1 = {"Jasur", 21, 3.8};
+    cout &lt;&lt; "Talaba: " &lt;&lt; t1.ism &lt;&lt; ", GPA: " &lt;&lt; t1.gpa &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            ru: `<p>Структура <code>struct</code> объединяет переменные разных типов под одним именем.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Student {
+    string name;
+    int age;
+    double gpa;
+};
+
+int main() {
+    Student s1 = {"Алексей", 21, 3.8};
+    cout &lt;&lt; "Студент: " &lt;&lt; s1.name &lt;&lt; ", GPA: " &lt;&lt; s1.gpa &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            en: `<p>A <code>struct</code> groups multiple variable types together under a single user-defined type.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Student {
+    string name;
+    int age;
+    double gpa;
+};
+
+int main() {
+    Student s1 = {"John", 21, 3.8};
+    cout &lt;&lt; "Student: " &lt;&lt; s1.name &lt;&lt; ", GPA: " &lt;&lt; s1.gpa &lt;&lt; endl;
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "Kitob haqida ma'lumot saqlovchi 'Book' strukturasini yaratib (nomi, muallifi, narxi), undan 2 ta obyekt e'lon qiling va ma'lumotlarini chiqaring.",
+            ru: "Создайте структуру 'Book' (название, автор, цена) и выведите данные для 2 книг.",
+            en: "Define a 'Book' structure (title, author, price), instantiate 2 objects, and print their details."
+        }
+    },
+    {
+        id: 11,
+        title: {
+            uz: "11. Ob'ektga Yo'naltirilgan Dasturlash (Classes & OOP)",
+            ru: "11. ООП и Классы (Classes & Objects)",
+            en: "11. Object-Oriented Programming (Classes)"
+        },
+        theory: {
+            uz: `<p><strong>OOP</strong> — ma'lumotlar va metodlarni bitta <code>class</code> atrofiga jamlaydi.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Mashina {
+public:
+    string brend;
+    int yil;
+
+    void signal() {
+        cout &lt;&lt; brend &lt;&lt; " signali: Beep Beep!" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Mashina m1;
+    m1.brend = "BMW";
+    m1.signal();
+    return 0;
+}</code></pre>`,
+            ru: `<p>Класс <code>class</code> объединяет свойства (поля) и методы (функции) объекта.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Car {
+public:
+    string brand;
+    int year;
+
+    void honk() {
+        cout &lt;&lt; brand &lt;&lt; " сигналит: Би-би!" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Car c1;
+    c1.brand = "BMW";
+    c1.honk();
+    return 0;
+}</code></pre>`,
+            en: `<p>Classes encapsulate variables (attributes) and behavior (methods) into reusable patterns.</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Car {
+public:
+    string brand;
+    int year;
+
+    void honk() {
+        cout &lt;&lt; brand &lt;&lt; " says: Beep Beep!" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Car c1;
+    c1.brand = "BMW";
+    c1.honk();
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "BankHisob klassini yarating (balans o'zgaruvchisi, depozit() va yechish() metodlari bo'lsin).",
+            ru: "Создайте класс BankAccount с полем balance и методами deposit() и withdraw().",
+            en: "Create a BankAccount class with balance property and methods deposit() and withdraw()."
+        }
+    },
+    {
+        id: 12,
+        title: {
+            uz: "12. Fayllar bilan ishlash (fstream)",
+            ru: "12. Работа с файлами (fstream)",
+            en: "12. File Streams (fstream)"
+        },
+        theory: {
+            uz: `<p>Fayllarga ma'lumot yozish va o'qish uchun <code>#include &lt;fstream&gt;</code> kutubxonasi ishlatiladi (ofstream — yozish, ifstream — o'qish).</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main() {
+    // Faylga yozish
+    ofstream file("text.txt");
+    file &lt;&lt; "C++ Dasturlash Tili!";
+    file.close();
+
+    cout &lt;&lt; "Faylga muvaffaqiyatli yozildi!" &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            ru: `<p>Для работы с файлами применяется библиотека <code>fstream</code> (ofstream — запись, ifstream — чтение).</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main() {
+    ofstream file("test.txt");
+    file &lt;&lt; "Привет из файла!";
+    file.close();
+
+    cout &lt;&lt; "Данные успешно записаны!" &lt;&lt; endl;
+    return 0;
+}</code></pre>`,
+            en: `<p>File manipulation relies on <code>#include &lt;fstream&gt;</code> (ofstream writing, ifstream reading stream operations).</p>
+                <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main() {
+    ofstream file("output.txt");
+    file &lt;&lt; "Hello from C++ File!";
+    file.close();
+
+    cout &lt;&lt; "File successfully created and written!" &lt;&lt; endl;
+    return 0;
+}</code></pre>`
+        },
+        task: {
+            uz: "Fayldan matn o'qib oluvchi va uni konsolga chiqaruvchi C++ dasturini yozing.",
+            ru: "Напишите программу на C++, которая считывает текст из файла и выводит его в консоль.",
+            en: "Write a C++ program that reads lines of text from an external file and prints them onto the terminal."
+        }
+    }
+];
+
+// UI matnlari uchun lug'at
+const uiTranslations = {
+    uz: {
+        sidebarTitle: "Darslar ro'yxati",
+        taskHeader: "⚡ Amaliy topshiriq",
+        btnComplete: "Tugatdim ✔",
+        btnCompleted: "Bajarildi ✅",
+        progressSuffix: "Bajarildi"
+    },
+    ru: {
+        sidebarTitle: "Список уроков",
+        taskHeader: "⚡ Практическое задание",
+        btnComplete: "Завершить ✔",
+        btnCompleted: "Выполнено ✅",
+        progressSuffix: "Завершено"
+    },
+    en: {
+        sidebarTitle: "Lesson List",
+        taskHeader: "⚡ Practical Task",
+        btnComplete: "Complete ✔",
+        btnCompleted: "Completed ✅",
+        progressSuffix: "Completed"
+    }
+};
+
+// Dastur holatlari (State)
+let currentLessonId = 1;
+let currentLang = 'uz';
+let completedLessons = JSON.parse(localStorage.getItem('cpp_completed_lessons')) || [];
+
+// DOM elementlar
+const lessonListEl = document.getElementById('lesson-list');
+const lessonTitleEl = document.getElementById('lesson-title');
+const lessonTheoryEl = document.getElementById('lesson-theory');
+const lessonTaskEl = document.getElementById('lesson-task');
+const btnCompleteEl = document.getElementById('btn-complete');
+const progressIndicatorEl = document.getElementById('progress-indicator');
+const progressTextEl = document.getElementById('progress-text');
+const langSelectEl = document.getElementById('lang-select');
+const themeToggleEl = document.getElementById('theme-toggle');
+const sidebarTitleEl = document.getElementById('sidebar-title');
+const taskHeaderTitleEl = document.getElementById('task-header-title');
+
+// UI-ni yangilash
+function updateUIStrings() {
+    const t = uiTranslations[currentLang];
+    sidebarTitleEl.textContent = t.sidebarTitle;
+    taskHeaderTitleEl.textContent = t.taskHeader;
+    updateProgressUI();
+}
+
+// Sidebar ro'yxatini chiqarish
+function renderSidebar() {
+    lessonListEl.innerHTML = '';
+    lessonsData.forEach((lesson) => {
+        const li = document.createElement('li');
+        li.className = `lesson-item ${lesson.id === currentLessonId ? 'active' : ''}`;
+        
+        const isDone = completedLessons.includes(lesson.id);
+        li.innerHTML = `
+            <span>${lesson.title[currentLang]}</span>
+            ${isDone ? '<span class="status-check">✓</span>' : ''}
+        `;
+        
+        li.addEventListener('click', () => {
+            currentLessonId = lesson.id;
+            renderSidebar();
+            renderLesson();
+        });
+        
+        lessonListEl.appendChild(li);
+    });
+}
+
+// Tanlangan darsni ko'rsatish
+function renderLesson() {
+    const lesson = lessonsData.find(l => l.id === currentLessonId);
+    if (!lesson) return;
+
+    lessonTitleEl.textContent = lesson.title[currentLang];
+    lessonTheoryEl.innerHTML = lesson.theory[currentLang];
+    lessonTaskEl.innerHTML = lesson.task[currentLang];
+
+    const isDone = completedLessons.includes(lesson.id);
+    const t = uiTranslations[currentLang];
+    btnCompleteEl.textContent = isDone ? t.btnCompleted : t.btnComplete;
+    btnCompleteEl.classList.toggle('completed', isDone);
+
+    // Koddagi sintaksis ranglarini yangilash
+    hljs.highlightAll();
+}
+
+// Progress satrini yangilash
+function updateProgressUI() {
+    const total = lessonsData.length;
+    const completedCount = completedLessons.length;
+    const percentage = Math.round((completedCount / total) * 100);
+
+    progressIndicatorEl.style.width = `${percentage}%`;
+    progressTextEl.textContent = `${completedCount} / ${total} ${uiTranslations[currentLang].progressSuffix}`;
+}
+
+// Topshiriqni bajarildi deb belgilash
+btnCompleteEl.addEventListener('click', () => {
+    if (!completedLessons.includes(currentLessonId)) {
+        completedLessons.push(currentLessonId);
+    } else {
+        completedLessons = completedLessons.filter(id => id !== currentLessonId);
+    }
+    
+    localStorage.setItem('cpp_completed_lessons', JSON.stringify(completedLessons));
+    
+    renderSidebar();
+    renderLesson();
+    updateProgressUI();
+});
+
+// Tilni o'zgartirish
+langSelectEl.addEventListener('change', (e) => {
+    currentLang = e.target.value;
+    updateUIStrings();
+    renderSidebar();
+    renderLesson();
+});
+
+// Tun / Kun rejimini o'zgartirish
+themeToggleEl.addEventListener('click', () => {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    html.setAttribute('data-theme', newTheme);
+    themeToggleEl.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+});
+
+// Ilovani ishga tushirish
+updateUIStrings();
+renderSidebar();
+renderLesson();
+
+    </script>
+</body>
+</html>

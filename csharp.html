@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Full Course | Interactive Platform</title>
+    <link rel="stylesheet" href="text.css">
+    <!-- Highlight.js for C# syntax -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="kurs.html#kurslar jadvali">Boshqa kurslar</a>
+            <a href="#" class="active">Darslar</a>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active" id="nav-logo">C# Course</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <select id="lang-select" class="lang-dropdown">
+                <option value="uz">O'zbekcha</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+            <button class="btn-outline" id="theme-toggle" title="Toggle Theme">🌙</button>
+            <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+        </div>
+    </nav>
+
+    <div class="course-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3 id="sidebar-title">Darslar ro'yxati</h3>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-indicator" style="width: 0%;"></div>
+                </div>
+                <small id="progress-text">0 / 12 Bajarildi</small>
+            </div>
+            <ul class="lesson-list" id="lesson-list">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </ul>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+            <div class="lesson-card animate-fade-up">
+                <h2 id="lesson-title">Dars Yuklanmoqda...</h2>
+                <div class="glowing-line"></div>
+                
+                <div class="theory-section" id="lesson-theory">
+                    <!-- Dars matni shu yerga chiqadi -->
+                </div>
+
+                <div class="task-window">
+                    <div class="task-header" id="task-header-title">⚡ Amaliy topshiriq</div>
+                    <div class="task-body" id="lesson-task">
+                        <!-- Topshiriq chiqadi -->
+                    </div>
+                    <div class="task-footer">
+                        <button class="btn-complete" id="btn-complete">Tugatdim ✔</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+
+// Complete C# Programming Course Database
+const lessonsData = [
+    {
+        id: 1,
+        title: {
+            uz: "1. Kirish, Syntax va Console I/O",
+            ru: "1. Введение, Синтаксис и Ввод/Вывод",
+            en: "1. C# Introduction, Syntax & Console I/O"
+        },
+        theory: {
+            uz: `<p><strong>C#</strong> — Microsoft tomonidan yaratilgan ob'ektga yo'naltirilgan, kuchli tiplangan (strongly typed) dasturlash tili.</p>
+                <h3>Console-da Ma'lumot Boshqaruvi:</h3>
+                <ul>
+                    <li><code>Console.WriteLine()</code> — Konsolga ma'lumot chiqarish va yangi qatordan boshlash.</li>
+                    <li><code>Console.ReadLine()</code> — Foydalanuvchidan matn ko'rinishida kirish ma'lumotini olish.</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-csharp">using System;
+
+namespace CSharpBasics
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Write("Ismingizni kiriting: ");
+            string name = Console.ReadLine();
+            Console.WriteLine($"Salom, {name}! C# dunyosiga xush kelibsiz!");
+        }
+    }
+}</code></pre>`,
+            ru: `<p><strong>C#</strong> — объектно-ориентированный язык программирования, разработанный Microsoft.</p>
+                <h3>Ввод и вывод в консоли:</h3>
+                <ul>
+                    <li><code>Console.WriteLine()</code> — Вывод данных в консоль с новой строки.</li>
+                    <li><code>Console.ReadLine()</code> — Чтение строки, введенной пользователем.</li>
+                </ul>
+                <pre><code class="language-csharp">using System;
+
+namespace CSharpBasics
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Write("Введите имя: ");
+            string name = Console.ReadLine();
+            Console.WriteLine($"Привет, {name}!");
+        }
+    }
+}</code></pre>`,
+            en: `<p><strong>C#</strong> is a modern, object-oriented, strongly-typed programming language developed by Microsoft.</p>
+                <h3>Console Input / Output:</h3>
+                <ul>
+                    <li><code>Console.WriteLine()</code> — Prints text output to the console with line break.</li>
+                    <li><code>Console.ReadLine()</code> — Reads the user string input from standard input stream.</li>
+                </ul>
+                <pre><code class="language-csharp">using System;
+
+namespace CSharpBasics
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Write("Enter your name: ");
+            string name = Console.ReadLine();
+            Console.WriteLine($"Hello, {name}!");
+        }
+    }
+}</code></pre>`
+        },
+        task: {
+            uz: "Foydalanuvchidan ismi va yoshini so'rab, olgan ma'lumotlarini 'Ismi: [name], Yoshi: [age]' ko'rinishida konsolga chiqaruvchi dastur yozing.",
+            ru: "Запросите у пользователя имя и возраст и выведите их в консоль с помощью интерполяции строк.",
+            en: "Prompt user for name and age, then format and output both values to console."
+        }
+    },
+    {
+        id: 2,
+        title: {
+            uz: "2. Ma'lumot Turlari va O'zgaruvchilar (Data Types)",
+            ru: "2. Типы Данных и Переменные",
+            en: "2. Data Types & Variables"
+        },
+        theory: {
+            uz: `<p>C# da o'zgaruvchilar **Value Types** (qiymat turlari) va **Reference Types** (havola turlari)ga bo'linadi.</p>
+                <h3>Asosiy Turlar:</h3>
+                <ul>
+                    <li><code>int</code>, <code>long</code> — Butun sonlar.</li>
+                    <li><code>double</code>, <code>decimal</code> — O'nlik kasr sonlar (decimal moliya va aniqlik uchun).</li>
+                    <li><code>bool</code> — Mantiqiy qiymat (<code>true</code> / <code>false</code>).</li>
+                    <li><code>string</code>, <code>char</code> — Matn va belgilarni saqlash.</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-csharp">int age = 22;
+double price = 99.99;
+decimal salary = 1500.50m;
+bool isActive = true;
+char grade = 'A';
+string title = "Backend Developer";
+
+// Dynamic va implicit variable
+var autoTyped = "Type inferred by C# compiler";</code></pre>`,
+            ru: `<p>В C# типы данных делятся на **Значимые (Value Types)** и **Ссылочные (Reference Types)**.</p>
+                <h3>Основные типы:</h3>
+                <ul>
+                    <li><code>int</code>, <code>long</code> — Целые числа.</li>
+                    <li><code>double</code>, <code>decimal</code> — Числа с плавающей точкой (decimal — повышенной точности).</li>
+                    <li><code>bool</code> — Логический тип.</li>
+                    <li><code>string</code>, <code>char</code> — Строка и символ.</li>
+                </ul>
+                <pre><code class="language-csharp">int age = 22;
+double price = 99.99;
+decimal salary = 1500.50m;
+bool isActive = true;
+char grade = 'A';
+string title = "Backend Developer";
+
+var autoTyped = "Type inferred by C# compiler";</code></pre>`,
+            en: `<p>C# variable types are classified into **Value Types** and **Reference Types**.</p>
+                <h3>Core Data Types:</h3>
+                <ul>
+                    <li><code>int</code>, <code>long</code> — Integer numbers.</li>
+                    <li><code>double</code>, <code>decimal</code> — Floating point values (decimal is precise for financial work).</li>
+                    <li><code>bool</code> — Boolean value (<code>true</code> or <code>false</code>).</li>
+                    <li><code>string</code>, <code>char</code> — Text string and individual character.</li>
+                </ul>
+                <pre><code class="language-csharp">int age = 22;
+double price = 99.99;
+decimal salary = 1500.50m;
+bool isActive = true;
+char grade = 'A';
+string title = "Backend Developer";
+
+var autoTyped = "Type inferred by C# compiler";</code></pre>`
+        },
+        task: {
+            uz: "Turli ma'lumot turlarida (int, decimal, string, bool) o'zgaruvchilarni e'lon qiling va ularni Parse/Convert usullari orqali xavfsiz turga o'tkazib ko'ring.",
+            ru: "Объявите переменные разных типов и выполните преобразование из строки с помощью int.Parse() и Convert.ToDecimal().",
+            en: "Declare variables with explicit data types and convert string inputs into numbers using int.Parse/Convert methods."
+        }
+    },
+    {
+        id: 3,
+        title: {
+            uz: "3. Shart Operatorlari va Switch Expression",
+            ru: "3. Условные Операторы и Switch",
+            en: "3. Control Flow & Switch Expressions"
+        },
+        theory: {
+            uz:`<p>Dasturning mantiqiy tarmqlanishini boshqarish usullari.</p>
+                <h3>C# Switch Expression (Zamonaviy sintaksis):</h3>
+                <pre><code class="language-csharp">int score = 85;
+
+// An'anaviy if-else
+if (score >= 90) {
+    Console.WriteLine("A");
+} else if (score >= 80) {
+    Console.WriteLine("B");
+} else {
+    Console.WriteLine("C");
+}
+
+// Zamonaviy C# Switch Expression
+string result = score switch
+{
+    >= 90 => "A'lo",
+    >= 80 => "Yaxshi",
+    >= 60 => "Qoniqarli",
+    _ => "Yiqildi"
+};</code></pre>`,
+            ru: `<p>Управление логикой и ветвлением кода.</p>
+                <pre><code class="language-csharp">int score = 85;
+
+if (score >= 90) {
+    Console.WriteLine("A");
+} else if (score >= 80) {
+    Console.WriteLine("B");
+}
+
+// C# Pattern Matching Switch Expression
+string result = score switch
+{
+    >= 90 => "Отлично",
+    >= 80 => "Хорошо",
+    >= 60 => "Удовлетворительно",
+    _ => "Неудовлетворительно"
+};</code></pre>`,
+            en: `<p>Branching conditional control flow execution logic.</p>
+                <pre><code class="language-csharp">int score = 85;
+
+if (score >= 90) {
+    Console.WriteLine("A");
+} else if (score >= 80) {
+    Console.WriteLine("B");
+}
+
+// Modern C# Switch Expression
+string result = score switch
+{
+    >= 90 => "Grade A",
+    >= 80 => "Grade B",
+    >= 60 => "Grade C",
+    _ => "Failed"
+};</code></pre>`
+        },
+        task: {
+            uz: "Kiritilgan hafta kunining tartib raqamiga (1-7) qarab kun nomini qaytaruvchi modern 'switch expression' tayyorlang.",
+            ru: "Напишите switch expression, который по номеру дня недели (1-7) возвращает его название.",
+            en: "Write a modern switch expression that returns weekday name from an integer (1-7)."
+        }
+    },
+    {
+        id: 4,
+        title: {
+            uz: "4. Sikllar: for, foreach, while va do-while",
+            ru: "4. Циклы: for, foreach, while",
+            en: "4. Loops: for, foreach, while & do-while"
+        },
+        theory: {
+            uz: `<p>Takrorlanuvchi amallarni bajarish uchun C# da 4 xil asosiy sikl operatori mavjud.</p>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-csharp">string[] fruits = { "Olma", "Banan", "Uzum" };
+
+// For sikli
+for (int i = 0; i < fruits.Length; i++) {
+    Console.WriteLine($"Indeks {i}: {fruits[i]}");
+}
+
+// Foreach - to'plamlarni o'qish uchun eng optimal usul
+foreach (var fruit in fruits) {
+    Console.WriteLine($"Meva: {fruit}");
+}
+
+// While sikli
+int count = 0;
+while (count < 3) {
+    count++;
+}</code></pre>`,
+            ru: `<p>Использование циклов для повторяющихся операций.</p>
+                <pre><code class="language-csharp">string[] fruits = { "Яблоко", "Банан", "Виноград" };
+
+for (int i = 0; i < fruits.Length; i++) {
+    Console.WriteLine($"Индекс {i}: {fruits[i]}");
+}
+
+// Foreach - наиболее удобен для коллекций
+foreach (var fruit in fruits) {
+    Console.WriteLine($"Фрукт: {fruit}");
+}</code></pre>`,
+            en: `<p>Iteration and dynamic repeating loop mechanisms.</p>
+                <pre><code class="language-csharp">string[] fruits = { "Apple", "Banana", "Grape" };
+
+for (int i = 0; i < fruits.Length; i++) {
+    Console.WriteLine($"Index {i}: {fruits[i]}");
+}
+
+// Foreach iteration loop
+foreach (var fruit in fruits) {
+    Console.WriteLine($"Fruit: {fruit}");
+}</code></pre>`
+        },
+        task: {
+            uz: "Foreach siklidan foydalanib butun sonlar massividagi faqat juft sonlarni konsolga chiqaradigan kod yozing.",
+            ru: "С помощью цикла foreach выведите только четные числа из массива целых чисел.",
+            en: "Filter and print only even numbers from an integer array using a foreach loop."
+        }
+    },
+    {
+        id: 5,
+        title: {
+            uz: "5. Massivlar (Arrays) va List<T> To'plamlari",
+            ru: "5. Массивы и Коллекции List<T>",
+            en: "5. Arrays & Generic List<T>"
+        },
+        theory: {
+            uz: `<p>Massivlar o'zgarmas o'lchamga ega, <code>List&lt;T&gt;</code> esa dinamik ravishda element qo'shish va o'chirish imkonini beradi.</p>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-csharp">using System.Collections.Generic;
+
+// Statik Massiv
+int[] numbers = new int[3] { 10, 20, 30 };
+
+// Dinamik Generic List
+List<string> names = new List<string>();
+names.Add("Dilroz");
+names.Add("Jasur");
+names.Remove("Jasur");
+
+bool exists = names.Contains("Dilroz"); // true</code></pre>`,
+            ru: `<p>Массивы имеют фиксированный размер, а <code>List&lt;T&gt;</code> является динамической коллекцией.</p>
+                <pre><code class="language-csharp">using System.Collections.Generic;
+
+int[] numbers = new int[3] { 10, 20, 30 };
+
+List<string> names = new List<string>();
+names.Add("Анна");
+names.Add("Иван");
+names.Remove("Иван");
+
+bool exists = names.Contains("Анна");</code></pre>`,
+            en: `<p>Arrays have fixed capacity, whereas <code>List&lt;T&gt;</code> offers dynamic collection resizing capabilities.</p>
+                <pre><code class="language-csharp">using System.Collections.Generic;
+
+int[] numbers = new int[3] { 10, 20, 30 };
+
+List<string> names = new List<string>();
+names.Add("John");
+names.Add("Alice");
+names.Remove("Alice");
+
+bool exists = names.Contains("John");</code></pre>`
+        },
+        task: {
+            uz: "List<string> turidagi talabalar ro'yxatini yarating, unga 3 ta talaba qo'shing, birontasini o'chirib, qolganlarini ekranga chiqaring.",
+            ru: "Создайте List<string>, добавьте 3 элемента, удалите один и выведите оставшиеся через foreach.",
+            en: "Create a generic List<string>, append 3 elements, remove one item, and iterate the result."
+        }
+    },
+    {
+        id: 6,
+        title: {
+            uz: "6. Metodlar (Functions) va Parametr Turlari",
+            ru: "6. Методы и Параметры (ref, out, params)",
+            en: "6. Methods, ref, out & params"
+        },
+        theory: {
+            uz: `<p>Kodni qayta ishlatish uchun yaratiladigan funksiyalar (metodlar).</p>
+                <h3>Kalit So'zlar:</h3>
+                <ul>
+                    <li><code>ref</code> — Parametrni havola orqali uzatadi (dastlabki qiymat shart).</li>
+                    <li><code>out</code> — Metod ichidan bir nechta qiymat qaytarish uchun xizmat qiladi.</li>
+                    <li><code>params</code> — Cheksiz miqdordagi argumentlarni qabul qilish.</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-csharp">class Program 
+{
+    // Standart metod
+    static int Add(int a, int b) => a + b;
+
+    // Out parametri
+    static bool TryParseAge(string input, out int age)
+    {
+        return int.TryParse(input, out age);
+    }
+
+    // Params parametri
+    static int SumAll(params int[] numbers) 
+    {
+        int total = 0;
+        foreach (int n in numbers) total += n;
+        return total;
+    }
+}</code></pre>`,
+            ru: `<p>Методы и передача параметров по ссылке или значению.</p>
+                <pre><code class="language-csharp">class Program 
+{
+    static int Add(int a, int b) => a + b;
+
+    static bool TryParseAge(string input, out int age)
+    {
+        return int.TryParse(input, out age);
+    }
+
+    static int SumAll(params int[] numbers) 
+    {
+        int total = 0;
+        foreach (int n in numbers) total += n;
+        return total;
+    }
+}</code></pre>`,
+            en: `<p>Reusable code units and parameter passing mechanisms.</p>
+                <pre><code class="language-csharp">class Program 
+{
+    static int Add(int a, int b) => a + b;
+
+    static bool TryParseAge(string input, out int age)
+    {
+        return int.TryParse(input, out age);
+    }
+
+    static int SumAll(params int[] numbers) 
+    {
+        int total = 0;
+        foreach (int n in numbers) total += n;
+        return total;
+    }
+}</code></pre>`
+        },
+        task: {
+            uz: "Istalgancha ko'p sonlarni qabul qilib ularning o'rtacha qiymatini (average) hisoblab beruvchi params qabul qiluvchi metod yozing.",
+            ru: "Напишите метод с параметром params, принимающий любое количество чисел и возвращающий их среднее значение.",
+            en: "Write a method accepting params keyword that calculates average value from arbitrary numeric arguments."
+        }
+    },
+    {
+        id: 7,
+        title: {
+            uz: "7. OOP: Klasslar, Ob'ektlar va Property-lar",
+            ru: "7. ООП: Классы, Объекты и Свойства",
+            en: "7. OOP: Classes, Objects & Properties"
+        },
+        theory: {
+            uz: `<p>Ob'ektga yo'naltirilgan dasturlash (OOP) modellari.</p>
+                <h3>Auto-Properties va Incapsulation:</h3>
+                <pre><code class="language-csharp">public class Student
+{
+    // Auto-property
+    public string Name { get; set; }
+    
+    // Encapsulated property
+    private int _age;
+    public int Age 
+    { 
+        get => _age; 
+        set => _age = value > 0 ? value : 18; 
+    }
+
+    // Konstruktor
+    public Student(string name, int age)
+    {
+        Name = name;
+        Age = age;
+    }
+}</code></pre>`,
+            ru: `<p>Основы Объектно-Ориентированного Программирования (ООП).</p>
+                <pre><code class="language-csharp">public class Student
+{
+    public string Name { get; set; }
+    
+    private int _age;
+    public int Age 
+    { 
+        get => _age; 
+        set => _age = value > 0 ? value : 18; 
+    }
+
+    public Student(string name, int age)
+    {
+        Name = name;
+        Age = age;
+    }
+}</code></pre>`,
+            en: `<p>Object Oriented Programming fundamentals in C# ecosystem.</p>
+                <pre><code class="language-csharp">public class Student
+{
+    public string Name { get; set; }
+    
+    private int _age;
+    public int Age 
+    { 
+        get => _age; 
+        set => _age = value > 0 ? value : 18; 
+    }
+
+    public Student(string name, int age)
+    {
+        Name = name;
+        Age = age;
+    }
+}</code></pre>`
+        },
+        task: {
+            uz: "Car klassini yarating (Model, Price, Year). Yili 2000 dan kichik bo'lsa xatolik yoki standart qiymat beruvchi Property yozing.",
+            ru: "Создайте класс Car со свойствами Model и Year и защитите запись года с помощью валидации в setter.",
+            en: "Design a Car class containing encapsulation logic preventing setting manufacture Year earlier than 2000."
+        }
+    },
+    {
+        id: 8,
+        title: {
+            uz: "8. OOP: Vorislik (Inheritance) va Polimorfizm",
+            ru: "8. ООП: Наследование и Полиморфизм",
+            en: "8. OOP: Inheritance & Polymorphism"
+        },
+        theory: {
+            uz: `<p>Sinflarning bir-biridan xususiyat olishi hamda metodlarni qayta aniqlash (<code>virtual</code> va <code>override</code>).</p>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-csharp">public class Animal
+{
+    public string Name { get; set; }
+
+    public virtual void MakeSound()
+    {
+        Console.WriteLine("Ovoz chiqarmoqda...");
+    }
+}
+
+public class Dog : Animal
+{
+    public override void MakeSound()
+    {
+        Console.WriteLine("Vov-vov!");
+    }
+}</code></pre>`,
+            ru: `<p>Наследование классов и переопределение базовых методов через virtual / override.</p>
+                <pre><code class="language-csharp">public class Animal
+{
+    public string Name { get; set; }
+
+    public virtual void MakeSound()
+    {
+        Console.WriteLine("Издает звук...");
+    }
+}
+
+public class Dog : Animal
+{
+    public override void MakeSound()
+    {
+        Console.WriteLine("Гав-гав!");
+    }
+}</code></pre>`,
+            en: `<p>Extending class structures using inheritance and runtime polymorphism method overriding.</p>
+                <pre><code class="language-csharp">public class Animal
+{
+    public string Name { get; set; }
+
+    public virtual void MakeSound()
+    {
+        Console.WriteLine("Animal makes a sound...");
+    }
+}
+
+public class Dog : Animal
+{
+    public override void MakeSound()
+    {
+        Console.WriteLine("Woof Woof!");
+    }
+}</code></pre>`
+        },
+        task: {
+            uz: "Shape ota klassi va Undan voris oluvchi Circle va Square klasslarini yarating. Har birida Area() metodini override qilib yuzani hisoblang.",
+            ru: "Создайте базовый класс Shape и дочерние Circle, Square с переопределенным методом расчета площади Area().",
+            en: "Create base Shape class and implement overridden Area() methods inside child Circle and Square classes."
+        }
+    },
+    {
+        id: 9,
+        title: {
+            uz: "9. Interfeyslar (Interfaces) va Abstrakt Klasslar",
+            ru: "9. Интерфейсы и Абстрактные Классы",
+            en: "9. Interfaces & Abstract Classes"
+        },
+        theory: {
+            uz: `<p>Dasturiy arxitektura va Shartnomaviy koding shablonlari.</p>
+                <h3>Farqi:</h3>
+                <ul>
+                    <li><code>abstract class</code> — To'liq tugallanmagan, voris olinishi shart bo'lgan klass.</li>
+                    <li><code>interface</code> — Faqat metodlar va property-lar kontragenti (ko'p martalik vorislik imkoniyati).</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-csharp">public interface IPaymentProcessor
+{
+    void ProcessPayment(decimal amount);
+}
+
+public class PaymeProcessor : IPaymentProcessor
+{
+    public void ProcessPayment(decimal amount)
+    {
+        Console.WriteLine($"{amount} so'm Payme orqali to'landi.");
+    }
+}</code></pre>`,
+            ru: `<p>Создание гибких архитектур приложений с помощью интерфейсов и абстрактных классов.</p>
+                <pre><code class="language-csharp">public interface IPaymentProcessor
+{
+    void ProcessPayment(decimal amount);
+}
+
+public class PaymeProcessor : IPaymentProcessor
+{
+    public void ProcessPayment(decimal amount)
+    {
+        Console.WriteLine($"Оплата {amount} сум через Payme.");
+    }
+}</code></pre>`,
+            en: `<p>Building decoupling system designs through standard interface contracts and abstract classes.</p>
+                <pre><code class="language-csharp">public interface IPaymentProcessor
+{
+    void ProcessPayment(decimal amount);
+}
+
+public class PaymeProcessor : IPaymentProcessor
+{
+    public void ProcessPayment(decimal amount)
+    {
+        Console.WriteLine($"Paid {amount} via Payme.");
+    }
+}</code></pre>`
+        },
+        task: {
+            uz: "ILogger interfeysini e'lon qiling (Log(string message) metodi bor) va uni FileLogger hamda ConsoleLogger sinflarida implement qiling.",
+            ru: "Создайте интерфейс ILogger с методом Log() и реализуйте его в двух разных классах.",
+            en: "Declare an ILogger interface and implement logic inside ConsoleLogger and FileLogger concrete classes."
+        }
+    },
+    {
+        id: 10,
+        title: {
+            uz: "10. Xatoliklar bilan ishlash (Exception Handling)",
+            ru: "10. Обработка Исключений (try-catch-finally)",
+            en: "10. Exception Handling (try-catch-finally)"
+        },
+        theory: {
+            uz: `<p>Dastur ishlash paytida (runtime) yuzaga keladigan kutilmagan xatoliklarni xavfsiz ushlab qolish.</p>
+                <h3>Strukturasi:</h3>
+                <pre><code class="language-csharp">try
+{
+    int num1 = 10;
+    int num2 = 0;
+    int result = num1 / num2; // ZeroDivisionException
+}
+catch (DivideByZeroException ex)
+{
+    Console.WriteLine("Nolga bo'lish mumkin emas!");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Xatolik yuz berdi: {ex.Message}");
+}
+finally
+{
+    Console.WriteLine("Resurslar tozalandi. Har doim ishlaydi.");
+}</code></pre>`,
+            ru: `<p>Безопасная обработка исключительных ситуаций и ошибок во время выполнения программы.</p>
+                <pre><code class="language-csharp">try
+{
+    int num1 = 10;
+    int num2 = 0;
+    int result = num1 / num2;
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("Деление на ноль невозможно!");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Ошибка: {ex.Message}");
+}
+finally
+{
+    Console.WriteLine("Блок finally выполняется всегда.");
+}</code></pre>`,
+            en: `<p>Handling runtime exceptions safely avoiding software application crashes.</p>
+                <pre><code class="language-csharp">try
+{
+    int num1 = 10;
+    int num2 = 0;
+    int result = num1 / num2;
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("Cannot divide by zero!");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Error occurred: {ex.Message}");
+}
+finally
+{
+    Console.WriteLine("Cleanup code always runs in finally block.");
+}</code></pre>`
+        },
+        task: {
+            uz: "Foydalanuvchi kiritgan string matnni int.Parse qilib ko'ring va FormatException xatoligini try-catch bloki yordamida tutib, chiroyli xabar chiqaring.",
+            ru: "Запросите ввод числа от пользователя и обработайте исключение FormatException при ошибке ввода.",
+            en: "Parse string input to integer wrapping execution block in try-catch to intercept FormatException."
+        }
+    },
+    {
+        id: 11,
+        title: {
+            uz: "11. LINQ (Language Integrated Query)",
+            ru: "11. Запросы LINQ",
+            en: "11. LINQ Queries & Filtering"
+        },
+        theory: {
+            uz: `<p><strong>LINQ</strong> — to'plamlar, massivlar va bazalar ustida SQL uslubida qulay va tezkor ma'lumot qidirish hamda filtrlash texnologiyasi.</p>
+                <h3>Asosiy Metodlar:</h3>
+                <ul>
+                    <li><code>Where()</code> — Filtrlash.</li>
+                    <li><code>Select()</code> — Proektsiya va ma'lumot shaklini o'zgartirish.</li>
+                    <li><code>OrderBy()</code> / <code>OrderByDescending()</code> — Saralash.</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-csharp">using System.Linq;
+
+List<int> numbers = new List<int> { 5, 12, 3, 8, 21, 40 };
+
+// LINQ Extension Methods
+var evenNumbers = numbers.Where(n => n % 2 == 0).OrderBy(n => n);
+
+// LINQ Query Syntax
+var filtered = from n in numbers
+               where n > 10
+               select n;</code></pre>`,
+            ru: `<p><strong>LINQ</strong> позволяет выполнять запросы к коллекциям данных в стиле SQL.</p>
+                <pre><code class="language-csharp">using System.Linq;
+
+List<int> numbers = new List<int> { 5, 12, 3, 8, 21, 40 };
+
+var evenNumbers = numbers.Where(n => n % 2 == 0).OrderBy(n => n);
+
+var filtered = from n in numbers
+               where n > 10
+               select n;</code></pre>`,
+            en: `<p><strong>LINQ</strong> provides powerful querying capabilities directly integrated inside C# syntax over standard collections.</p>
+                <pre><code class="language-csharp">using System.Linq;
+
+List<int> numbers = new List<int> { 5, 12, 3, 8, 21, 40 };
+
+var evenNumbers = numbers.Where(n => n % 2 == 0).OrderBy(n => n);
+
+var filtered = from n in numbers
+               where n > 10
+               select n;</code></pre>`
+        },
+        task: {
+            uz: "Mahsulotlar narxi ro'yxatidan (List<double>) LINQ Where yordamida narxi 50.000 dan baland mahsulotlarni ajratib oling va OrderBy bilan tartiblang.",
+            ru: "Используя LINQ Where и OrderBy, отфильтруйте список цен выше 50000 и отсортируйте их.",
+            en: "Filter floating price collection over threshold using LINQ Where extension method and sort with OrderBy."
+        }
+    },
+    {
+        id: 12,
+        title: {
+            uz: "12. Asinxron Dasturlash (Async / Await)",
+            ru: "12. Асинхронное Программирование (Async / Await)",
+            en: "12. Asynchronous Programming (Async / Await)"
+        },
+        theory: {
+            uz: `<p>Dastur interfeysi qotib qolmasligi va fon operatsiyalarini (fayl o'qish, API/DB so'rovlari) samarali bajarish usuli.</p>
+                <h3>Asosiy tushunchalar:</h3>
+                <ul>
+                    <li><code>async</code> — Metodni asinxron rejimga o'tkazadi.</li>
+                    <li><code>Task</code> / <code>Task&lt;T&gt;</code> — Qaytariladigan asinxron amal ob'ekti.</li>
+                    <li><code>await</code> — Natija kelgunicha resursni bo'shatib kutib turadi.</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-csharp">using System.Threading.Tasks;
+
+public class DataFetcher
+{
+    public async Task<string> FetchDataDataFromApiAsync()
+    {
+        // Simulyatsiya: Network so'rovi (2 soniya)
+        await Task.Delay(2000); 
+        return "Serverdan olingan ma'lumot";
+    }
+}</code></pre>`,
+            ru: `<p>Выполнение долгих операций (сеть, файлы, БД) без блокировки основного потока.</p>
+                <pre><code class="language-csharp">using System.Threading.Tasks;
+
+public class DataFetcher
+{
+    public async Task<string> FetchDataDataFromApiAsync()
+    {
+        await Task.Delay(2000); 
+        return "Данные успешно получены";
+    }
+}</code></pre>`,
+            en: `<p>Performing non-blocking asynchronous operations using Task-based async/await syntax.</p>
+                <pre><code class="language-csharp">using System.Threading.Tasks;
+
+public class DataFetcher
+{
+    public async Task<string> FetchDataDataFromApiAsync()
+    {
+        await Task.Delay(2000); 
+        return "Payload fetched from API";
+    }
+}</code></pre>`
+        },
+        task: {
+            uz: "Task.Delay(3000) yordamida 3 soniyalik kutish simulyatsiyasini qiluvchi va ortidan xabar qaytaruvchi async Task metod yozing va uni await bilan chaqiring.",
+            ru: "Создайте асинхронный метод Task с использованием Task.Delay(3000) для имитации сетевой задержки.",
+            en: "Write an async Task function simulating API call latency using Task.Delay(3000) and await its execution."
+        }
+    }
+];
+
+const uiTranslations = {
+    uz: { sidebarTitle: "Darslar ro'yxati", taskHeader: "⚡ Amaliy topshiriq", btnComplete: "Tugatdim ✔", btnCompleted: "Bajarildi ✅", progressSuffix: "Bajarildi" },
+    ru: { sidebarTitle: "Список уроков", taskHeader: "⚡ Практическое задание", btnComplete: "Завершить ✔", btnCompleted: "Выполнено ✅", progressSuffix: "Завершено" },
+    en: { sidebarTitle: "Lesson List", taskHeader: "⚡ Practical Task", btnComplete: "Complete ✔", btnCompleted: "Completed ✅", progressSuffix: "Completed" }
+};
+
+let currentLessonId = 1;
+let currentLang = 'uz';
+let completedLessons = JSON.parse(localStorage.getItem('csharp_completed_lessons')) || [];
+
+const lessonListEl = document.getElementById('lesson-list');
+const lessonTitleEl = document.getElementById('lesson-title');
+const lessonTheoryEl = document.getElementById('lesson-theory');
+const lessonTaskEl = document.getElementById('lesson-task');
+const btnCompleteEl = document.getElementById('btn-complete');
+const progressIndicatorEl = document.getElementById('progress-indicator');
+const progressTextEl = document.getElementById('progress-text');
+const langSelectEl = document.getElementById('lang-select');
+const themeToggleEl = document.getElementById('theme-toggle');
+const sidebarTitleEl = document.getElementById('sidebar-title');
+const taskHeaderTitleEl = document.getElementById('task-header-title');
+
+function updateUIStrings() {
+    const t = uiTranslations[currentLang];
+    sidebarTitleEl.textContent = t.sidebarTitle;
+    taskHeaderTitleEl.textContent = t.taskHeader;
+    updateProgressUI();
+}
+
+function renderSidebar() {
+    lessonListEl.innerHTML = '';
+    lessonsData.forEach((lesson) => {
+        const li = document.createElement('li');
+        li.className = `lesson-item ${lesson.id === currentLessonId ? 'active' : ''}`;
+        
+        const isDone = completedLessons.includes(lesson.id);
+        li.innerHTML = `
+            <span>${lesson.title[currentLang]}</span>
+            ${isDone ? '<span class="status-check">✓</span>' : ''}
+        `;
+        
+        li.addEventListener('click', () => {
+            currentLessonId = lesson.id;
+            renderSidebar();
+            renderLesson();
+        });
+        
+        lessonListEl.appendChild(li);
+    });
+}
+
+function renderLesson() {
+    const lesson = lessonsData.find(l => l.id === currentLessonId);
+    if (!lesson) return;
+
+    lessonTitleEl.textContent = lesson.title[currentLang];
+    lessonTheoryEl.innerHTML = lesson.theory[currentLang];
+    lessonTaskEl.innerHTML = lesson.task[currentLang];
+
+    const isDone = completedLessons.includes(lesson.id);
+    const t = uiTranslations[currentLang];
+    btnCompleteEl.textContent = isDone ? t.btnCompleted : t.btnComplete;
+    btnCompleteEl.classList.toggle('completed', isDone);
+
+    hljs.highlightAll();
+}
+
+function updateProgressUI() {
+    const total = lessonsData.length;
+    const completedCount = completedLessons.length;
+    const percentage = Math.round((completedCount / total) * 100);
+
+    progressIndicatorEl.style.width = `${percentage}%`;
+    progressTextEl.textContent = `${completedCount} / ${total} ${uiTranslations[currentLang].progressSuffix}`;
+}
+
+btnCompleteEl.addEventListener('click', () => {
+    if (!completedLessons.includes(currentLessonId)) {
+        completedLessons.push(currentLessonId);
+    } else {
+        completedLessons = completedLessons.filter(id => id !== currentLessonId);
+    }
+    
+    localStorage.setItem('csharp_completed_lessons', JSON.stringify(completedLessons));
+    
+    renderSidebar();
+    renderLesson();
+    updateProgressUI();
+});
+
+langSelectEl.addEventListener('change', (e) => {
+    currentLang = e.target.value;
+    updateUIStrings();
+    renderSidebar();
+    renderLesson();
+});
+
+themeToggleEl.addEventListener('click', () => {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    html.setAttribute('data-theme', newTheme);
+    themeToggleEl.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+});
+
+updateUIStrings();
+renderSidebar();
+renderLesson();
+
+    </script>
+</body>
+</html>

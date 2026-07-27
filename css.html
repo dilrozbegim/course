@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Full Course | Interactive Platform</title>
+    <link rel="stylesheet" href="text.css">
+    <!-- Highlight.js for CSS syntax -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="kurs.html#kurslar jadvali">Boshqa kurslar</a>
+            <a href="#" class="active">Darslar</a>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active" id="nav-logo">CSS Course</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <select id="lang-select" class="lang-dropdown">
+                <option value="uz">O'zbekcha</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+            <button class="btn-outline" id="theme-toggle" title="Toggle Theme">🌙</button>
+            <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+        </div>
+    </nav>
+
+    <div class="course-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3 id="sidebar-title">Darslar ro'yxati</h3>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-indicator" style="width: 0%;"></div>
+                </div>
+                <small id="progress-text">0 / 12 Bajarildi</small>
+            </div>
+            <ul class="lesson-list" id="lesson-list">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </ul>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+            <div class="lesson-card animate-fade-up">
+                <h2 id="lesson-title">Dars Yuklanmoqda...</h2>
+                <div class="glowing-line"></div>
+                
+                <div class="theory-section" id="lesson-theory">
+                    <!-- Dars matni shu yerga chiqadi -->
+                </div>
+
+                <div class="task-window">
+                    <div class="task-header" id="task-header-title">⚡ Amaliy topshiriq</div>
+                    <div class="task-body" id="lesson-task">
+                        <!-- Topshiriq chiqadi -->
+                    </div>
+                    <div class="task-footer">
+                        <button class="btn-complete" id="btn-complete">Tugatdim ✔</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+
+// Kengaytirilgan va to'liq CSS darslar bazasi
+const lessonsData = [
+    {
+        id: 1,
+        title: {
+            uz: "1. CSS Kirish va Selektorlar (Selectors)",
+            ru: "1. Введение в CSS и Селекторы",
+            en: "1. CSS Introduction & Selectors"
+        },
+        theory: {
+            uz: `<p><strong>CSS (Cascading Style Sheets)</strong> — veb-sahifalarga dizayn, rang va ko'rinish berish uchun ishlatiladigan stil tili.</p>
+                <h3>Asosiy Selektorlar:</h3>
+                <ul>
+                    <li><code>Element</code> — Teg nomi bo'yicha: <code>p { color: red; }</code></li>
+                    <li><code>.class</code> — Klass nomi bo'yicha: <code>.btn { background: blue; }</code></li>
+                    <li><code>#id</code> — Unikal ID bo'yicha: <code>#header { width: 100%; }</code></li>
+                    <li><code>*</code> — Barcha elementlarni tanlash (Universal).</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">/* Universal reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Class selektori */
+.card-title {
+    color: #2c3e50;
+    font-size: 24px;
+}
+
+/* ID selektori */
+#main-banner {
+    background-color: #f4f4f4;
+}</code></pre>`,
+            ru: `<p><strong>CSS</strong> отвечает за внешний вид веб-страниц.</p>
+                <h3>Основные Селекторы:</h3>
+                <ul>
+                    <li><code>Element</code> — По имени тега: <code>p { color: red; }</code></li>
+                    <li><code>.class</code> — По имени класса: <code>.btn { background: blue; }</code></li>
+                    <li><code>#id</code> — По уникальному ID: <code>#header { width: 100%; }</code></li>
+                    <li><code>*</code> — Универсальный селектор.</li>
+                </ul>
+                <pre><code class="language-css">* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.card-title {
+    color: #2c3e50;
+    font-size: 24px;
+}
+
+#main-banner {
+    background-color: #f4f4f4;
+}</code></pre>`,
+            en: `<p><strong>CSS</strong> is used to style and layout web pages.</p>
+                <h3>Core Selectors:</h3>
+                <ul>
+                    <li><code>Element</code> — By tag name: <code>p { color: red; }</code></li>
+                    <li><code>.class</code> — By class name: <code>.btn { background: blue; }</code></li>
+                    <li><code>#id</code> — By unique ID: <code>#header { width: 100%; }</code></li>
+                    <li><code>*</code> — Universal selector.</li>
+                </ul>
+                <pre><code class="language-css">* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.card-title {
+    color: #2c3e50;
+    font-size: 24px;
+}
+
+#main-banner {
+    background-color: #f4f4f4;
+}</code></pre>`
+        },
+        task: {
+            uz: "Barcha elementlar uchun universal margin/padding nolga tushiring va '.custom-card' klassli elementga ko'k orqa fon hamda oq matn bering.",
+            ru: "Сбросьте отступы для всех элементов (*) и задайте синий фон с белым текстом для '.custom-card'.",
+            en: "Set a universal reset (*) and style '.custom-card' with a blue background and white text."
+        }
+    },
+    {
+        id: 2,
+        title: {
+            uz: "2. Color, Background va Gradients",
+            ru: "2. Цвета, Фоны и Градиенты",
+            en: "2. Colors, Backgrounds & Gradients"
+        },
+        theory: {
+            uz: `<p>CSS-da ranglar <code>HEX</code>, <code>RGB</code>, <code>RGBA</code> va <code>HSL</code> formatlarida beriladi.</p>
+                <h3>Background Xususiyatlari:</h3>
+                <ul>
+                    <li><code>background-color</code> — Fon rangi</li>
+                    <li><code>background-image</code> — Rasm yoki gradient berish</li>
+                    <li><code>linear-gradient()</code> — Silliq rang o'tishlari</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">.hero-section {
+    color: rgba(255, 255, 255, 0.9);
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}</code></pre>`,
+            ru: `<p>В CSS цвета задаются в форматах HEX, RGB, RGBA и HSL.</p>
+                <h3>Свойства фона:</h3>
+                <ul>
+                    <li><code>background-color</code> — Цвет фона</li>
+                    <li><code>background-image</code> — Изображение или градиент</li>
+                    <li><code>linear-gradient()</code> — Линейные градиенты</li>
+                </ul>
+                <pre><code class="language-css">.hero-section {
+    color: rgba(255, 255, 255, 0.9);
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}</code></pre>`,
+            en: `<p>Colors in CSS can be defined using HEX, RGB, RGBA, and HSL formats.</p>
+                <h3>Background Properties:</h3>
+                <ul>
+                    <li><code>background-color</code> — Solid background color</li>
+                    <li><code>background-image</code> — Image or gradient background</li>
+                    <li><code>linear-gradient()</code> — Linear gradient transitions</li>
+                </ul>
+                <pre><code class="language-css">.hero-section {
+    color: rgba(255, 255, 255, 0.9);
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}</code></pre>`
+        },
+        task: {
+            uz: "45 darajali linear-gradient yordamida binafsha va ko'k ranglar o'tishiga ega chiroyli tugma stili yozing.",
+            ru: "Создайте стиль кнопки с градиентом под углом 45 градусов.",
+            en: "Style a button with a 45-degree linear gradient transitioning between two colors."
+        }
+    },
+    {
+        id: 3,
+        title: {
+            uz: "3. Box Model: Margin, Padding va Border",
+            ru: "3. Блочная Модель (Box Model)",
+            en: "3. The Box Model: Margin, Padding & Border"
+        },
+        theory: {
+            uz: `<p>CSS-dagi har bir element to'rtburchak <strong>Box Model</strong> strukturasi bo'yicha tuziladi.</p>
+                <h3>Tarkibiy qismlari:</h3>
+                <ul>
+                    <li><code>Content</code> — Elementning haqiqiy kontenti.</li>
+                    <li><code>Padding</code> — Kontent va chegara orasidagi ichki bo'shliq.</li>
+                    <li><code>Border</code> — Element atrofidagi chegara chizig'i.</li>
+                    <li><code>Margin</code> — Tashqi masofa.</li>
+                    <li><code>box-sizing: border-box</code> — O'lcham xatosini oldini oladi.</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">.box {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid #3498db;
+    margin: 30px auto;
+    box-sizing: border-box;
+    border-radius: 12px;
+}</code></pre>`,
+            ru: `<p>Каждый элемент в CSS формирует прямоугольную модель <strong>Box Model</strong>.</p>
+                <h3>Составляющие:</h3>
+                <ul>
+                    <li><code>Content</code> — Содержимое элемента.</li>
+                    <li><code>Padding</code> — Внутренний отступ.</li>
+                    <li><code>Border</code> — Граница элемента.</li>
+                    <li><code>Margin</code> — Внешний отступ.</li>
+                    <li><code>box-sizing: border-box</code> — Сохраняет точные размеры.</li>
+                </ul>
+                <pre><code class="language-css">.box {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid #3498db;
+    margin: 30px auto;
+    box-sizing: border-box;
+    border-radius: 12px;
+}</code></pre>`,
+            en: `<p>Every HTML element is modeled as a rectangular box in the <strong>Box Model</strong>.</p>
+                <h3>Components:</h3>
+                <ul>
+                    <li><code>Content</code> — Actual content of the box.</li>
+                    <li><code>Padding</code> — Space inside the border.</li>
+                    <li><code>Border</code> — Border line surrounding content & padding.</li>
+                    <li><code>Margin</code> — Space outside the border.</li>
+                    <li><code>box-sizing: border-box</code> — Includes padding and border in element's width/height.</li>
+                </ul>
+                <pre><code class="language-css">.box {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid #3498db;
+    margin: 30px auto;
+    box-sizing: border-box;
+    border-radius: 12px;
+}</code></pre>`
+        },
+        task: {
+            uz: "300px kenglikka ega bo'lgan kartochka yarating. Unga 20px ichki padding, yumaloq border-radius (10px) va margin: 0 auto orqali markazlashtirish bering.",
+            ru: "Создайте карточку шириной 300px с скругленными углами и авто-центрированием.",
+            en: "Build a card element with 300px width, 20px padding, rounded border-radius and centered layout."
+        }
+    },
+    {
+        id: 4,
+        title: {
+            uz: "4. Typography va Shriftlar (Fonts)",
+            ru: "4. Типографика и Шрифты",
+            en: "4. Typography & Fonts"
+        },
+        theory: {
+            uz: `<p>Matnlar va shriftlar bilan ishlash veb-dizaynning asosiy qismidir.</p>
+                <h3>Asosiy Buyruqlar:</h3>
+                <ul>
+                    <li><code>font-family</code> — Shrift oilasi.</li>
+                    <li><code>font-weight</code> — Shrift qalinligi (100-900).</li>
+                    <li><code>line-height</code> — Qatorlar orasidagi masofa.</li>
+                    <li><code>text-transform</code> — Matn registrini o'zgartirish (uppercase, lowercase).</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}</code></pre>`,
+            ru: `<p>Работа с текстом и шрифтами в CSS.</p>
+                <h3>Основные Свойства:</h3>
+                <ul>
+                    <li><code>font-family</code> — Семейство шрифтов.</li>
+                    <li><code>font-weight</code> — Толщина шрифта (100-900).</li>
+                    <li><code>line-height</code> — Межстрочный интервал.</li>
+                    <li><code>text-transform</code> — Преобразование текста (uppercase, lowercase).</li>
+                </ul>
+                <pre><code class="language-css">@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}</code></pre>`,
+            en: `<p>Managing texts and typography styling in web design.</p>
+                <h3>Key Properties:</h3>
+                <ul>
+                    <li><code>font-family</code> — Font family selection.</li>
+                    <li><code>font-weight</code> — Font thickness (100-900).</li>
+                    <li><code>line-height</code> — Distance between text lines.</li>
+                    <li><code>text-transform</code> — Text case formatting (uppercase, lowercase).</li>
+                </ul>
+                <pre><code class="language-css">@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}</code></pre>`
+        },
+        task: {
+            uz: "Sarlavha (h1) uchun 'Poppins' yoki 'Roboto' shriftini o'rnating, font-size: 2rem, letter-spacing: 2px va matnni to'liq katta harflarga (uppercase) o'tkazing.",
+            ru: "Стилизуйте заголовок h1 с разрядкой букв (letter-spacing) и uppercase.",
+            en: "Style an h1 title with letter-spacing, uppercase text transform, and rem sizing."
+        }
+    },
+    {
+        id: 5,
+        title: {
+            uz: "5. Position: static, relative, absolute, fixed, sticky",
+            ru: "5. Позиционирование (Positioning)",
+            en: "5. CSS Positioning"
+        },
+        theory: {
+            uz: `<p>Elementlarni veb-sahifaning xohlagan joyiga joylashtirish tartibi.</p>
+                <h3>Position Turlari:</h3>
+                <ul>
+                    <li><code>static</code> — Standart holat.</li>
+                    <li><code>relative</code> — O'z o'rniga nisbatan suriladi.</li>
+                    <li><code>absolute</code> — Eng yaqin relative ota-elementga nisbatan joylashadi.</li>
+                    <li><code>fixed</code> — Ekran oynasiga nisbatan qotirib qo'yiladi.</li>
+                    <li><code>sticky</code> — Scroll belgilangan joyga yetganda yapishib qoladi.</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.card {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: red;
+}</code></pre>`,
+            ru: `<p>Позиционирование элементов на веб-странице.</p>
+                <h3>Типы позиционирования:</h3>
+                <ul>
+                    <li><code>static</code> — Стандартный режим.</li>
+                    <li><code>relative</code> — Относительно своего исходного места.</li>
+                    <li><code>absolute</code> — Относительно ближайшего родителя с position: relative.</li>
+                    <li><code>fixed</code> — Фиксировано относительно окна браузера.</li>
+                    <li><code>sticky</code> — Липкое позиционирование при скролле.</li>
+                </ul>
+                <pre><code class="language-css">.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.card {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: red;
+}</code></pre>`,
+            en: `<p>Controlling element position and layout rules in CSS.</p>
+                <h3>Position Types:</h3>
+                <ul>
+                    <li><code>static</code> — Default positioning behavior.</li>
+                    <li><code>relative</code> — Positioned relative to its normal flow.</li>
+                    <li><code>absolute</code> — Positioned relative to the nearest relative parent.</li>
+                    <li><code>fixed</code> — Fixed relative to the viewport window.</li>
+                    <li><code>sticky</code> — Sticks in place when scroll position reaches a threshold.</li>
+                </ul>
+                <pre><code class="language-css">.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.card {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: red;
+}</code></pre>`
+        },
+        task: {
+            uz: "Ota elementga position: relative bering va uning ichidagi burchakda turuvchi bildirishnoma (badge) uchun position: absolute yordamida yuqori o'ng burchakka (top: 10px, right: 10px) joylashtiring.",
+            ru: "Разместите элемент значка (badge) в правом верхнем углу родительского блока.",
+            en: "Position an absolute child badge at the top-right corner of a relative container."
+        }
+    },
+    {
+        id: 6,
+        title: {
+            uz: "6. Flexbox Layout (Asoslari)",
+            ru: "6. Flexbox (Основы)",
+            en: "6. Flexbox Fundamentals"
+        },
+        theory: {
+            uz: `<p><strong>Flexbox</strong> — bir o'lchamli joylashuvlarni (row yoki column) boshqarishning qulay usuli.</p>
+                <h3>Container Xususiyatlari:</h3>
+                <ul>
+                    <li><code>display: flex</code> — Flex rejimini yoqadi.</li>
+                    <li><code>justify-content</code> — Asosiy o'q bo'yicha tekislash (center, space-between).</li>
+                    <li><code>align-items</code> — Yordamchi o'q bo'yicha tekislash (center, flex-start).</li>
+                    <li><code>flex-direction</code> — Yo'nalish (row, column).</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">.flex-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.center-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}</code></pre>`,
+            ru: `<p><strong>Flexbox</strong> — одномерная модель верстки (строка или колонка).</p>
+                <h3>Свойства контейнера:</h3>
+                <ul>
+                    <li><code>display: flex</code> — Включает режим Flexbox.</li>
+                    <li><code>justify-content</code> — Выравнивание по главной оси.</li>
+                    <li><code>align-items</code> — Выравнивание по поперечной оси.</li>
+                    <li><code>flex-direction</code> — Направление осей (row, column).</li>
+                </ul>
+                <pre><code class="language-css">.flex-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.center-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}</code></pre>`,
+            en: `<p><strong>Flexbox</strong> is a one-dimensional layout module for arranging items in rows or columns.</p>
+                <h3>Container Properties:</h3>
+                <ul>
+                    <li><code>display: flex</code> — Activates flex context.</li>
+                    <li><code>justify-content</code> — Main axis alignment (center, space-between).</li>
+                    <li><code>align-items</code> — Cross axis alignment (center, flex-start).</li>
+                    <li><code>flex-direction</code> — Direction layout axis (row, column).</li>
+                </ul>
+                <pre><code class="language-css">.flex-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.center-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}</code></pre>`
+        },
+        task: {
+            uz: "Navbarni flexbox orqali yarating: logotip va menyu elementlarini ikki chetga justify-content: space-between va ularni vertikal bo'yicha align-items: center qilib tekislang.",
+            ru: "Выровняйте элементы навигации с помощью space-between и align-items: center.",
+            en: "Build a navigation header using display flex with space-between and vertical alignment."
+        }
+    },
+    {
+        id: 7,
+        title: {
+            uz: "7. CSS Grid Layout",
+            ru: "7. CSS Grid Layout",
+            en: "7. CSS Grid Layout"
+        },
+        theory: {
+            uz: `<p><strong>CSS Grid</strong> — ikki o'lchamli (satr va ustunlar bir vaqtda) murakkab maketlar yaratish vositasi.</p>
+                <h3>Asosiy Buyruqlar:</h3>
+                <ul>
+                    <li><code>display: grid</code> — Grid faollashadi.</li>
+                    <li><code>grid-template-columns</code> — Ustunlar soni va olchami (<code>repeat(3, 1fr)</code>).</li>
+                    <li><code>gap</code> — Kataklar orasidagi bo'shliq.</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">.grid-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.auto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}</code></pre>`,
+            ru: `<p><strong>CSS Grid</strong> — двухмерная система верстки (строки и столбцы одновременно).</p>
+                <h3>Основные Свойства:</h3>
+                <ul>
+                    <li><code>display: grid</code> — Включает сетку Grid.</li>
+                    <li><code>grid-template-columns</code> — Задает количество и ширину колонок.</li>
+                    <li><code>gap</code> — Расстояние между ячейками.</li>
+                </ul>
+                <pre><code class="language-css">.grid-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.auto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}</code></pre>`,
+            en: `<p><strong>CSS Grid</strong> is a powerful 2D system for organizing items into rows and columns simultaneously.</p>
+                <h3>Core Properties:</h3>
+                <ul>
+                    <li><code>display: grid</code> — Enables grid container layout.</li>
+                    <li><code>grid-template-columns</code> — Defines columns tracks size and count.</li>
+                    <li><code>gap</code> — Distance gaps between grid items.</li>
+                </ul>
+                <pre><code class="language-css">.grid-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.auto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}</code></pre>`
+        },
+        task: {
+            uz: "auto-fit va minmax(200px, 1fr) ishlatgan holda moslashuvchan (responsive) 4 ta kartochkadan iborat grid yarating.",
+            ru: "Создайте адаптивную сетку карточек с помощью auto-fit и minmax.",
+            en: "Create a responsive card grid using auto-fit and minmax formulas."
+        }
+    },
+    {
+        id: 8,
+        title: {
+            uz: "8. Responsivlik va Media Queries (@media)",
+            ru: "8. Адаптивность и Media Queries",
+            en: "8. Responsive Design & Media Queries"
+        },
+        theory: {
+            uz: `<p>Saytlarning mobil qurilmalar va turli ekran o'lchamlariga moslashuvi <strong>Media Queries</strong> orqali bajariladi.</p>
+                <h3>Asosiy Breakpointlar:</h3>
+                <ul>
+                    <li><code>max-width: 768px</code> — Planshet va katta smartfonlar.</li>
+                    <li><code>max-width: 480px</code> — Kichik smartfonlar.</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">.sidebar {
+    width: 300px;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+    
+    .content {
+        width: 100%;
+    }
+}</code></pre>`,
+            ru: `<p>Адаптация сайтов под мобильные устройства с помощью <strong>Media Queries</strong>.</p>
+                <h3>Популярные Брейкпоинты:</h3>
+                <ul>
+                    <li><code>max-width: 768px</code> — Планшеты и телефоны.</li>
+                    <li><code>max-width: 480px</code> — Небольшие экраны телефонов.</li>
+                </ul>
+                <pre><code class="language-css">.sidebar {
+    width: 300px;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+    
+    .content {
+        width: 100%;
+    }
+}</code></pre>`,
+            en: `<p>Creating fluid adaptative layout responsive designs using <strong>Media Queries</strong>.</p>
+                <h3>Common Breakpoints:</h3>
+                <ul>
+                    <li><code>max-width: 768px</code> — Tablets and smartphones.</li>
+                    <li><code>max-width: 480px</code> — Mobile screens.</li>
+                </ul>
+                <pre><code class="language-css">.sidebar {
+    width: 300px;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+    
+    .content {
+        width: 100%;
+    }
+}</code></pre>`
+        },
+        task: {
+            uz: "Ekran kengligi 768px va undan kichik bo'lganda flex-direction: column qilib o'zgartiruvchi @media so'rovi yozing.",
+            ru: "Напишите медиа-запрос для смены направления flex на column для экранов меньше 768px.",
+            en: "Write a media query changing flex direction to column on devices smaller than 768px."
+        }
+    },
+    {
+        id: 9,
+        title: {
+            uz: "9. Transitions va Hover Effektlar",
+            ru: "9. Переходы (Transitions) и Hover",
+            en: "9. CSS Transitions & Hover Effects"
+        },
+        theory: {
+            uz: `<p><strong>Transitions</strong> — stil o'zgarishlarini silliq va animatsiyali ko'rinishga keltirish uchun ishlatiladi.</p>
+                <h3>Asosiy parametrlar:</h3>
+                <ul>
+                    <li><code>transition-property</code> — Qaysi xususiyat ozgarishi.</li>
+                    <li><code>transition-duration</code> — O'zgarish davomiyligi (masalan: 0.3s).</li>
+                    <li><code>transition-timing-function</code> — O'zgarish grafigi (ease, linear, ease-in-out).</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">.btn {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}</code></pre>`,
+            ru: `<p>Плавная смена стилей с помощью свойства <strong>transition</strong>.</p>
+                <h3>Основные параметры:</h3>
+                <ul>
+                    <li><code>transition-property</code> — Изменяемое свойство.</li>
+                    <li><code>transition-duration</code> — Длительность анимации (например, 0.3s).</li>
+                    <li><code>transition-timing-function</code> — Функция времени (ease, linear).</li>
+                </ul>
+                <pre><code class="language-css">.btn {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}</code></pre>`,
+            en: `<p>Smooth state changes transitions implementation using <strong>transition</strong> property.</p>
+                <h3>Key Parameters:</h3>
+                <ul>
+                    <li><code>transition-property</code> — CSS property being animated.</li>
+                    <li><code>transition-duration</code> — Duration time (e.g. 0.3s).</li>
+                    <li><code>transition-timing-function</code> — Speed curve function (ease, linear).</li>
+                </ul>
+                <pre><code class="language-css">.btn {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}</code></pre>`
+        },
+        task: {
+            uz: "Tugmaga sichqoncha olib kelinganda (:hover) uning hajmini transform: scale(1.05) orqali biroz kattalashtiruvchi va silliq transition: 0.3s ishlaydigan kod yozing.",
+            ru: "Сделайте плавное увеличение кнопки при наведении с помощью transform scale.",
+            en: "Create a smooth hover animation scaling up a button using transform scale."
+        }
+    },
+    {
+        id: 10,
+        title: {
+            uz: "10. Transforms va 2D/3D O'zgarishlar",
+            ru: "10. Трансформации (2D/3D Transforms)",
+            en: "10. 2D & 3D Transforms"
+        },
+        theory: {
+            uz: `<p>Elementlarni burish, surish yoki ko'rinishini o'zgartirish vositasi.</p>
+                <h3>Transform Funksiyalari:</h3>
+                <ul>
+                    <li><code>translate(x, y)</code> — Elementni surish.</li>
+                    <li><code>rotate(deg)</code> — Burchak bo'yicha burish.</li>
+                    <li><code>scale(x, y)</code> — Hajmini o'zgartirish.</li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">.icon {
+    transform: rotate(45deg) translateX(20px);
+}
+
+.centered-element {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}</code></pre>`,
+            ru: `<p>Свойство <strong>transform</strong> позволяет вращать, масштабировать и перемещать элементы.</p>
+                <h3>Функции трансформации:</h3>
+                <ul>
+                    <li><code>translate(x, y)</code> — Смещение элемента.</li>
+                    <li><code>rotate(deg)</code> — Поворот на угол.</li>
+                    <li><code>scale(x, y)</code> — Изменение масштаба.</li>
+                </ul>
+                <pre><code class="language-css">.icon {
+    transform: rotate(45deg) translateX(20px);
+}
+
+.centered-element {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}</code></pre>`,
+            en: `<p>The <strong>transform</strong> property modifies coordinate space for elements.</p>
+                <h3>Transform Functions:</h3>
+                <ul>
+                    <li><code>translate(x, y)</code> — Moves element position.</li>
+                    <li><code>rotate(deg)</code> — Rotates element by degrees angle.</li>
+                    <li><code>scale(x, y)</code> — Scales width/height sizes.</li>
+                </ul>
+                <pre><code class="language-css">.icon {
+    transform: rotate(45deg) translateX(20px);
+}
+
+.centered-element {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}</code></pre>`
+        },
+        task: {
+            uz: "Ekran markazidagi elementni position: absolute; top: 50%; left: 50%; deb olib, aniq markazga keltirish uchun transform: translate(-50%, -50%) dan foydalaning.",
+            ru: "Центрируйте абсолютный блок ровно по середине экрана с помощью translate(-50%, -50%).",
+            en: "Center an absolute element perfectly using transform translate(-50%, -50%)."
+        }
+    },
+    {
+        id: 11,
+        title: {
+            uz: "11. CSS Keyframe Animatsiyalar (@keyframes)",
+            ru: "11. Анимации (@keyframes)",
+            en: "11. CSS Keyframe Animations"
+        },
+        theory: {
+            uz: `<p>Kichik va murakkab animatsiyalarni <strong>@keyframes</strong> buyrug'i yordamida yaratish.</p>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.loading-circle {
+    width: 50px;
+    height: 50px;
+    background-color: #e74c3c;
+    border-radius: 50%;
+    animation: pulse 2s infinite ease-in-out;
+}</code></pre>`,
+            ru: `<p>Создание сложных анимаций с помощью <strong>@keyframes</strong> и свойства animation.</p>
+                <pre><code class="language-css">@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.loading-circle {
+    width: 50px;
+    height: 50px;
+    background-color: #e74c3c;
+    border-radius: 50%;
+    animation: pulse 2s infinite ease-in-out;
+}</code></pre>`,
+            en: `<p>Building custom frame sequence animations via <strong>@keyframes</strong> rules.</p>
+                <pre><code class="language-css">@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.loading-circle {
+    width: 50px;
+    height: 50px;
+    background-color: #e74c3c;
+    border-radius: 50%;
+    animation: pulse 2s infinite ease-in-out;
+}</code></pre>`
+        },
+        task: {
+            uz: "Cheksiz aylanuvchi (360deg) loading spinner elementi uchun @keyframes spin animatsiyasini va uni animation: spin 1s linear infinite ko'rinishida biriktiring.",
+            ru: "Создайте бесконечную анимацию вращения лоадера от 0 до 360 градусов.",
+            en: "Build a continuous 360-degree rotating loading animation using keyframes."
+        }
+    },
+    {
+        id: 12,
+        title: {
+            uz: "12. CSS O'zgaruvchilar (Variables / Custom Properties)",
+            ru: "12. Переменные CSS (Variables)",
+            en: "12. CSS Custom Properties (Variables)"
+        },
+        theory: {
+            uz: `<p>CSS-da o'zgaruvchilar loyihani boshqarish va mavzularni (Dark/Light Mode) oson o'zgartirish imkonini beradi.</p>
+                <h3>Sintaksis:</h3>
+                <ul>
+                    <li>E'lon qilish: <code>--main-color: #3498db;</code></li>
+                    <li>Ishlatish: <code>color: var(--main-color);</code></li>
+                </ul>
+                <h3>Kod misoli:</h3>
+                <pre><code class="language-css">:root {
+    --primary-color: #4a90e2;
+    --bg-color: #ffffff;
+    --text-color: #2c3e50;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #f5f5f5;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.btn-main {
+    background-color: var(--primary-color);
+}</code></pre>`,
+            ru: `<p>Использование CSS переменных для легкой настройки тем оформления (Dark/Light mode).</p>
+                <h3>Синтаксис:</h3>
+                <ul>
+                    <li>Объявление: <code>--main-color: #3498db;</code></li>
+                    <li>Использование: <code>color: var(--main-color);</code></li>
+                </ul>
+                <pre><code class="language-css">:root {
+    --primary-color: #4a90e2;
+    --bg-color: #ffffff;
+    --text-color: #2c3e50;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #f5f5f5;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.btn-main {
+    background-color: var(--primary-color);
+}</code></pre>`,
+            en: `<p>CSS Custom properties (Variables) streamline global property management and dark mode theme switching.</p>
+                <h3>Syntax:</h3>
+                <ul>
+                    <li>Declare: <code>--main-color: #3498db;</code></li>
+                    <li>Usage: <code>color: var(--main-color);</code></li>
+                </ul>
+                <pre><code class="language-css">:root {
+    --primary-color: #4a90e2;
+    --bg-color: #ffffff;
+    --text-color: #2c3e50;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #f5f5f5;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.btn-main {
+    background-color: var(--primary-color);
+}</code></pre>`
+        },
+        task: {
+            uz: ":root ichida --brand-color o'zgaruvchisini e'lon qiling va uni sarlavha hamda tugmaning foni uchun var(--brand-color) shaklida qo'llang.",
+            ru: "Объявите переменную --brand-color в :root и примените ее к фону кнопки.",
+            en: "Declare a global --brand-color inside :root and consume it via var(--brand-color)."
+        }
+    }
+];
+
+const uiTranslations = {
+    uz: { sidebarTitle: "Darslar ro'yxati", taskHeader: "⚡ Amaliy topshiriq", btnComplete: "Tugatdim ✔", btnCompleted: "Bajarildi ✅", progressSuffix: "Bajarildi" },
+    ru: { sidebarTitle: "Список уроков", taskHeader: "⚡ Практическое задание", btnComplete: "Завершить ✔", btnCompleted: "Выполнено ✅", progressSuffix: "Завершено" },
+    en: { sidebarTitle: "Lesson List", taskHeader: "⚡ Practical Task", btnComplete: "Complete ✔", btnCompleted: "Completed ✅", progressSuffix: "Completed" }
+};
+
+let currentLessonId = 1;
+let currentLang = 'uz';
+let completedLessons = JSON.parse(localStorage.getItem('css_completed_lessons')) || [];
+
+const lessonListEl = document.getElementById('lesson-list');
+const lessonTitleEl = document.getElementById('lesson-title');
+const lessonTheoryEl = document.getElementById('lesson-theory');
+const lessonTaskEl = document.getElementById('lesson-task');
+const btnCompleteEl = document.getElementById('btn-complete');
+const progressIndicatorEl = document.getElementById('progress-indicator');
+const progressTextEl = document.getElementById('progress-text');
+const langSelectEl = document.getElementById('lang-select');
+const themeToggleEl = document.getElementById('theme-toggle');
+const sidebarTitleEl = document.getElementById('sidebar-title');
+const taskHeaderTitleEl = document.getElementById('task-header-title');
+
+function updateUIStrings() {
+    const t = uiTranslations[currentLang];
+    sidebarTitleEl.textContent = t.sidebarTitle;
+    taskHeaderTitleEl.textContent = t.taskHeader;
+    updateProgressUI();
+}
+
+function renderSidebar() {
+    lessonListEl.innerHTML = '';
+    lessonsData.forEach((lesson) => {
+        const li = document.createElement('li');
+        li.className = `lesson-item ${lesson.id === currentLessonId ? 'active' : ''}`;
+        
+        const isDone = completedLessons.includes(lesson.id);
+        li.innerHTML = `
+            <span>${lesson.title[currentLang]}</span>
+            ${isDone ? '<span class="status-check">✓</span>' : ''}
+        `;
+        
+        li.addEventListener('click', () => {
+            currentLessonId = lesson.id;
+            renderSidebar();
+            renderLesson();
+        });
+        
+        lessonListEl.appendChild(li);
+    });
+}
+
+function renderLesson() {
+    const lesson = lessonsData.find(l => l.id === currentLessonId);
+    if (!lesson) return;
+
+    lessonTitleEl.textContent = lesson.title[currentLang];
+    lessonTheoryEl.innerHTML = lesson.theory[currentLang];
+    lessonTaskEl.innerHTML = lesson.task[currentLang];
+
+    const isDone = completedLessons.includes(lesson.id);
+    const t = uiTranslations[currentLang];
+    btnCompleteEl.textContent = isDone ? t.btnCompleted : t.btnComplete;
+    btnCompleteEl.classList.toggle('completed', isDone);
+
+    hljs.highlightAll();
+}
+
+function updateProgressUI() {
+    const total = lessonsData.length;
+    const completedCount = completedLessons.length;
+    const percentage = Math.round((completedCount / total) * 100);
+
+    progressIndicatorEl.style.width = `${percentage}%`;
+    progressTextEl.textContent = `${completedCount} / ${total} ${uiTranslations[currentLang].progressSuffix}`;
+}
+
+btnCompleteEl.addEventListener('click', () => {
+    if (!completedLessons.includes(currentLessonId)) {
+        completedLessons.push(currentLessonId);
+    } else {
+        completedLessons = completedLessons.filter(id => id !== currentLessonId);
+    }
+    
+    localStorage.setItem('css_completed_lessons', JSON.stringify(completedLessons));
+    
+    renderSidebar();
+    renderLesson();
+    updateProgressUI();
+});
+
+langSelectEl.addEventListener('change', (e) => {
+    currentLang = e.target.value;
+    updateUIStrings();
+    renderSidebar();
+    renderLesson();
+});
+
+themeToggleEl.addEventListener('click', () => {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    html.setAttribute('data-theme', newTheme);
+    themeToggleEl.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+});
+
+updateUIStrings();
+renderSidebar();
+renderLesson();
+
+    </script>
+</body>
+</html>

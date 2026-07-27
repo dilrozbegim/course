@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Full Course | Interactive Platform</title>
+    <link rel="stylesheet" href="text.css">
+    <!-- Highlight.js for JavaScript code formatting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="kurs.html#kurslar jadvali">Boshqa kurslar</a>
+            <a href="#" class="active">Darslar</a>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active" id="nav-logo">JavaScript Course</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <select id="lang-select" class="lang-dropdown">
+                <option value="uz">O'zbekcha</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+            <button class="btn-outline" id="theme-toggle" title="Toggle Theme">🌙</button>
+            <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+        </div>
+    </nav>
+
+    <div class="course-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3 id="sidebar-title">Darslar ro'yxati</h3>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-indicator" style="width: 0%;"></div>
+                </div>
+                <small id="progress-text">0 / 12 Bajarildi</small>
+            </div>
+            <ul class="lesson-list" id="lesson-list">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </ul>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+            <div class="lesson-card animate-fade-up">
+                <h2 id="lesson-title">Dars Yuklanmoqda...</h2>
+                <div class="glowing-line"></div>
+                
+                <div class="theory-section" id="lesson-theory">
+                    <!-- Dars matni shu yerga chiqadi -->
+                </div>
+
+                <div class="task-window">
+                    <div class="task-header" id="task-header-title">⚡ Amaliy topshiriq</div>
+                    <div class="task-body" id="lesson-task">
+                        <!-- Topshiriq chiqadi -->
+                    </div>
+                    <div class="task-footer">
+                        <button class="btn-complete" id="btn-complete">Tugatdim ✔</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+
+// 12 ta JavaScript darsligi bo'yicha to'liq va kengaytirilgan baza (UZ, RU, EN)
+const lessonsData = [
+    {
+        id: 1,
+        title: {
+            uz: "1. JavaScript-ga kirish va Console.log",
+            ru: "1. Введение в JavaScript и Console.log",
+            en: "1. Introduction to JavaScript & Console.log"
+        },
+        theory: {
+            uz: `<p><strong>JavaScript</strong> — bu internetdagi eng ommabop dasturlash tillaridan biri bo'lib, veb-sahifalarni dinamik va interaktiv qilish uchun ishlatiladi.</p>
+                <p>JS kodi brauzerda ham, Server muhitida ham (Node.js) ishlaydi.</p>
+                <ul>
+                    <li><code>console.log()</code> — brauzer konsoliga xabar yoki ma'lumot chiqarish uchun ishlatiladi.</li>
+                    <li><code>&lt;script&gt;</code> tegi yordamida HTML fayliga integratsiya qilinadi.</li>
+                </ul>
+                <h3>Birinchi dastur:</h3>
+                <pre><code class="language-javascript">console.log("Salom, JavaScript!");
+console.log(2026);</code></pre>`,
+            ru: `<p><strong>JavaScript</strong> — один из самых популярных языков программирования, используемый для создания динамичных и интерактивных веб-страниц.</p>
+                <p>Код JS исполняется как в браузере, так и на сервере (Node.js).</p>
+                <ul>
+                    <li><code>console.log()</code> — вывод сообщений или данных в консоль разработчика.</li>
+                    <li>Интегрируется в HTML с помощью тега <code>&lt;script&gt;</code>.</li>
+                </ul>
+                <h3>Первая программа:</h3>
+                <pre><code class="language-javascript">console.log("Привет, JavaScript!");
+console.log(2026);</code></pre>`,
+            en: `<p><strong>JavaScript</strong> is one of the most widely used programming languages, responsible for adding dynamism and interactivity to websites.</p>
+                <p>JS code executes inside browsers and server environments like Node.js.</p>
+                <ul>
+                    <li><code>console.log()</code> — outputs messages or variables to the developer console.</li>
+                    <li>Included within HTML documents using the <code>&lt;script&gt;</code> tag.</li>
+                </ul>
+                <h3>First Program:</h3>
+                <pre><code class="language-javascript">console.log("Hello, JavaScript!");
+console.log(2026);</code></pre>`
+        },
+        task: {
+            uz: "Brauzer konsoliga 'Mening birinchi JS kodim' degan matnni va yoshingizni chiqaring.",
+            ru: "Выведите в консоль текст 'Мой первый JS код' и ваш возраст.",
+            en: "Output 'My first JS code' and your age to the browser console."
+        }
+    },
+    {
+        id: 2,
+        title: {
+            uz: "2. O'zgaruvchilar (let, const, var) va Ma'lumot turlari",
+            ru: "2. Переменные (let, const, var) и Типы данных",
+            en: "2. Variables (let, const, var) and Data Types"
+        },
+        theory: {
+            uz: `<p>JS-da o'zgaruvchilar e'lon qilish uchun <code>let</code>, <code>const</code> va <code>var</code> ishlatiladi.</p>
+                <ul>
+                    <li><code>let</code> — qiymatini o'zgartirish mumkin bo'lgan o'zgaruvchilar.</li>
+                    <li><code>const</code> — o'zgarmas (konstanta) qiymatlar uchun.</li>
+                    <li><code>var</code> — eski usul (ishlatish tavsiya etilmaydi).</li>
+                </ul>
+                <h3>Ma'lumot turlari:</h3>
+                <p>String, Number, Boolean, Null, Undefined, Object, Symbol.</p>
+                <pre><code class="language-javascript">let ism = "Dilroz";
+const tugilganYil = 2006;
+let talabami = true;
+
+console.log(typeof ism); // "string"
+console.log(typeof tugilganYil); // "number"</code></pre>`,
+            ru: `<p>Для объявления переменных используются ключевые слова <code>let</code>, <code>const</code> и <code>var</code>.</p>
+                <ul>
+                    <li><code>let</code> — переменная с изменяемым значением.</li>
+                    <li><code>const</code> — константа, значение которой нельзя перезаписать.</li>
+                    <li><code>var</code> — устаревший способ.</li>
+                </ul>
+                <h3>Типы данных:</h3>
+                <p>String, Number, Boolean, Null, Undefined, Object, Symbol.</p>
+                <pre><code class="language-javascript">let name = "Алекс";
+const birthYear = 2006;
+let isStudent = true;
+
+console.log(typeof name); // "string"</code></pre>`,
+            en: `<p>Variables in modern JS are declared using <code>let</code>, <code>const</code>, or <code>var</code>.</p>
+                <ul>
+                    <li><code>let</code> — re-assignable variable.</li>
+                    <li><code>const</code> — immutable constant reference.</li>
+                    <li><code>var</code> — legacy function-scoped variables.</li>
+                </ul>
+                <h3>Data Types:</h3>
+                <p>String, Number, Boolean, Null, Undefined, Object, Symbol.</p>
+                <pre><code class="language-javascript">let name = "Alex";
+const birthYear = 2006;
+let isStudent = true;
+
+console.log(typeof name); // "string"</code></pre>`
+        },
+        task: {
+            uz: "Ismingiz, yoshingiz va shahringiz uchun o'zgaruvchilar yaratib, ularni yagona matn ko'rinishida konsolga chiqaring.",
+            ru: "Создайте переменные для вашего имени, возраста и города, затем выведите их одной строкой.",
+            en: "Create variables storing your name, age, and city, then output them together as a combined string."
+        }
+    },
+    {
+        id: 3,
+        title: {
+            uz: "3. Operatorlar va Template Literals",
+            ru: "3. Операторы и Шаблонные строки",
+            en: "3. Operators and Template Literals"
+        },
+        theory: {
+            uz: `<p>Matnlarni qulay va dinamik birlashtirish uchun qiyshiq tirnoqlar <code>\`\`</code> va <code>\${}</code> (Template Literals) ishlatiladi.</p>
+                <pre><code class="language-javascript">let a = 15;
+let b = 5;
+
+let yigindi = a + b;
+let koPaytma = a * b;
+
+let xabar = \`a va b ning yig'indisi: \${yigindi}, ko'paytmasi: \${koPaytma}\`;
+console.log(xabar);</code></pre>`,
+            ru: `<p>Шаблонные строки (Template Literals) с использованием <code>\`\`</code> и <code>\${}</code> делают форматирование строк более удобным.</p>
+                <pre><code class="language-javascript">let a = 15;
+let b = 5;
+
+let sum = a + b;
+let multiply = a * b;
+
+let result = \`Сумма a и b: \${sum}, произведение: \${multiply}\`;
+console.log(result);</code></pre>`,
+            en: `<p>Template Literals enclose strings using backticks <code>\`\`</code> and interpolate expressions via <code>\${}</code> syntax.</p>
+                <pre><code class="language-javascript">let a = 15;
+let b = 5;
+
+let sum = a + b;
+let product = a * b;
+
+let text = \`The sum of a and b is \${sum}, product is \${product}\`;
+console.log(text);</code></pre>`
+        },
+        task: {
+            uz: "To'rtburchakning eni va bo'yi o'zgaruvchilarini yarating. Template Literals yordamida yuzasi va perimetrini hisoblab konsolga chiqaring.",
+            ru: "Задайте ширину и высоту прямоугольника. Используя шаблонные строки, выведите его площадь и периметр.",
+            en: "Declare width and height variables. Compute area and perimeter using template literals."
+        }
+    },
+    {
+        id: 4,
+        title: {
+            uz: "4. Shart Operatorlari (if, else, Ternary Operator)",
+            ru: "4. Условные операторы (if, else, Ternary)",
+            en: "4. Conditionals and Ternary Operator"
+        },
+        theory: {
+            uz: `<p>Shartlarga ko'ra kod blokini bajartirish uchun <code>if / else</code> hamda qisqa <code>ternary operator</code> (<code>? :</code>) ishlatiladi.</p>
+                <pre><code class="language-javascript">let ball = 85;
+
+if (ball >= 90) {
+    console.log("A'lo");
+} else if (ball >= 70) {
+    console.log("Yaxshi");
+} else {
+    console.log("Qoniqarsiz");
+}
+
+// Ternary operator:
+let maqom = ball >= 60 ? "O'tdi" : "Yiqildi";
+console.log(maqom);</code></pre>`,
+            ru: `<p>Для ветвления логики используются структуры <code>if / else</code> и тернарный оператор <code>? :</code>.</p>
+                <pre><code class="language-javascript">let score = 85;
+
+if (score >= 90) {
+    console.log("Отлично");
+} else if (score >= 70) {
+    console.log("Хорошо");
+} else {
+    console.log("Удовлетворительно");
+}
+
+// Тернарный оператор:
+let status = score >= 60 ? "Сдал" : "Не сдал";
+console.log(status);</code></pre>`,
+            en: `<p>Control execution using <code>if / else</code> structures or compact ternary conditional expressions.</p>
+                <pre><code class="language-javascript">let score = 85;
+
+if (score >= 90) {
+    console.log("Passed with Honors");
+} else if (score >= 70) {
+    console.log("Passed");
+} else {
+    console.log("Failed");
+}
+
+// Ternary operator:
+let status = score >= 60 ? "Pass" : "Fail";
+console.log(status);</code></pre>`
+        },
+        task: {
+            uz: "Foydalanuvchining yoshiga qarab unga kinoga kirish ruxsati bor-yo'qligini aniqlovchi shartli kod yozing (18 yoshdan yuqori bo'lsa ruxsat berilsin).",
+            ru: "Напишите условие: если возраст больше или равен 18, выведите 'Доступ разрешен', иначе 'Доступ запрещен'.",
+            en: "Check if an age variable is greater than or equal to 18 to grant movie access permissions."
+        }
+    },
+    {
+        id: 5,
+        title: {
+            uz: "5. Funksiyalar (Functions & Arrow Functions)",
+            ru: "5. Функции и Стрелочные функции",
+            en: "5. Functions and Arrow Functions"
+        },
+        theory: {
+            uz: `<p>JavaScript-da oddiy funksiyalar va ixcham ko'rinishdagi <strong>Arrow Functions</strong> ishlatiladi.</p>
+                <pre><code class="language-javascript">// Oddiy funksiya
+function salomLash(ism) {
+    return \`Salom, \${ism}!\`;
+}
+
+// Arrow function (Strelochnaya)
+const kvadrat = (n) => n * n;
+
+console.log(salomLash("Jasur"));
+console.log(kvadrat(6)); // 36</code></pre>`,
+            ru: `<p>В JS поддерживаются обычные функции и стрелочные функции (Arrow Functions).</p>
+                <pre><code class="language-javascript">// Обычная функция
+function greet(name) {
+    return \`Привет, \${name}!\`;
+}
+
+// Стрелочная функция
+const square = (n) => n * n;
+
+console.log(greet("Алекс"));
+console.log(square(6)); // 36</code></pre>`,
+            en: `<p>Functions can be declared standardly or succinctly via modern arrow syntax.</p>
+                <pre><code class="language-javascript">// Regular Function
+function greet(name) {
+    return \`Hello, \${name}!\`;
+}
+
+// Arrow Function
+const square = (n) => n * n;
+
+console.log(greet("Alex"));
+console.log(square(6)); // 36</code></pre>`
+        },
+        task: {
+            uz: "Ikkita sonni qabul qilib, ularning kattasini qaytaruvchi Arrow Function tuzing.",
+            ru: "Создайте стрелочную функцию, которая принимает два числа и возвращает наибольшее из них.",
+            en: "Write an Arrow Function accepting two numbers and returning the greater value."
+        }
+    },
+    {
+        id: 6,
+        title: {
+            uz: "6. Massivlar (Arrays) va Metodlar",
+            ru: "6. Массивы (Arrays) и Их Методы",
+            en: "6. Arrays and Array Methods"
+        },
+        theory: {
+            uz: `<p>Massiv — elementlar ro'yxatini saqlash uchun ob'ekt. <code>push()</code>, <code>pop()</code>, <code>shift()</code>, <code>unshift()</code> kabi metodlarga ega.</p>
+                <pre><code class="language-javascript">let mevalar = ["Olma", "Banan", "Gilos"];
+
+mevalar.push("Shaftoli"); // Oxiriga qo'shish
+console.log(mevalar.length); // 4
+console.log(mevalar[0]); // Olma</code></pre>`,
+            ru: `<p>Массивы хранят упорядоченные коллекции элементов. Основные методы: <code>push()</code>, <code>pop()</code>, <code>shift()</code>.</p>
+                <pre><code class="language-javascript">let fruits = ["Яблоко", "Банан", "Вишня"];
+
+fruits.push("Персик"); // Добавление в конец
+console.log(fruits.length); // 4
+console.log(fruits[0]); // Яблоко</code></pre>`,
+            en: `<p>Arrays maintain indexed list collections equipped with built-in utility methods.</p>
+                <pre><code class="language-javascript">let fruits = ["Apple", "Banana", "Cherry"];
+
+fruits.push("Peach"); // Append item
+console.log(fruits.length); // 4
+console.log(fruits[0]); // Apple</code></pre>`
+        },
+        task: {
+            uz: "5 ta sevimli taomingiz nomidan iborat massiv yarating. Oxiriga yangi taom qo'shib, konsolga ro'yxat uzunligini chiqaring.",
+            ru: "Создайте массив из 5 любимых блюд, добавьте в конец еще одно и выведите длину массива.",
+            en: "Construct an array with 5 food items, append a new food using push(), and log the total length."
+        }
+    },
+    {
+        id: 7,
+        title: {
+            uz: "7. Obyektlar (Objects)",
+            ru: "7. Объекты (Objects)",
+            en: "7. Objects"
+        },
+        theory: {
+            uz: `<p>Obyekt — <code>kalit: qiymat</code> (key: value) ko'rinishida ma'lumotlarni saqlaydi.</p>
+                <pre><code class="language-javascript">const shaxs = {
+    ism: "Shukrullo",
+    yosh: 22,
+    kasb: "Frontend Dasturchi",
+    salomBer: function() {
+        console.log(\`Salom, mening ismim \${this.ism}\`);
+    }
+};
+
+console.log(shaxs.kasb);
+shaxs.salomBer();</code></pre>`,
+            ru: `<p>Объект хранит данные в виде пар <code>ключ: значение</code>.</p>
+                <pre><code class="language-javascript">const person = {
+    name: "Иван",
+    age: 22,
+    job: "Frontend Разработчик",
+    greet: function() {
+        console.log(\`Привет, меня зовут \${this.name}\`);
+    }
+};
+
+console.log(person.job);
+person.greet();</code></pre>`,
+            en: `<p>Objects store structured data keyed by standard string identifiers.</p>
+                <pre><code class="language-javascript">const person = {
+    name: "John",
+    age: 22,
+    job: "Frontend Developer",
+    greet: function() {
+        console.log(\`Hello, I am \${this.name}\`);
+    }
+};
+
+console.log(person.job);
+person.greet();</code></pre>`
+        },
+        task: {
+            uz: "'mashina' nomli obyekt yarating (brend, model, yil, rang xususiyatlari va yuritish() metodi bo'lsin).",
+            ru: "Создайте объект 'car' с полями brand, model, year и методом drive().",
+            en: "Define a 'car' object featuring brand, model, year properties, and a drive() method."
+        }
+    },
+    {
+        id: 8,
+        title: {
+            uz: "8. Yuqori Tartibli Massiv Metodlari (forEach, map, filter)",
+            ru: "8. Продвинутые Методы Массивов (forEach, map, filter)",
+            en: "8. Higher-Order Array Methods (forEach, map, filter)"
+        },
+        theory: {
+            uz: `<p>Modern JavaScript-da sikllar o'rniga zamonaviy massiv metodlari keng ishlatiladi:</p>
+                <ul>
+                    <li><code>map()</code> — har bir elementni o'zgartirib yangi massiv qaytaradi.</li>
+                    <li><code>filter()</code> — shartga mos elementlarni saralab oladi.</li>
+                    <li><code>forEach()</code> — har bir element bo'ylab aylanib chiqadi.</li>
+                </ul>
+                <pre><code class="language-javascript">const sonlar = [1, 2, 3, 4, 5, 6];
+
+const juftSonlar = sonlar.filter(num => num % 2 === 0);
+const ikkigaKopaytirilgan = sonlar.map(num => num * 2);
+
+console.log(juftSonlar); // [2, 4, 6]
+console.log(ikkigaKopaytirilgan); // [2, 4, 6, 8, 10, 12]</code></pre>`,
+            ru: `<p>В современном JS вместо обычных циклов часто используются методы массивов высокого порядка:</p>
+                <ul>
+                    <li><code>map()</code> — трансформирует каждый элемент и возвращает новый массив.</li>
+                    <li><code>filter()</code> — фильтрует элементы по условию.</li>
+                </ul>
+                <pre><code class="language-javascript">const numbers = [1, 2, 3, 4, 5, 6];
+
+const evenNumbers = numbers.filter(num => num % 2 === 0);
+const doubled = numbers.map(num => num * 2);
+
+console.log(evenNumbers); // [2, 4, 6]</code></pre>`,
+            en: `<p>Modern JS prioritizes functional array iteration utilizing expressions like map & filter.</p>
+                <ul>
+                    <li><code>map()</code> — returns a transformed new array.</li>
+                    <li><code>filter()</code> — returns elements matching a test condition.</li>
+                </ul>
+                <pre><code class="language-javascript">const numbers = [1, 2, 3, 4, 5, 6];
+
+const evenNumbers = numbers.filter(num => num % 2 === 0);
+const doubled = numbers.map(num => num * 2);
+
+console.log(evenNumbers); // [2, 4, 6]</code></pre>`
+        },
+        task: {
+            uz: "Sonlar massividan 10 dan katta bo'lgan elementlarni `filter()` orqali ajratib oling va konsolga chiqaring.",
+            ru: "Отфильтруйте массив чисел и выведите элементы, которые больше 10.",
+            en: "Filter an array of numbers to extract values strictly greater than 10 using filter()."
+        }
+    },
+    {
+        id: 9,
+        title: {
+            uz: "9. DOM (Document Object Model) bilan Ishlash",
+            ru: "9. Работа с DOM (Document Object Model)",
+            en: "9. DOM Manipulation"
+        },
+        theory: {
+            uz: `<p>DOM orqali JavaScript HTML elementlarini topishi, ularning matnini, CSS stillarini va attributeslarini o'zgartira oladi.</p>
+                <pre><code class="language-javascript">// Elementlarni tanlash
+const sarlavha = document.querySelector("#title");
+const tugma = document.querySelector(".btn");
+
+// Matn va CSS o'zgartirish
+sarlavha.textContent = "Yangi Sarlavha!";
+sarlavha.style.color = "cyan";</code></pre>`,
+            ru: `<p>DOM позволяет JS менять элементы HTML, их стили и содержимое прямо во время работы страницы.</p>
+                <pre><code class="language-javascript">// Выбор элементов
+const title = document.querySelector("#title");
+
+// Изменение текста и стилей
+title.textContent = "Новый заголовок!";
+title.style.color = "cyan";</code></pre>`,
+            en: `<p>The DOM allows JavaScript to dynamically query, structure, and alter page styles & HTML.</p>
+                <pre><code class="language-javascript">// Querying elements
+const title = document.querySelector("#title");
+
+// Modifying properties
+title.textContent = "New Heading!";
+title.style.color = "cyan";</code></pre>`
+        },
+        task: {
+            uz: "HTML-dagi tugmani `querySelector` orqali tanlab olib, uning orqa fon rangini ko'k rangga o'zgartiruvchi kod yozing.",
+            ru: "Выберите кнопку с помощью `querySelector` и измените цвет ее фона на синий.",
+            en: "Select a button element using querySelector and alter its background style to blue."
+        }
+    },
+    {
+        id: 10,
+        title: {
+            uz: "10. Hodisalar (Events va Event Listeners)",
+            ru: "10. События (Events и Event Listeners)",
+            en: "10. Handling Events"
+        },
+        theory: {
+            uz: `<p>Foydalanuvchi harakatlarini (bosish, klaviatura tugmasini bosish, sichqonchani surish) ushlash uchun <code>addEventListener</code> ishlatiladi.</p>
+                <pre><code class="language-javascript">const btn = document.querySelector("#myBtn");
+
+btn.addEventListener("click", () => {
+    alert("Tugma bosildi!");
+});</code></pre>`,
+            ru: `<p>Для отслеживания действий пользователя (клики, ввод с клавиатуры) используется <code>addEventListener</code>.</p>
+                <pre><code class="language-javascript">const btn = document.querySelector("#myBtn");
+
+btn.addEventListener("click", () => {
+    alert("Кнопка нажата!");
+});</code></pre>`,
+            en: `<p>Capture browser user interactions using event listener bindings attached to targets.</p>
+                <pre><code class="language-javascript">const btn = document.querySelector("#myBtn");
+
+btn.addEventListener("click", () => {
+    alert("Button Clicked!");
+});</code></pre>`
+        },
+        task: {
+            uz: "Tugma bosilganda sahifadagi matn rangini tasodifiy rangga o'zgartiradigan hodisa (click event) yozing.",
+            ru: "Напишите обработчик события клика, который меняет цвет текста при каждом нажатии на кнопку.",
+            en: "Attach a click event listener to a button that updates page text color dynamically."
+        }
+    },
+    {
+        id: 11,
+        title: {
+            uz: "11. Asinxron JS (Promises & Async/Await)",
+            ru: "11. Асинхронный JS (Promises & Async/Await)",
+            en: "11. Asynchronous JS (Promises & Async/Await)"
+        },
+        theory: {
+            uz: `<p>Serverdan ma'lumot olish kabi uzoq vaqt oladigan jarayonlar uchun asinxron JS (<code>async / await</code>) ishlatiladi.</p>
+                <pre><code class="language-javascript">async function malumotOlish() {
+    try {
+        let response = await fetch("https://jsonplaceholder.typicode.com/todos/1");
+        let data = await response.json();
+        console.log(data);
+    } catch (error) {
+        console.error("Xatolik ro'y berdi:", error);
+    }
+}
+
+malumotOlish();</code></pre>`,
+            ru: `<p>Для выполнения фоновых задач и сетевых запросов используется <code>async / await</code>.</p>
+                <pre><code class="language-javascript">async function fetchData() {
+    try {
+        let response = await fetch("https://jsonplaceholder.typicode.com/todos/1");
+        let data = await response.json();
+        console.log(data);
+    } catch (error) {
+        console.error("Ошибка:", error);
+    }
+}
+
+fetchData();</code></pre>`,
+            en: `<p>Asynchronous paradigms handle remote network requests without blocking execution threads.</p>
+                <pre><code class="language-javascript">async function fetchData() {
+    try {
+        let response = await fetch("https://jsonplaceholder.typicode.com/todos/1");
+        let data = await response.json();
+        console.log(data);
+    } catch (error) {
+        console.error("Error occurred:", error);
+    }
+}
+
+fetchData();</code></pre>`
+        },
+        task: {
+            uz: "`fetch()` yordamida ochiq API-dan ma'lumot olib, konsolga chiqaruvchi asinxron funksiya yozing.",
+            ru: "Напишите асинхронную функцию, которая выполняет сетевой запрос через `fetch()` и выводит результат.",
+            en: "Create an async function that fetches JSON data using fetch() and logs the payload."
+        }
+    },
+    {
+        id: 12,
+        title: {
+            uz: "12. LocalStorage bilan Ishlash",
+            ru: "12. Работа с LocalStorage",
+            en: "12. Working with LocalStorage"
+        },
+        theory: {
+            uz: `<p><code>localStorage</code> — brauzer xotirasida ma'lumotlarni sahifa yangilansa ham saqlab qolish imkonini beradi.</p>
+                <ul>
+                    <li><code>localStorage.setItem("key", "value")</code> — saqlash.</li>
+                    <li><code>localStorage.getItem("key")</code> — o'qib olish.</li>
+                </ul>
+                <pre><code class="language-javascript">// Saqlash (JSON formatida)
+const user = { name: "Dilroz", score: 100 };
+localStorage.setItem("user_data", JSON.stringify(user));
+
+// Qayta o'qib olish
+const savedUser = JSON.parse(localStorage.getItem("user_data"));
+console.log(savedUser.name); // "Dilroz"</code></pre>`,
+            ru: `<p><code>localStorage</code> позволяет хранить данные в браузере даже после перезагрузки страницы.</p>
+                <pre><code class="language-javascript">// Сохранение
+const user = { name: "Алекс", score: 100 };
+localStorage.setItem("user_data", JSON.stringify(user));
+
+// Чтение
+const savedUser = JSON.parse(localStorage.getItem("user_data"));
+console.log(savedUser.name); // "Алекс"</code></pre>`,
+            en: `<p><code>localStorage</code> provides simple key-value persistent client storage across browser sessions.</p>
+                <pre><code class="language-javascript">// Storing JSON data
+const user = { name: "Alex", score: 100 };
+localStorage.setItem("user_data", JSON.stringify(user));
+
+// Retrieving
+const savedUser = JSON.parse(localStorage.getItem("user_data"));
+console.log(savedUser.name); // "Alex"</code></pre>`
+        },
+        task: {
+            uz: "Foydalanuvchi tanlagan mavzu sozlamasini ('dark' yoki 'light') LocalStorage-ga saqlab oling va uni o'qib beruvchi kod yozing.",
+            ru: "Сохраните тему интерфейса ('dark' или 'light') в LocalStorage и прочитайте ее при загрузке.",
+            en: "Persist the theme setting ('dark' or 'light') into LocalStorage and write a function to retrieve it."
+        }
+    }
+];
+
+// UI matnlari uchun lug'at
+const uiTranslations = {
+    uz: {
+        sidebarTitle: "Darslar ro'yxati",
+        taskHeader: "⚡ Amaliy topshiriq",
+        btnComplete: "Tugatdim ✔",
+        btnCompleted: "Bajarildi ✅",
+        progressSuffix: "Bajarildi"
+    },
+    ru: {
+        sidebarTitle: "Список уроков",
+        taskHeader: "⚡ Практическое задание",
+        btnComplete: "Завершить ✔",
+        btnCompleted: "Выполнено ✅",
+        progressSuffix: "Завершено"
+    },
+    en: {
+        sidebarTitle: "Lesson List",
+        taskHeader: "⚡ Practical Task",
+        btnComplete: "Complete ✔",
+        btnCompleted: "Completed ✅",
+        progressSuffix: "Completed"
+    }
+};
+
+// Dastur holatlari (State)
+let currentLessonId = 1;
+let currentLang = 'uz';
+let completedLessons = JSON.parse(localStorage.getItem('js_completed_lessons')) || [];
+
+// DOM elementlar
+const lessonListEl = document.getElementById('lesson-list');
+const lessonTitleEl = document.getElementById('lesson-title');
+const lessonTheoryEl = document.getElementById('lesson-theory');
+const lessonTaskEl = document.getElementById('lesson-task');
+const btnCompleteEl = document.getElementById('btn-complete');
+const progressIndicatorEl = document.getElementById('progress-indicator');
+const progressTextEl = document.getElementById('progress-text');
+const langSelectEl = document.getElementById('lang-select');
+const themeToggleEl = document.getElementById('theme-toggle');
+const sidebarTitleEl = document.getElementById('sidebar-title');
+const taskHeaderTitleEl = document.getElementById('task-header-title');
+
+// UI-ni yangilash
+function updateUIStrings() {
+    const t = uiTranslations[currentLang];
+    sidebarTitleEl.textContent = t.sidebarTitle;
+    taskHeaderTitleEl.textContent = t.taskHeader;
+    updateProgressUI();
+}
+
+// Sidebar ro'yxatini chiqarish
+function renderSidebar() {
+    lessonListEl.innerHTML = '';
+    lessonsData.forEach((lesson) => {
+        const li = document.createElement('li');
+        li.className = `lesson-item ${lesson.id === currentLessonId ? 'active' : ''}`;
+        
+        const isDone = completedLessons.includes(lesson.id);
+        li.innerHTML = `
+            <span>${lesson.title[currentLang]}</span>
+            ${isDone ? '<span class="status-check">✓</span>' : ''}
+        `;
+        
+        li.addEventListener('click', () => {
+            currentLessonId = lesson.id;
+            renderSidebar();
+            renderLesson();
+        });
+        
+        lessonListEl.appendChild(li);
+    });
+}
+
+// Tanlangan darsni ko'rsatish
+function renderLesson() {
+    const lesson = lessonsData.find(l => l.id === currentLessonId);
+    if (!lesson) return;
+
+    lessonTitleEl.textContent = lesson.title[currentLang];
+    lessonTheoryEl.innerHTML = lesson.theory[currentLang];
+    lessonTaskEl.innerHTML = lesson.task[currentLang];
+
+    const isDone = completedLessons.includes(lesson.id);
+    const t = uiTranslations[currentLang];
+    btnCompleteEl.textContent = isDone ? t.btnCompleted : t.btnComplete;
+    btnCompleteEl.classList.toggle('completed', isDone);
+
+    // Koddagi sintaksis ranglarini yangilash
+    hljs.highlightAll();
+}
+
+// Progress satrini yangilash
+function updateProgressUI() {
+    const total = lessonsData.length;
+    const completedCount = completedLessons.length;
+    const percentage = Math.round((completedCount / total) * 100);
+
+    progressIndicatorEl.style.width = `${percentage}%`;
+    progressTextEl.textContent = `${completedCount} / ${total} ${uiTranslations[currentLang].progressSuffix}`;
+}
+
+// Topshiriqni bajarildi deb belgilash
+btnCompleteEl.addEventListener('click', () => {
+    if (!completedLessons.includes(currentLessonId)) {
+        completedLessons.push(currentLessonId);
+    } else {
+        completedLessons = completedLessons.filter(id => id !== currentLessonId);
+    }
+    
+    localStorage.setItem('js_completed_lessons', JSON.stringify(completedLessons));
+    
+    renderSidebar();
+    renderLesson();
+    updateProgressUI();
+});
+
+// Tilni o'zgartirish
+langSelectEl.addEventListener('change', (e) => {
+    currentLang = e.target.value;
+    updateUIStrings();
+    renderSidebar();
+    renderLesson();
+});
+
+// Tun / Kun rejimini o'zgartirish
+themeToggleEl.addEventListener('click', () => {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    html.setAttribute('data-theme', newTheme);
+    themeToggleEl.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+});
+
+// Ilovani ishga tushirish
+updateUIStrings();
+renderSidebar();
+renderLesson();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'quv Platformasi - Iqtisodiyot</title>
+    <link rel="stylesheet" href="text.css">
+</head>
+<body data-theme="dark">
+    <nav>
+    <div class="nav-links">
+        <a href="kurs.html">Boshqa kurslar</a>
+        <a href="#" class="active">Darslar</a>
+    </div>
+    
+    <div class="nav-actions">
+        <select id="langSelect" class="lang-dropdown">
+            <option value="uz">UZ</option>
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+        </select>
+        <button id="themeToggle" class="btn-outline toggle-btn">☀️</button>
+        <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+    </div>
+</nav>
+
+    <div class="course-container animate-fade-up">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 id="courseName">Ingliz tili Kursi</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%;"></div>
+                </div>
+                
+            </div>
+            <ul class="lesson-list" id="lessonList"></ul>
+        </aside>
+
+        <main class="content-area">
+            <div class="lesson-card">
+                <h1 id="lessonTitle">Mavzu yuklanmoqda...</h1>
+                <div class="glowing-line"></div>
+                
+                <div id="lessonContent" class="theory-section"></div>
+
+                <div class="task-window">
+                    <div class="task-header">
+                        <span>📝 Mustahkamlash uchun topshiriq</span>
+                    </div>
+                    <div id="lessonTask" class="task-body"></div>
+                    <div class="task-footer">
+                        <button class="btn-complete" onclick="markAsDone()">Mavzuni yakunlash</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="content-area">
+    <div class="lesson-card animate-fade-up">
+        <h2 id="lessonTitle">Python Kirish</h2>
+        <div class="glowing-line"></div>
+        <div id="lessonContent" class="theory-section">
+            </div>
+
+        <div class="code-editor-container">
+            <div class="task-header">
+                <span>Python Editor</span>
+                <button onclick="runPython()" class="btn-run">RUN CODE</button>
+            </div>
+            <textarea id="yourcode" cols="40" rows="10">print("Salom, Python!")</textarea>
+            
+            <div class="task-header"><span>Output / Konsol</span></div>
+            <pre id="output" class="terminal-output"></pre>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
+<script src="code.js"></script>
+<script>
+    const courseDataPart1 = [
+    {
+        uz: {
+            title: "01. Kirish va Birinchi Kod",
+            content: `<h3>Python nima?</h3>
+                      <p>Python - yuqori darajadagi, talqin qilinadigan dasturlash tili. Uning asosiy falsafasi - kodning o'qilishi oson bo'lishidir.</p>
+                      <pre><code>print("Salom, Dunyo!")</code></pre>
+                      <p>Ushbu buyruq ekranga ma'lumot chiqarish uchun ishlatiladi. Python-da nuqtali vergul (;) shart emas.</p>`,
+            task: "Ekraningizga 'Men Python dasturchisiman' degan yozuvni chiqaring.",
+            initialCode: "print(\"Men Python dasturchisiman\")"
+        }
+    },
+    {
+        uz: {
+            title: "02. O'zgaruvchilar va Ma'lumot Turlari",
+            content: `<h3>O'zgaruvchilar (Variables)</h3>
+                      <p>Python dinamik tiplashga ega til. O'zgaruvchi yaratish uchun unga qiymat berish kifoya:</p>
+                      <pre><code>x = 10          # Integer (Butun son)
+ism = "Dilroz"  # String (Matn)
+narx = 15.5     # Float (O'nlik son)
+active = True   # Boolean (Mantiqiy)</code></pre>
+                      <p>O'zgaruvchi turini <code>type()</code> funksiyasi orqali bilish mumkin.</p>`,
+            task: "Uchta o'zgaruvchi yarating (ism, yosh, shahar) va ularni print qiling.",
+            initialCode: "ism = 'Ali'\nyosh = 22\nshahar = 'Toshkent'\nprint(ism, yosh, shahar)"
+        }
+    },
+    {
+        uz: {
+            title: "03. Sonlar bilan ishlash (Math)",
+            content: `<h3>Arifmetik amallar</h3>
+                      <p>Python-da standart matematik amallar mavjud:</p>
+                      <pre><code>a = 15
+b = 4
+print(a + b)  # Qo'shish
+print(a / b)  # Bo'lish (Float)
+print(a // b) # Butunli bo'lish
+print(a % b)  # Qoldiq
+print(a ** b) # Darajaga ko'tarish</code></pre>`,
+            task: "15 ning 3-darajasini hisoblab ekranga chiqaring.",
+            initialCode: "print(15 ** 3)"
+        }
+    },
+    {
+        uz: {
+            title: "04. String Metodlari",
+            content: `<h3>Matnlar (Strings)</h3>
+                      <p>Stringlar bilan ishlash uchun juda ko'p tayyor metodlar bor:</p>
+                      <pre><code>txt = "python o'rganamiz"
+print(txt.upper())      # Katta harf
+print(txt.title())      # Sarlavha ko'rinishi
+print(txt.replace('p', 'P')) # Almashtirish
+print(len(txt))         # Uzunlik</code></pre>`,
+            task: "Berilgan matnni hamma harflarini katta qiling va uzunligini o'lchang.",
+            initialCode: "kurs = 'python backend'\nprint(kurs.upper())\nprint(len(kurs))"
+        }
+    },
+    {
+        uz: {
+            title: "05. List (Ro'yxatlar) - I",
+            content: `<h3>Listlar haqida</h3>
+                      <p>List - bir nechta qiymatni bitta o'zgaruvchida saqlash imkonini beradi. Ular tartiblangan va o'zgaruvchan bo'ladi.</p>
+                      <pre><code>mevalar = ["olma", "banan", "olcha"]
+print(mevalar[0])  # Birinchi element
+mevalar.append("uzum") # Oxiriga qo'shish
+mevalar[1] = "nok" # Qiymatni o'zgartirish</code></pre>`,
+            task: "Ro'yxat yarating va unga 'Python' elementini qo'shing.",
+            initialCode: "texno = ['JS', 'C++']\ntexno.append('Python')\nprint(texno)"
+        }
+    },
+    {
+        uz: {
+            title: "06. List Metodlari - II",
+            content: `<h3>List operatsiyalari</h3>
+                      <p>Ro'yxatlar bilan murakkabroq amallar:</p>
+                      <pre><code>sonlar = [5, 2, 9, 1, 10]
+sonlar.sort()     # Saralash
+sonlar.reverse()  # Teskari tartib
+sonlar.pop()      # Oxirgi elementni o'chirish
+sonlar.insert(1, 100) # Index bo'yicha qo'shish</code></pre>`,
+            task: "Sonlar ro'yxatini yarating, ularni o'sish tartibida saralang.",
+            initialCode: "n = [44, 12, 89, 1]\nn.sort()\nprint(n)"
+        }
+    },
+    {
+        uz: {
+            title: "07. Tuples va Sets",
+            content: `<h3>O'zgarmas va Takrorlanmas to'plamlar</h3>
+                      <p><b>Tuple:</b> Elementlarini o'zgartirib bo'lmaydi. ( ) ichida yoziladi.</p>
+                      <p><b>Set:</b> Elementlari takrorlanmaydi va tartibsiz bo'ladi. { } ichida yoziladi.</p>
+                      <pre><code>tup = (1, 2, 3)
+st = {1, 2, 2, 3} # Natija: {1, 2, 3}</code></pre>`,
+            task: "Set yarating va ichiga bir xil sonni ikki marta yozib ko'ring.",
+            initialCode: "my_set = {5, 5, 10, 20}\nprint(my_set)"
+        }
+    },
+    {
+        uz: {
+            title: "08. Lug'atlar (Dictionaries)",
+            content: `<h3>Key-Value (Kalit-Qiymat)</h3>
+                      <p>Lug'atlar JS dagi Object larga o'xshaydi:</p>
+                      <pre><code>user = {
+  "name": "Dilroz",
+  "age": 19,
+  "job": "Frontend"
+}
+print(user["name"])
+user["age"] = 20 # Yangilash</code></pre>`,
+            task: "Lug'at yarating va yangi kalit-qiymat qo'shing.",
+            initialCode: "car = {'brand': 'Tesla'}\ncar['year'] = 2024\nprint(car)"
+        }
+    },
+    {
+        uz: {
+            title: "09. If...Else (Shart operatorlari)",
+            content: `<h3>Mantiqiy tekshiruv</h3>
+                      <p>Python-da shartlar <code>if</code>, <code>elif</code>, <code>else</code> orqali tekshiriladi:</p>
+                      <pre><code>yosh = 18
+if yosh >= 18:
+    print("Sizga ruxsat!")
+elif yosh > 15:
+    print("Yaqinda ruxsat beriladi.")
+else:
+    print("Siz hali yoshsiz.")</code></pre>`,
+            task: "Son musbat yoki manfiy ekanini tekshiruvchi kod yozing.",
+            initialCode: "son = -5\nif son > 0:\n    print('Musbat')\nelse:\n    print('Manfiy')"
+        }
+    },
+    {
+        uz: {
+            title: "10. For Loop (Sikllar)",
+            content: `<h3>Takrorlanish operatori</h3>
+                      <p><code>for</code> sikli ro'yxatlar yoki diapazonlar bo'ylab aylanish uchun:</p>
+                      <pre><code>for i in range(5): # 0 dan 4 gacha
+    print(i)
+
+mevalar = ["olma", "behi", "anor"]
+for m in mevalar:
+    print(m)</code></pre>`,
+            task: "Range yordamida 1 dan 10 gacha bo'lgan sonlarni chiqaring.",
+            initialCode: "for x in range(1, 11):\n    print(x)"
+        }
+    }
+];
+</script>
+</body>
+</html>

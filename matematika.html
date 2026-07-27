@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oliy Matematika Platformasi</title>
+    <link rel="stylesheet" href="text.css">
+
+    <!-- MathJax Konfiguratsiyasi -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body data-theme="dark">
+
+    <nav>
+        <div class="nav-links">
+            <a href="kurs.html">Boshqa kurslar</a>
+            <a href="#" class="active">Darslar</a>
+        </div>
+        
+        <div class="nav-actions">
+            <select id="langSelect" class="lang-dropdown">
+                <option value="uz">UZ</option>
+                <option value="ru">RU</option>
+                <option value="en">EN</option>
+            </select>
+            <button id="themeToggle" class="btn-outline toggle-btn">☀️</button>
+            <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+        </div>
+    </nav>
+
+    <div class="course-container animate-fade-up">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 id="courseName">Oliy Matematika</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 0%;"></div>
+                </div>
+            </div>
+            <ul class="lesson-list" id="lessonList"></ul>
+        </aside>
+
+        <main class="content-area">
+            <div class="lesson-card">
+                <h1 id="lessonTitle">Mavzu yuklanmoqda...</h1>
+                <div class="glowing-line"></div>
+                
+                <div id="lessonContent" class="theory-section"></div>
+
+                <div class="task-window">
+                    <div class="task-header">
+                        <span>📝 Mustahkamlash uchun topshiriq</span>
+                    </div>
+                    <div id="lessonTask" class="task-body"></div>
+                    <div class="task-footer">
+                        <button class="btn-complete" onclick="markAsDone()">Mavzuni yakunlash</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+// --- 1. TEMANI O'ZGARTIRISH ---
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeToggle.innerText = isDark ? '🌙' : '☀️';
+});
+
+// --- 2. INTERFEYS TARJIMALARI ---
+const uiTranslations = {
+    uz: { 
+        home: "Bosh sahifa", 
+        complete: "Mavzuni yakunlash", 
+        task: "📝 Mustahkamlash uchun topshiriq", 
+        alert: "Barakalla! Kursni muvaffaqiyatli davom ettiryapsiz.",
+        courseTitle: "Oliy Matematika"
+    },
+    ru: { 
+        home: "Главная", 
+        complete: "Завершить тему", 
+        task: "📝 Задание для закрепления", 
+        alert: "Отлично! Вы успешно продолжаете курс.",
+        courseTitle: "Высшая Математика"
+    },
+    en: { 
+        home: "Home", 
+        complete: "Complete Topic", 
+        task: "📝 Reinforcement Task", 
+        alert: "Well done! You are successfully moving through the course.",
+        courseTitle: "Higher Mathematics"
+    }
+};
+
+// --- 3. DARS MA'LUMOTLARI ---
+// DIQQAT: JS stringlari ichidagi barcha TeX buyruqlari uchun qo'shaloq slesh (\\) ishlatilishi shart!
+const courseData = [
+    {
+        uz: {
+            title: "1-mavzu: Matrisalar va ular ustida amallar",
+            content: `<p><b>Matrisa</b> — $m$ ta satr va $n$ ta ustundan iborat to'g'ri burchakli sonlar jadvali. Universitet kursida matrisalar chiziqli tenglamalar sistemasi hamda chiziqli algebraning asosiy apparati hisoblanadi.</p>
+                      <p><b>Asosiy amallar:</b></p>
+                      <ul>
+                        <li><b>Qo'shish va ayirish:</b> Faqat bir xil o'lchamli matrisalar uchun bajariladi: $C = A \\pm B \\Rightarrow c_{ij} = a_{ij} \\pm b_{ij}$.</li>
+                        <li><b>Songa ko'paytirish:</b> Matrisaning har bir elementi berilgan $\\lambda$ soniga ko'paytiriladi: $B = \\lambda A \\Rightarrow b_{ij} = \\lambda a_{ij}$.</li>
+                        <li><b>Matrisalarni ko'paytirish:</b> $A_{m \\times k}$ va $B_{k \\times n}$ matrisalar ko'paytmasi $C_{m \\times n}$ bo'lib, uning elementlari:
+                            $$c_{ij} = \\sum_{r=1}^{k} a_{ir}b_{rj} = a_{i1}b_{1j} + a_{i2}b_{2j} + \\dots + a_{ik}b_{kj}$$
+                        </li>
+                      </ul>
+                      <p><b>Aventajli xossa:</b> Matrisalarni ko'paytirishda kommutativlik xossasi o'rinli emas ($A \\cdot B \\neq B \\cdot A$).</p>`,
+            task: "A = [[2, -1], [3, 0]] va B = [[1, 4], [2, 5]] matrisalar berilgan. 1) $2A - 3B$ ni hisoblang; 2) $A \\cdot B$ ko'paytmasini toping."
+        },
+        ru: {
+            title: "Тема 1: Матрицы и операции над ними",
+            content: `<p><b>Матрица</b> — прямоугольная таблица чисел из $m$ строк и $n$ столбцов. Выполняет ключевую роль в линейной алгебре.</p>
+                      <p><b>Основные операции:</b> Сложение ($c_{ij} = a_{ij} + b_{ij}$), умножение на число ($\lambda A$), а также произведение матриц $C = A \\cdot B$, где $c_{ij} = \\sum a_{ik}b_{kj}$.</p>`,
+            task: "Даны матрицы A = [[2, -1], [3, 0]] и B = [[1, 4], [2, 5]]. Найдите: 1) $2A - 3B$; 2) Произведение $A \\cdot B$."
+        },
+        en: {
+            title: "Topic 1: Matrices and Matrix Operations",
+            content: `<p>A <b>matrix</b> is a rectangular array of numbers arranged in $m$ rows and $n$ columns.</p>
+                      <p><b>Operations:</b> Addition/Subtraction, Scalar Multiplication, and Matrix Multiplication ($C = A \\cdot B$ with $c_{ij} = \\sum a_{ik}b_{kj}$). Note that $AB \\neq BA$.</p>`,
+            task: "Given A = [[2, -1], [3, 0]] and B = [[1, 4], [2, 5]]. Calculate: 1) $2A - 3B$; 2) The matrix product $A \\cdot B$."
+        }
+    },
+    {
+        uz: {
+            title: "2-mavzu: Determinantlar va Kramer qoidasi",
+            content: `<p><b>Determinant (aniqlovchi)</b> — faqat kvadrat matrisalarga mos keluvchi skalyar son. $2 \\times 2$ va $3 \\times 3$ matrisalar uchun hisoblash formulalari:</p>
+                      <p>$$|A|_{2 \\times 2} = \\begin{vmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}$$</p>
+                      <p><b>Kramer usuli:</b> $n$ ta noma'lumli $n$ ta chiziqli tenglamalar sistemasi $AX = B$ uchun yechim:</p>
+                      <p>$$x_i = \\frac{\\Delta_i}{\\Delta} \\quad (\\Delta \\neq 0)$$</p>
+                      <p>Bu yerda $\\Delta$ — sistemaning asosiy determinanti, $\\Delta_i$ esa $i$-ustun ozod hatsiz almashtirilgan determinant.</p>`,
+            task: "Tenglamalar sistemasini Kramer usuli bilan yeching: 1) $2x + 3y = 8$; 2) $4x - y = 2$. Asosiy determinant $\\Delta$ nechaga teng?"
+        },
+        ru: {
+            title: "Тема 2: Определители и правило Крамера",
+            content: `<p>Определитель — скалярная характеристика квадратной матрицы. Для системы $AX = B$ метод Крамера даёт $x_i = \\frac{\\Delta_i}{\\Delta}$ при $\\Delta \\neq 0$.</p>`,
+            task: "Решите систему методом Крамера: $2x + 3y = 8$, $4x - y = 2$. Чему равен главный определитель $\\Delta$?"
+        },
+        en: {
+            title: "Topic 2: Determinants and Cramer's Rule",
+            content: `<p>A determinant is a scalar value calculated for square matrices. Cramer's Rule yields $x_i = \\frac{\\Delta_i}{\\Delta}$ provided $\\Delta \\neq 0$.</p>`,
+            task: "Solve the system using Cramer's Rule: $2x + 3y = 8$, $4x - y = 2$. What is the value of the main determinant $\\Delta$?"
+        }
+    },
+    {
+        uz: {
+            title: "3-mavzu: Funksiya limiti va ajoyib limitlar",
+            content: `<p><b>Limit tushunchasi:</b> Agar $\\forall \\varepsilon > 0$ uchun $\\exists \\delta > 0$ topilsaki, $0 < |x - a| < \\delta$ bo'lganda $|f(x) - L| < \\varepsilon$ bajarilsa, u holda $\\lim_{x \\to a} f(x) = L$ bo'ladi.</p>
+                      <p><b>Ajoyib limitlar va muhim natijalar:</b></p>
+                      <ul>
+                        <li><b>Birinchi ajoyib limit:</b> $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1 \\Rightarrow \\lim_{x \\to 0} \\frac{\\tan x}{x} = 1, \\quad \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2}$</li>
+                        <li><b>Ikkinchi ajoyib limit:</b> $\\lim_{x \\to \\infty} \\left(1 + \\frac{1}{x}\\right)^x = e \\quad \\text{yoki} \\quad \\lim_{\\alpha \\to 0} (1 + \\alpha)^{1/\\alpha} = e$</li>
+                      </ul>`,
+            task: "Limitsiz va aniqsizliklarni ochish formulalaridan foydalanib hisoblang: 1) $\\lim_{x \\to 0} \\frac{\\sin(5x)}{3x}$; 2) $\\lim_{x \\to \\infty} \\left(1 + \\frac{2}{x}\\right)^{x}$."
+        },
+        ru: {
+            title: "Тема 3: Пределы и замечательные пределы",
+            content: `<p>Фундаментальные пределы: 1-й замечательный предел $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$ и 2-й замечательный предел $\\lim_{x \\to \\infty} (1 + 1/x)^x = e$.</p>`,
+            task: "Вычислите пределы: 1) $\\lim_{x \\to 0} \\frac{\\sin(5x)}{3x}$; 2) $\\lim_{x \\to \\infty} \\left(1 + \\frac{2}{x}\\right)^{x}$."
+        },
+        en: {
+            title: "Topic 3: Limits and Remarkable Limits",
+            content: `<p>Key fundamental limits include the First Remarkable Limit $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$ and the Second Remarkable Limit $\\lim_{x \\to \\infty} (1 + 1/x)^x = e$.</p>`,
+            task: "Calculate limits: 1) $\\lim_{x \\to 0} \\frac{\\sin(5x)}{3x}$; 2) $\\lim_{x \\to \\infty} \\left(1 + \\frac{2}{x}\\right)^{x}$."
+        }
+    },
+    {
+        uz: {
+            title: "4-mavzu: Hosila va uning ilovalari",
+            content: `<p><b>Hosila:</b> Funksiya orttirmasining argument orttirmasiga nisbatining argument orttirmasi nolga intilgandagi limiti:</p>
+                      <p>$$f'(x) = \\lim_{\\Delta x \\to 0} \\frac{f(x + \\Delta x) - f(x)}{\\Delta x}$$</p>
+                      <p><b>Asosiy qoidalar:</b></p>
+                      <ul>
+                        <li><b>Ko'paytma hosilasi:</b> $(uv)' = u'v + uv'$</li>
+                        <li><b>Bo'linma hosilasi:</b> \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}</li>
+                        <li><b>Murakkab funksiya hosilasi:</b> $(f(g(x)))' = f'(g(x)) \\cdot g'(x)$</li>
+                      </ul>`,
+            task: "1) $y = x^3 \\cdot \\sin(x)$ funksiyaning hosilasini toping. 2) $y = \\ln(x^2 + 1)$ funksiya uchun $y'$ ni aniqlang."
+        },
+        ru: {
+            title: "Тема 4: Производная и её приложения",
+            content: `<p>Производная характеризует скорость изменения функции. Правила дифференцирования: $(uv)' = u'v + uv'$, $(f(g(x)))' = f'(g(x)) \\cdot g'(x)$.</p>`,
+            task: "Найдите производные: 1) $y = x^3 \\cdot \\sin(x)$; 2) $y = \\ln(x^2 + 1)$."
+        },
+        en: {
+            title: "Topic 4: Derivatives and Applications",
+            content: `<p>The derivative represents the rate of change of a function. Key rules include Product Rule $(uv)' = u'v + uv'$ and Chain Rule $(f(g(x)))' = f'(g(x)) \\cdot g'(x)$.</p>`,
+            task: "Find derivatives for: 1) $y = x^3 \\cdot \\sin(x)$; 2) $y = \\ln(x^2 + 1)$."
+        }
+    },
+    {
+        uz: {
+            title: "5-mavzu: Aniqmas integral va usullari",
+            content: `<p><b>Aniqmas integral</b> — berilgan $f(x)$ funksiyaning barcha boshlang'ich funksiyalari to'plamidir: $\\int f(x)dx = F(x) + C$.</p>
+                      <p><b>Asosiy integrallash usullari:</b></p>
+                      <ul>
+                        <li><b>O'zgaruvchini almashtirish:</b> $\\int f(g(x))g'(x)dx = \\int f(u)du \\quad (u = g(x))$</li>
+                        <li><b>Bo'laklab integrallash:</b> $\\int u \\, dv = uv - \\int v \\, du$</li>
+                      </ul>`,
+            task: "1) O'zgaruvchini almashtirib $\\int (2x + 1)^5 dx$ integralni toping. 2) Bo'laklab integrallash orqali $\\int x \\cos x \\, dx$ ni yeching."
+        },
+        ru: {
+            title: "Тема 5: Неопределенный интеграл",
+            content: `<p>Совокупность всех первообразных функции $f(x)$. Методы: замена переменной и интегрирование по частям ($\\int u dv = uv - \\int v du$).</p>`,
+            task: "Вычислите интегралы: 1) $\\int (2x + 1)^5 dx$; 2) $\\int x \\cos x \\, dx$."
+        },
+        en: {
+            title: "Topic 5: Indefinite Integrals",
+            content: `<p>The family of all antiderivatives of a function $f(x)$. Common strategies: Substitution Method and Integration by Parts ($\\int u dv = uv - \\int v du$).</p>`,
+            task: "Evaluate the integrals: 1) $\\int (2x + 1)^5 dx$; 2) $\\int x \\cos x \\, dx$."
+        }
+    },
+    {
+        uz: {
+            title: "6-mavzu: Aniq integral va Nyuton-Leybnis formulasi",
+            content: `<p><b>Aniq integral</b> — egri chiziqli trapetsiyaning yuzasini ifodalaydi.</p>
+                      <p><b>Nyuton-Leybnis formulasi:</b></p>
+                      <p>$$\\int_{a}^{b} f(x) dx = F(b) - F(a) = \\left. F(x) \\right|_{a}^{b}$$</p>
+                      <p><b>Geometrik tatbiqi:</b> $y = f(x)$ va $y = g(x)$ egri chiziqlari orasidagi yuza: $S = \\int_{a}^{b} (f(x) - g(x)) dx$.</p>`,
+            task: "1) $\\int_{0}^{\\pi} \\sin x \\, dx$ aniq integralini hisoblang. 2) $y = x^2$ va $y = 2x$ chiziqlari bilan chegaralangan soha yuzasini toping."
+        },
+        ru: {
+            title: "Тема 6: Определенный интеграл",
+            content: `<p>Определенный интеграл равен разности значений первообразной на границах интегрирования: $\\int_a^b f(x)dx = F(b) - F(a)$.</p>`,
+            task: "1) Вычислите $\\int_{0}^{\\pi} \\sin x \\, dx$. 2) Найдите площадь фигуры, ограниченной $y = x^2$ и $y = 2x$."
+        },
+        en: {
+            title: "Topic 6: Definite Integrals",
+            content: `<p>The fundamental theorem of calculus connects differentiation with integration: $\\int_a^b f(x)dx = F(b) - F(a)$.</p>`,
+            task: "1) Calculate $\\int_{0}^{\\pi} \\sin x \\, dx$. 2) Find the area of the region bounded by $y = x^2$ and $y = 2x$."
+        }
+    },
+    {
+        uz: {
+            title: "7-mavzu: Ko'p o'zgaruvchili funksiyalar",
+            content: `<p>$z = f(x, y)$ ko'rinishidagi funksiya ikki o'zgaruvchili funksiya deyiladi.</p>
+                      <p><b>Xususiy hosilalar:</b> $\\frac{\\partial z}{\\partial x}$ hisoblanayotganda $y$ o'zgarmas, $\\frac{\\partial z}{\\partial y}$ hisoblanayotganda esa $x$ o'zgarmas deb qaraladi.</p>
+                      <p><b>To'liq differensial:</b> $dz = \\frac{\\partial z}{\\partial x}dx + \\frac{\\partial z}{\\partial y}dy$</p>
+                      <p><b>Gradient:</b> $\\text{grad } z = \\left(\\frac{\\partial z}{\\partial x}, \\frac{\\partial z}{\\partial y}\\right)$</p>`,
+            task: "$z = 3x^2 y^3 - 5x + 2y$ funksiya berilgan. 1) $\\frac{\\partial z}{\\partial x}$ va $\\frac{\\partial z}{\\partial y}$ xususiy hosilalarini toping; 2) $dz$ to'liq differensialini tuzing."
+        },
+        ru: {
+            title: "Тема 7: Функции нескольких переменных",
+            content: `<p>Функции вида $z = f(x, y)$. Частные производные берутся по одной переменной при фиксировании остальных. Полный дифференциал: $dz = \\frac{\\partial z}{\\partial x}dx + \\frac{\\partial z}{\\partial y}dy$.</p>`,
+            task: "Для $z = 3x^2 y^3 - 5x + 2y$ найдите частные производные по $x$ и $y$, а также полный дифференциал $dz$."
+        },
+        en: {
+            title: "Topic 7: Functions of Several Variables",
+            content: `<p>Functions $z = f(x, y)$ involve partial derivatives computed by holding other variables constant. Total differential: $dz = \\frac{\\partial z}{\\partial x}dx + \\frac{\\partial z}{\\partial y}dy$.</p>`,
+            task: "Given $z = 3x^2 y^3 - 5x + 2y$, find $\\frac{\\partial z}{\\partial x}$, $\\frac{\\partial z}{\\partial y}$, and write down $dz$."
+        }
+    },
+    {
+        uz: {
+            title: "8-mavzu: Differensial tenglamalar",
+            content: `<p><b>Oddiy differensial tenglama (ODT):</b> Noma'lum funksiya $y(x)$, uning argumenti $x$ va hosilalarini ($y', y'', \\dots$) bog'lovchi tenglama.</p>
+                      <p><b>O'zgaruvchilari ajraladigan tenglamalar:</b> $\\frac{dy}{dx} = f(x)g(y) \\Rightarrow \\frac{dy}{g(y)} = f(x)dx$ ko'rinishiga keltirilib integrallanadi.</p>
+                      <p><b>1-tartibli chiziqli tenglama:</b> $y' + P(x)y = Q(x)$</p>`,
+            task: "1) $\\frac{dy}{dx} = 3x^2 y$ o'zgaruvchilari ajraladigan tenglamaning umumiy yechimini toping. 2) $y' - \\frac{1}{x}y = x$ chiziqli tenglamani yeching."
+        },
+        ru: {
+            title: "Тема 8: Дифференциальные уравнения",
+            content: `<p>Уравнения, связывающие функцию $y(x)$, ее аргумент $x$ и производные. Уравнения с разделяющимися переменными: $\\frac{dy}{g(y)} = f(x)dx$.</p>`,
+            task: "Найдите общее решение: 1) $\\frac{dy}{dx} = 3x^2 y$; 2) $y' - \\frac{1}{x}y = x$."
+        },
+        en: {
+            title: "Topic 8: Differential Equations",
+            content: `<p>Differential equations involve $y(x)$, $x$, and derivatives $y'$. Separable equations take the form $\\frac{dy}{g(y)} = f(x)dx$.</p>`,
+            task: "Find general solutions for: 1) $\\frac{dy}{dx} = 3x^2 y$; 2) $y' - \\frac{1}{x}y = x$."
+        }
+    },
+    {
+        uz: {
+            title: "9-mavzu: Sonli va darajali qatorlar",
+            content: `<p><b>Sonli qator:</b> $\\sum_{n=1}^{\\infty} a_n = a_1 + a_2 + \\dots + a_n + \\dots$</p>
+                      <p><b>Yaqinlashish alomatlari:</b></p>
+                      <ul>
+                        <li><b>Dalamber alomati:</b> $\\lim_{n \\to \\infty} \\left| \\frac{a_{n+1}}{a_n} \\right| = L$. ($L < 1$ bo'lsa yaqinlashuvchi, $L > 1$ bo'lsa uzoqlashuvchi).</li>
+                        <li><b>Koshi alomati:</b> $\\lim_{n \\to \\infty} \\sqrt[n]{|a_n|} = L$.</li>
+                      </ul>
+                      <p><b>Darajali qator:</b> $\\sum_{n=0}^{\\infty} c_n (x - a)^n$</p>`,
+            task: "1) $\\sum_{n=1}^{\\infty} \\frac{n}{2^n}$ qatorni Dalamber alomati bilan yaqinlashishga tekshiring. 2) $\\sum_{n=1}^{\\infty} \\frac{1}{n^p}$ garmonik qator $p=2$ bo'lganda yaqinlashadimi?"
+        },
+        ru: {
+            title: "Тема 9: Числовые и степенные ряды",
+            content: `<p>Числовые ряды $\\sum a_n$. Признак Даламбера: $\\lim_{n \\to \\infty} |\\frac{a_{n+1}}{a_n}| = L$. Если $L < 1$, ряд сходится.</p>`,
+            task: "Исследуйте на сходимость: 1) $\\sum_{n=1}^{\\infty} \\frac{n}{2^n}$ по признаку Даламбера; 2) Ряд $\\sum_{n=1}^{\\infty} \\frac{1}{n^2}$."
+        },
+        en: {
+            title: "Topic 9: Series and Power Series",
+            content: `<p>Infinite series $\\sum a_n$. D'Alembert's Ratio Test: $\\lim_{n \\to \\infty} |\\frac{a_{n+1}}{a_n}| = L$. Converges if $L < 1$.</p>`,
+            task: "Test convergence for: 1) $\\sum_{n=1}^{\\infty} \\frac{n}{2^n}$ using Ratio Test; 2) $p$-series $\\sum_{n=1}^{\\infty} \\frac{1}{n^2}$."
+        }
+    },
+    {
+        uz: {
+            title: "10-mavzu: Kompleks sonlar nazariyasi",
+            content: `<p><b>Mavhum birlik:</b> $i^2 = -1$. Kompleks sonning algebraik shakli: $z = x + iy$.</p>
+                      <p><b>Trigonometrik shakli:</b> $z = r(\\cos \\varphi + i \\sin \\varphi)$, bu yerda $r = |z| = \\sqrt{x^2 + y^2}$, $\\varphi = \\arg z$.</p>
+                      <p><b>Muavr formulasi:</b></p>
+                      <p>$$z^n = r^n (\\cos(n\\varphi) + i \\sin(n\\varphi))$$</p>
+                      <p><b>Eyler formulasi:</b> $e^{i\\varphi} = \\cos \\varphi + i \\sin \\varphi \\Rightarrow z = r e^{i\\varphi}$</p>`,
+            task: "1) $z = 1 + i\\sqrt{3}$ sonini trigonometrik shaklga keltiring. 2) Muavr formulasi yordamida $(1 + i)^{8}$ qiymatini hisoblang."
+        },
+        ru: {
+            title: "Тема 10: Теория комплексных чисел",
+            content: `<p>Формы комплексного числа: алгебраическая ($z = x + iy$), тригонометрическая ($z = r(\\cos \\varphi + i \\sin \\varphi)$). Формула Муавра: $z^n = r^n (\\cos n\\varphi + i \\sin n\\varphi)$.</p>`,
+            task: "1) Запишите $z = 1 + i\\sqrt{3}$ в тригонометрической форме. 2) Вычислите $(1 + i)^{8}$ по формуле Муавра."
+        },
+        en: {
+            title: "Topic 10: Complex Numbers Theory",
+            content: `<p>Complex numbers forms: Algebraic ($z = x + iy$), Trigonometric ($z = r(\\cos \\varphi + i \\sin \\varphi)$). De Moivre's formula: $z^n = r^n (\\cos n\\varphi + i \\sin n\\varphi)$.</p>`,
+            task: "1) Convert $z = 1 + i\\sqrt{3}$ into trigonometric form. 2) Calculate $(1 + i)^{8}$ using De Moivre's theorem."
+        }
+    },
+    {
+        uz: {
+            title: "11-mavzu: Ehtimollar nazariyasi asoslari",
+            content: `<p><b>Klassik ta'rif:</b> $P(A) = \\frac{m}{n}$, bu yerda $m$ — $A$ hodisaga qulaylik yaratuvchi natijalar soni, $n$ — barcha teng imkoniyatli natijalar soni.</p>
+                      <p><b>Teoremalar:</b></p>
+                      <ul>
+                        <li><b>To'liq ehtimol formulasi:</b> $P(A) = \\sum_{i=1}^{k} P(H_i) P(A|H_i)$</li>
+                        <li><b>Bayes formulasi:</b> $P(H_i|A) = \\frac{P(H_i)P(A|H_i)}{P(A)}$</li>
+                        <li><b>Bernulli formulasi:</b> $P_n(k) = C_n^k p^k q^{n-k} \\quad (q = 1-p)$</li>
+                      </ul>`,
+            task: "1) O'yin soqoli (kubik) tashlanganda juft son tushish ehtimolini toping. 2) Tangani 5 marta tashlaganda roppa-rosa 3 marta gerb tushish ehtimoli (Bernulli formulasi) qancha?"
+        },
+        ru: {
+            title: "Тема 11: Основы теории вероятностей",
+            content: `<p>Классическая вероятность $P(A) = m/n$. Формула Бернулли: $P_n(k) = C_n^k p^k q^{n-k}$.</p>`,
+            task: "1) Какова вероятность выпадения четного числа на игральном кубике? 2) Найдите вероятность выпадения ровно 3 орлов при 5 бросках монеты."
+        },
+        en: {
+            title: "Topic 11: Foundations of Probability",
+            content: `<p>Classical probability $P(A) = m/n$. Bernoulli trial formula: $P_n(k) = C_n^k p^k q^{n-k}$.</p>`,
+            task: "1) Find the probability of rolling an even number on a 6-sided die. 2) Find the probability of getting exactly 3 heads in 5 coin flips."
+        }
+    },
+    {
+        uz: {
+            title: "12-mavzu: Matematik statistika",
+            content: `<p><b>Tanlanma va variatsion qator:</b> Bosh to'plamdan ajratib olingan elementlar ketma-ketligi.</p>
+                      <p><b>Asosiy ko'rsatkichlar:</b></p>
+                      <ul>
+                        <li><b>Tanlanma o'rta qiymat:</b> $\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{k} x_i n_i$</li>
+                        <li><b>Tanlanma dispersiya:</b> $D_b = \\frac{1}{n} \\sum_{i=1}^{k} (x_i - \\bar{x})^2 n_i$</li>
+                        <li><b>O'rtacha kvadratik chetlanish:</b> $\\sigma = \\sqrt{D_b}$</li>
+                      </ul>`,
+            task: "Berilgan variatsion qator uchun: $x_i = [2, 5, 8]$, chastotalar $n_i = [1, 3, 1]$. 1) Tanlanma o'rta qiymat $\\bar{x}$ ni hisoblang; 2) $D_b$ dispersiyani toping."
+        },
+        ru: {
+            title: "Тема 12: Математическая статистика",
+            content: `<p>Выборка, вариационный ряд. Выборочное среднее $\\bar{x} = \\frac{1}{n}\\sum x_i n_i$ и выборочная дисперсия $D_b = \\frac{1}{n}\\sum (x_i - \\bar{x})^2 n_i$.</p>`,
+            task: "Для ряда $x_i = [2, 5, 8]$ с частотами $n_i = [1, 3, 1]$ найдите: 1) Выборочное среднее $\\bar{x}$; 2) Дисперсию $D_b$."
+        },
+        en: {
+            title: "Topic 12: Mathematical Statistics",
+            content: `<p>Statistical sample and frequency distribution. Sample mean $\\bar{x} = \\frac{1}{n}\\sum x_i n_i$ and sample variance $D_b = \\frac{1}{n}\\sum (x_i - \\bar{x})^2 n_i$.</p>`,
+            task: "Given $x_i = [2, 5, 8]$ with frequencies $n_i = [1, 3, 1]$. Calculate: 1) Sample mean $\\bar{x}$; 2) Variance $D_b$."
+        }
+    }
+];
+
+// --- 4. LOGIKA VA DOM ELEMENTLAR ---
+let currentLang = 'uz';
+let currentLessonIndex = 0;
+
+const langSelect = document.getElementById('langSelect');
+if (langSelect) {
+    langSelect.addEventListener('change', (e) => {
+        currentLang = e.target.value;
+        updateUI();
+        selectLesson(currentLessonIndex);
+    });
+}
+
+function updateUI() {
+    const t = uiTranslations[currentLang];
+    
+    const elements = {
+        'courseName': t.courseTitle,
+        '.btn-primary': t.home,
+        '.btn-complete': t.complete,
+        '.task-header span': t.task
+    };
+
+    for (let key in elements) {
+        let el = key.startsWith('.') ? document.querySelector(key) : document.getElementById(key);
+        if (el) el.innerText = elements[key];
+    }
+}
+
+function selectLesson(index) {
+    currentLessonIndex = index;
+    const lesson = courseData[index][currentLang];
+    
+    document.getElementById("lessonTitle").innerText = lesson.title;
+    document.getElementById("lessonContent").innerHTML = lesson.content;
+    document.getElementById("lessonTask").innerHTML = lesson.task; // innerText o'rniga innerHTML ishlatildi
+    
+    // MathJax qayta render qilish - xavfsiz chaqiruv
+    if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        MathJax.typesetPromise([
+            document.getElementById("lessonContent"), 
+            document.getElementById("lessonTask")
+        ]).catch((err) => console.error("MathJax Render Error: ", err));
+    }
+    
+    renderLessons();
+}
+
+function renderLessons() {
+    const list = document.getElementById("lessonList");
+    if (!list) return;
+    list.innerHTML = ""; 
+    
+    courseData.forEach((lesson, index) => {
+        const li = document.createElement("li");
+        li.className = `lesson-item ${index === currentLessonIndex ? 'active' : ''}`;
+        
+        const fullTitle = lesson[currentLang].title;
+        const shortTitle = fullTitle.includes(":") ? fullTitle.split(":")[1].trim() : fullTitle;
+        
+        li.innerHTML = `<strong>${index + 1}.</strong> ${shortTitle}`;
+        li.onclick = () => selectLesson(index);
+        list.appendChild(li);
+    });
+
+    // Progress bar hissasi
+    const progress = ((currentLessonIndex + 1) / courseData.length) * 100;
+    const progressBar = document.querySelector(".progress");
+    if (progressBar) progressBar.style.width = progress + "%";
+}
+
+function markAsDone() {
+    alert(uiTranslations[currentLang].alert);
+    if(currentLessonIndex < courseData.length - 1) {
+        selectLesson(currentLessonIndex + 1);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateUI();
+    selectLesson(0);
+});
+</script>
+</body>
+</html>

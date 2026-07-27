@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Dasturlash Kursi</title>
+    <link rel="stylesheet" href="kursici.css">
+</head>
+<body data-theme="dark">
+    <nav>
+        <div class="nav-links">
+            <a href="#">Asosiy sahifa</a>
+            <a href="#" class="active">Kursni o'qish</a>
+        </div>
+        <div class="nav-actions" style="display: flex; align-items: center;">
+            <button id="themeToggle" class="btn-outline toggle-btn">☀️</button>
+            <button class="btn-primary">Profilga qaytish</button>
+        </div>
+    </nav>
+
+    <div class="course-container animate-fade-up">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>JS Dasturlash</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 30%;"></div>
+                </div>
+                <p>3 / 10 dars yakunlandi</p>
+            </div>
+            <ul class="lesson-list" id="lessonList"></ul>
+        </aside>
+
+        <main class="content-area">
+
+            <div class="lesson-theory">
+                <h1 id="lessonTitle">Dars yuklanmoqda...</h1>
+                <div class="glowing-line-small"></div>
+                <div id="lessonDesc" class="description">Iltimos, kuting...</div>
+            </div>
+
+            <!-- ✅ YAGONA TO'G'RI IDE BLOK -->
+            <div class="ide-container">
+                <div class="ide-header">
+                    <div class="file-tabs">
+                        <span class="active-tab" id="fileName">script.js</span>
+                    </div>
+                    <button class="btn-run" onclick="runCode()">
+                        <span>▶</span> Run Code
+                    </button>
+                </div>
+
+                <!-- Faqat bitta textarea, to'g'ri ID bilan -->
+                <textarea id="codeEditor" spellcheck="false" placeholder="// Kodni shu yerga yozing..."></textarea>
+
+                <!-- Natija qismi — ichida, IDE ning pastki qismida -->
+                <div class="ide-output">
+                    <div class="output-header">
+                        <span class="terminal-icon">$_</span>
+                        <span>Dastur Natijasi (Terminal)</span>
+                        <button class="btn-clear" onclick="clearConsole()">Tozalash</button>
+                    </div>
+                    <!-- Faqat bitta consoleOutput, to'g'ri ID bilan -->
+                    <pre id="consoleOutput">Natijani ko'rish uchun 'Run Code' tugmasini bosing...</pre>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="kursici.js"></script>
+</body>
+</html>

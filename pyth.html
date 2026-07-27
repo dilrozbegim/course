@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Full Course | Interactive Platform</title>
+    <link rel="stylesheet" href="text.css">
+    <!-- Highlight.js for Python syntax -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="kurs.html#kurslar jadvali">Boshqa kurslar</a>
+            <a href="#" class="active">Darslar</a>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active" id="nav-logo">Python Course</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <select id="lang-select" class="lang-dropdown">
+                <option value="uz">O'zbekcha</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+            <button class="btn-outline" id="theme-toggle" title="Toggle Theme">🌙</button>
+            <a href="bolim.html#session-modal" class="btn-primary">Bosh sahifa</a>
+        </div>
+    </nav>
+
+    <div class="course-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3 id="sidebar-title">Darslar ro'yxati</h3>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-indicator" style="width: 0%;"></div>
+                </div>
+                <small id="progress-text">0 / 12 Bajarildi</small>
+            </div>
+            <ul class="lesson-list" id="lesson-list">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </ul>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+            <div class="lesson-card animate-fade-up">
+                <h2 id="lesson-title">Dars Yuklanmoqda...</h2>
+                <div class="glowing-line"></div>
+                
+                <div class="theory-section" id="lesson-theory">
+                    <!-- Dars matni shu yerga chiqadi -->
+                </div>
+
+                <div class="task-window">
+                    <div class="task-header" id="task-header-title">⚡ Amaliy topshiriq</div>
+                    <div class="task-body" id="lesson-task">
+                        <!-- Topshiriq chiqadi -->
+                    </div>
+                    <div class="task-footer">
+                        <button class="btn-complete" id="btn-complete">Tugatdim ✔</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+
+// Kengaytirilgan va to'liq Python darslar bazasi
+const lessonsData = [
+    {
+        id: 1,
+        title: {
+            uz: "1. Python-ga kirish, Sintaksis va print()",
+            ru: "1. Введение в Python, Синтаксис и print()",
+            en: "1. Introduction to Python, Syntax & print()"
+        },
+        theory: {
+            uz: `<p><strong>Python</strong> — bu o'qilishi oson, sodda va juda kuchli dasturlash tili. U interpretatsiya qilinadigan til bo'lib, kodingiz ketma-ket bajariladi.</p>
+                <p>Python-da boshqa tillardan farqli ravishda qavslar (<code>{}</code>) o'rniga bo'sh joylar (<strong>Indentation / Tab</strong>) orqali bloklar ajratiladi.</p>
+                <h3>Asosiy parametrlari:</h3>
+                <ul>
+                    <li><code>print()</code> — konsolga ma'lumot chiqaruvchi asosiy funksiya.</li>
+                    <li><code>sep="..."</code> — chop etilayotgan qiymatlar orasiga ajratuvchi belgi qo'yadi.</li>
+                    <li><code>end="..."</code> — chiziq oxiridagi belgini tayinlaydi (default: <code>\\n</code> yangi qator).</li>
+                    <li><code>#</code> — bir qatorli izohlar uchun ishlatiladi.</li>
+                </ul>
+                <h3>Chuqurlashtirilgan Kod misollari:</h3>
+                <pre><code class="language-python"># Oddiy chiqarish
+print("Salom, Dunyo!")
+
+# Parametrlardan foydalanish
+print("Toshkent", "Samarqand", "Buxoro", sep=" ---> ")
+print("Mening yoshim:", end=" ")
+print(20)
+
+# Ko'p qatorli matnlar chiqarish
+print("""
+1. HTML/CSS
+2. JavaScript
+3. Python
+""")</code></pre>`,
+            ru: `<p><strong>Python</strong> — высокоуровневый язык с чистым и понятным синтаксисом.</p>
+                <h3>Основные параметры print():</h3>
+                <ul>
+                    <li><code>sep="..."</code> — разделитель между аргументами.</li>
+                    <li><code>end="..."</code> — символ в конце вывода.</li>
+                </ul>
+                <pre><code class="language-python">print("Привет", "Мир", sep=", ", end="!\n")
+print("Python Version:", 3.12)</code></pre>`,
+            en: `<p><strong>Python</strong> is a powerful, high-level readable programming language.</p>
+                <pre><code class="language-python">print("Hello", "World", sep=" | ")
+print("Loading...", end="")
+print("Done!")</code></pre>`
+        },
+        task: {
+            uz: "1. 'Python', 'JavaScript', 'C++' so'zlarini bitta print() funksiyasida sep=' | ' bilan chiqaring.<br>2. Keyingi qatorda end='' parametridan foydalanib bitta satrda 'Tugadi!' matnini chiqaring.",
+            ru: "1. Выведите названия языков через sep=' | '.\n2. Используйте end='' для вывода текста в одну строку.",
+            en: "1. Print 3 language names separated by ' | '.\n2. Use end='' parameter to combine output lines."
+        }
+    },
+    {
+        id: 2,
+        title: {
+            uz: "2. O'zgaruvchilar va Ma'lumot turlari (Data Types)",
+            ru: "2. Переменные и Типы данных",
+            en: "2. Variables & Data Types"
+        },
+        theory: {
+            uz: `<p>Python — <strong>dinamik tiplanuvchi</strong> dasturlash tilidir. O'zgaruvchi turini oldindan ko'rsatish shart emas.</p>
+                <h3>Asosiy Ma'lumot Turlari:</h3>
+                <ul>
+                    <li><code>int</code> — Butun sonlar: <code>-5, 0, 42</code></li>
+                    <li><code>float</code> — O'nlik kasrlar: <code>3.14, -0.001</code></li>
+                    <li><code>str</code> — Matn (String): <code>"Salom", 'Python'</code></li>
+                    <li><code>bool</code> — Mantiqiy qiymat: <code>True</code> yoki <code>False</code></li>
+                    <li><code>NoneType</code> — Qiymat yo'qligini bildiradi: <code>None</code></li>
+                </ul>
+                <h3>Konvertatsiya va Type Casting:</h3>
+                <p>Bir turdan boshqasiga o'tkazish uchun <code>int()</code>, <code>str()</code>, <code>float()</code> funksiyalari ishlatiladi.</p>
+                <pre><code class="language-python">x = 10         # int
+y = 3.14       # float
+ism = "Dilroz" # str
+is_active = True # bool
+
+# Ma'lumot turini tekshirish
+print(type(x))        # <class 'int'>
+print(type(is_active)) # <class 'bool'>
+
+# Turlarni o'zgartirish (Casting)
+yosh_str = "20"
+yosh_num = int(yosh_str) # Str -> Int ga o'tdi
+print(yosh_num + 5)      # Output: 25</code></pre>`,
+            ru: `<p>Python имеет динамическую типизацию. Основные типы: int, float, str, bool, None.</p>
+                <pre><code class="language-python">age = int("20")
+height = float("1.75")
+print(type(age), type(height))</code></pre>`,
+            en: `<p>Python is dynamically typed. Data types include int, float, str, bool, None.</p>
+                <pre><code class="language-python">val = "100"
+num = int(val)
+print(type(num))</code></pre>`
+        },
+        task: {
+            uz: "String ko'rinishidagi '150' va '2.5' qiymatlarini int va float ga o'tkazib ularni ko'paytiring va natijaning turini type() orqali tekshiring.",
+            ru: "Преобразуйте '150' и '2.5' в int и float, перемножьте и выведите их тип.",
+            en: "Convert '150' and '2.5' strings to numbers, multiply them and output the resulting type."
+        }
+    },
+    {
+        id: 3,
+        title: {
+            uz: "3. Matematik Operatorlar va String Metodlari",
+            ru: "3. Операторы, Методы строк и f-строки",
+            en: "3. Operators, String Methods & f-strings"
+        },
+        theory: {
+            uz: `<p>Aritmetik amallar va matnlar bilan ishlash Python-da juda qulay va moslashuvchan.</p>
+                <h3>Matematik Operatorlar:</h3>
+                <ul>
+                    <li><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> (standart bo'lish)</li>
+                    <li><code>//</code> — Qoldiqsiz bo'lish (butun qismini oladi)</li>
+                    <li><code>%</code> — Bo'linmaning qoldig'ini olish</li>
+                    <li><code>**</code> — Darajaga ko'tarish (masalan: <code>2 ** 3 = 8</code>)</li>
+                </ul>
+                <h3>String Metodlari va f-string:</h3>
+                <pre><code class="language-python">matn = "  python dasturlash tili  "
+
+print(matn.upper())      # Barchasini katta harf qiladi
+print(matn.strip())      # Chetdagi bo'sh joylarni tozalaydi
+print(matn.replace("python", "JavaScript")) # Matnni almashtiradi
+
+# f-string formatting
+ism = "Dilroz"
+yosh = 20
+bal = 95.5432
+
+print(f"Talaba: {ism.upper()}, Yoshi: {yosh}, Boli: {bal:.1f}")</code></pre>`,
+            ru: `<p>Использование f-строк и методов строк (upper, strip, replace).</p>
+                <pre><code class="language-python">name = "alex"
+print(f"User: {name.capitalize()}")</code></pre>`,
+            en: `<p>Working with math operators and string methods with f-strings.</p>
+                <pre><code class="language-python">a, b = 10, 3
+print(f"Power: {a**b}, Division: {a//b}")</code></pre>`
+        },
+        task: {
+            uz: "f-string yordamida: matn = ' python ' bo'lgan o'zgaruvchidagi bo'sh joylarni tozalab (strip), katta harfga o'tkazib (upper) va uning uzunligini len() orqali f-string ichida ko'rsating.",
+            ru: "Используйте strip() и upper() внутри f-строки для форматирования переменной.",
+            en: "Use strip() and upper() inside an f-string expression."
+        }
+    },
+    {
+        id: 4,
+        title: {
+            uz: "4. Shart Operatorlari va Mantiqiy Operatorlar",
+            ru: "4. Условные операторы и Логика",
+            en: "4. Conditionals & Logical Operators"
+        },
+        theory: {
+            uz: `<p>Mantiqiy shartlar orqali dasturning ishlash yo'nalishini boshqarish.</p>
+                <h3>Mantiqiy Operatorlar:</h3>
+                <ul>
+                    <li><code>and</code> — Barcha shartlar True bo'lsa darhol True qaytaradi.</li>
+                    <li><code>or</code> — Kamida bitta shart True bo'lsa True qaytaradi.</li>
+                    <li><code>not</code> — Mantiqiy inkor (True ni False ga aylantiradi).</li>
+                </ul>
+                <h3>Ternary Operator (Bir qatorli if):</h3>
+                <pre><code class="language-python">yosh = 18
+holat = "Kattalar" if yosh >= 18 else "O'smirlar"
+print(holat)
+
+# Murakkab Shartlar
+ball = 85
+qatnashgan = True
+
+if ball >= 80 and qatnashgan:
+    print("Sertifikat va Stipendiya berildi!")
+elif ball >= 60 or qatnashgan:
+    print("Faqat Sertifikat berildi.")
+else:
+    print("Yiqildi.")</code></pre>`,
+            ru: `<p>Управление логикой с помощью and, or, not и тернарных операторов.</p>
+                <pre><code class="language-python">status = "Adult" if age >= 18 else "Minor"</code></pre>`,
+            en: `<p>Control flow with logical operators (and, or, not) & ternary operator.</p>
+                <pre><code class="language-python">res = "Pass" if score >= 60 else "Fail"</code></pre>`
+        },
+        task: {
+            uz: "Foydalanuvchi yoshi va paroli to'g'riligini (yosh >= 18 and parol == '1234') sharti orqali tekshirib, Ternary operator yordamida 'Ruxsat berildi' yoki 'Ruxsat yo'q' matnini qaytaring.",
+            ru: "Проверьте возраст и пароль с помощью тернарного оператора.",
+            en: "Check age and password using ternary operator logic."
+        }
+    },
+    {
+        id: 5,
+        title: {
+            uz: "5. Ro'yxatlar (Lists) va Slicing (Kesimlar)",
+            ru: "5. Списки (Lists) и Слайсы (Slicing)",
+            en: "5. Lists & Slicing"
+        },
+        theory: {
+            uz: `<p><strong>List</strong> — ko'plab qiymatlarni bitta o'zgaruvchida tartiblangan holda saqlash uchun ishlatiladi.</p>
+                <h3>Asosiy Metodlar:</h3>
+                <ul>
+                    <li><code>append(val)</code> — Oxiriga yangi element qo'shish</li>
+                    <li><code>insert(idx, val)</code> — Ko'rsatilgan indeksga element joylash</li>
+                    <li><code>pop(idx)</code> — Indeks bo'yicha sug'urib olish va o'chirish</li>
+                    <li><code>sort()</code> / <code>reverse()</code> — Tartiblash hamda teskari o'girish</li>
+                </ul>
+                <h3>Slicing Sintaksisi: <code>[start:stop:step]</code></h3>
+                <pre><code class="language-python">sonlar = [10, 20, 30, 40, 50, 60, 70]
+
+print(sonlar[0])      # 10 (Birinchi element)
+print(sonlar[-1])     # 70 (Oxirgi element)
+print(sonlar[:3])     # [10, 20, 30] (Dastlabki 3 ta)
+print(sonlar[2:5])    # [30, 40, 50] (2-indeksdan 5-gacha)
+print(sonlar[::-1])   # Teskari tartibda o'girish!
+
+# Metodlar bilan ishlash
+sonlar.append(80)
+o_chirilgan = sonlar.pop(0) # 10 o'chirildi
+print("O'chirilgan:", o_chirilgan)</code></pre>`,
+            ru: `<p>Списки и их срез [start:stop:step].</p>
+                <pre><code class="language-python">nums = [1, 2, 3, 4, 5]
+print(nums[::-1]) # Реверс списка</code></pre>`,
+            en: `<p>List structure and advanced slicing syntax [start:stop:step].</p>
+                <pre><code class="language-python">arr = [10, 20, 30, 40]
+print(arr[1:3])</code></pre>`
+        },
+        task: {
+            uz: "10 dan 100 gacha bo'lgan sonlar ro'yxatini tuzing (10, 20... 100). Slicing orqali faqat markazdagi [40, 50, 60] elementlarni va teskari ro'yxatni alohida chiqaring.",
+            ru: "Сделайте срез списка, выведя центральные элементы и реверс.",
+            en: "Extract central slice and reversed list using slicing operators."
+        }
+    },
+    {
+        id: 6,
+        title: {
+            uz: "6. Sikllar (for va while) hamda break/continue",
+            ru: "6. Циклы (for и while) и break/continue",
+            en: "6. Loops (for & while) with break/continue"
+        },
+        theory: {
+            uz: `<p>Sikllar ma'lum bir kod blokini ko'p marotaba qayta bajarish uchun xizmat qiladi.</p>
+                <h3>Asosiy Boshqaruv Buyruqlari:</h3>
+                <ul>
+                    <li><code>break</code> — Siklni muddatidan oldin to'liq to'xtatadi.</li>
+                    <li><code>continue</code> — Joriy qadamni o'tkazib yuborib, keyingisiga o'tadi.</li>
+                    <li><code>range(start, stop, step)</code> — Ketma-ket sonlar ketma-ketligini hosil qiladi.</li>
+                </ul>
+                <pre><code class="language-python"># For sikli va range()
+for i in range(1, 10, 2):
+    print(f"Taqson: {i}")
+
+# While va break/continue
+sanoq = 0
+while sanoq < 10:
+    sanoq += 1
+    if sanoq == 3:
+        continue # 3 ni o'tkazib yuboradi
+    if sanoq == 7:
+        break    # Sikl to'xtaydi
+    print(f"Sanoq: {sanoq}")</code></pre>`,
+            ru: `<p>Циклы for и while с операторами break и continue.</p>
+                <pre><code class="language-python">for i in range(1, 5):
+    if i == 3: continue
+    print(i)</code></pre>`,
+            en: `<p>Looping using for and while along with break and continue statements.</p>
+                <pre><code class="language-python">for i in range(5):
+    print(i)</code></pre>`
+        },
+        task: {
+            uz: "1 dan 30 gacha bo'lgan sonlar ichidan faqat 3 ga bo'linadiganlarini continue yordamida ekranga chiqaring va son 21 ga teng bo'lganda break bilan siklni to'xtating.",
+            ru: "Выведите числа кратные 3 до 21 с помощью continue и break.",
+            en: "Print numbers divisible by 3 up to 21 using continue and break."
+        }
+    },
+    {
+        id: 7,
+        title: {
+            uz: "7. Lug'atlar (Dictionaries) va To'plamlar (Sets)",
+            ru: "7. Словари (Dictionaries) и Множества (Sets)",
+            en: "7. Dictionaries & Sets"
+        },
+        theory: {
+            uz: `<p><strong>Dictionary</strong> — <code>{kalit: qiymat}</code> ko'rinishida saqlanadigan ma'lumotlar strukturasi.</p>
+                <p><strong>Set</strong> — unikal (takrorlanmas) elementlardan tashkil topgan to'plam.</p>
+                <pre><code class="language-python"># Lug'atlar bilan ishlash
+talaba = {
+    "ism": "Dilroz",
+    "yosh": 20,
+    "yo'nalish": "Computer Engineering"
+}
+
+print(talaba.get("ism")) # Safely get value
+talaba["kurs"] = 3       # Yangi kalit qo'shish
+
+for kalit, qiymat in talaba.items():
+    print(f"{kalit}: {qiymat}")
+
+# Set (Takrorlanishsiz to'plam)
+noyob_sonlar = {1, 2, 2, 3, 4, 4, 5}
+print(noyob_sonlar) # {1, 2, 3, 4, 5}</code></pre>`,
+            ru: `<p>Словари (key-value) и Уникальные множества (Sets).</p>
+                <pre><code class="language-python">data = {"a": 1, "b": 2}
+print(data.keys(), data.values())</code></pre>`,
+            en: `<p>Dictionary storage (key-value) and unique Sets concept.</p>
+                <pre><code class="language-python">user = {"name": "Alex", "age": 20}
+print(user.get("name"))</code></pre>`
+        },
+        task: {
+            uz: "Takrorlanuvchi sonlar bor [1, 2, 2, 3, 4, 4, 5, 5, 6] ro'yxatini set() orqali unikal ko'rinishga keltiring va natijani lug'at ichidagi 'unikal_sonlar' kalitiga qiymat qilib biriktiring.",
+            ru: "Уберите дубликаты из списка с помощью set() и сохраните в словарь.",
+            en: "Remove duplicates using set() and attach it inside a dictionary."
+        }
+    },
+    {
+        id: 8,
+        title: {
+            uz: "8. Funksiyalar (def), *args, **kwargs va Lambda",
+            ru: "8. Функции (def), *args, **kwargs и Lambda",
+            en: "8. Functions (def), *args, **kwargs & Lambda"
+        },
+        theory: {
+            uz: `<p>Funksiyalar kodni qayta ishlatish (reusability) va tartiblash uchun xizmat qiladi.</p>
+                <h3>Moslashuvchan Argumentlar:</h3>
+                <ul>
+                    <li><code>*args</code> — Ixtiyoriy sondagi pozitsion argumentlarni <strong>tuple</strong> ko'rinishida qabul qiladi.</li>
+                    <li><code>**kwargs</code> — Ixtiyoriy sondagi nomlangan argumentlarni <strong>dict</strong> ko'rinishida qabul qiladi.</li>
+                    <li><code>lambda</code> — Bir qatorli anonim funksiyalar.</li>
+                </ul>
+                <pre><code class="language-python"># Dynamic args
+def yigindi(*args):
+    return sum(args)
+
+print(yigindi(10, 20, 30, 40)) # 100
+
+# Dynamic kwargs
+def user_info(**kwargs):
+    for key, val in kwargs.items():
+        print(f"{key} = {val}")
+
+user_info(name="Dilroz", role="Dev")
+
+# Lambda
+kopaytir = lambda x, y: x * y
+print(kopaytir(5, 4)) # 20</code></pre>`,
+            ru: `<p>Работа с аргументами *args, **kwargs и анонимными lambda-функциями.</p>
+                <pre><code class="language-python">add = lambda a, b: a + b
+print(add(2, 3))</code></pre>`,
+            en: `<p>Flexible arguments with *args, **kwargs and anonymous lambda functions.</p>
+                <pre><code class="language-python">fn = lambda x: x ** 2
+print(fn(4))</code></pre>`
+        },
+        task: {
+            uz: "Ixtiyoriy sondagi sonlarni qabul qilib, ularning o'rtacha qiymatini (average) qaytaruvchi *args ishlatilgan funksiya va uni darajaga ko'taruvchi lambda funksiya yozing.",
+            ru: "Напишите функцию с *args для расчета среднего значения и lambda для возведения в степень.",
+            en: "Write an *args function to compute average and a lambda function for exponentiation."
+        }
+    },
+    {
+        id: 9,
+        title: {
+            uz: "9. List Comprehension va Generatorlar",
+            ru: "9. List Comprehension и Генераторы",
+            en: "9. List Comprehension & Generators"
+        },
+        theory: {
+            uz: `<p><strong>List Comprehension</strong> — bu ro'yxatlarni juda qisqa va tezkor shaklda yaratish sintaksisidir.</p>
+                <pre><code class="language-python"># Standart usul
+juft_sonlar = []
+for x in range(10):
+    if x % 2 == 0:
+        juft_sonlar.append(x)
+
+# List Comprehension usuli (1 qator)
+juftlar = [x for x in range(10) if x % 2 == 0]
+print(juftlar) # [0, 2, 4, 6, 8]
+
+# Dict Comprehension
+kvadratlar = {x: x**2 for x in range(1, 6)}
+print(kvadratlar) # {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</code></pre>`,
+            ru: `<p>Генерация списков и словарей в одну строку (List/Dict Comprehension).</p>
+                <pre><code class="language-python">squares = [x**2 for x in range(5)]</code></pre>`,
+            en: `<p>Creating concise lists and dictionaries using List Comprehension syntax.</p>
+                <pre><code class="language-python">evens = [x for x in range(10) if x % 2 == 0]</code></pre>`
+        },
+        task: {
+            uz: "1 dan 20 gacha bo'lgan sonlar ichidan toq sonlarning kubidan iborat bo'lgan ro'yxatni List Comprehension yordamida hosil qiling.",
+            ru: "Cоздайте список кубов нечетных чисел от 1 до 20 с помощью List Comprehension.",
+            en: "Generate a list of cubes for odd numbers between 1 and 20 using List Comprehension."
+        }
+    },
+    {
+        id: 10,
+        title: {
+            uz: "10. OOP: Klaslar, Obyektlar va Vorislik",
+            ru: "10. ООП: Классы, Объекты и Наследование",
+            en: "10. OOP: Classes, Objects & Inheritance"
+        },
+        theory: {
+            uz: `<p><strong>Obyektga Yo'naltirilgan Dasturlash (OOP)</strong> — kodni obyektlar va klaslar ko'rinishida modullash.</p>
+                <h3>Asosiy Tushunchalar:</h3>
+                <ul>
+                    <li><code>class</code> — Obyekt uchun shablon / chizma.</li>
+                    <li><code>__init__</code> — Konstruktor metodi (obyekt yaratilganda ishga tushadi).</li>
+                    <li><code>super()</code> — Ota klas metodlariga murojaat qilish.</li>
+                </ul>
+                <pre><code class="language-python">class Shaxs:
+    def __init__(self, ism, yosh):
+        self.ism = ism
+        self.yosh = yosh
+
+    def info(self):
+        return f"Ism: {self.ism}, Yoshi: {self.yosh}"
+
+# Vorislik (Inheritance)
+class Talaba(Shaxs):
+    def __init__(self, ism, yosh, kurs):
+        super().__init__(ism, yosh)
+        self.kurs = kurs
+
+t1 = Talaba("Dilroz", 20, 3)
+print(t1.info())
+print(f"Kurs: {t1.kurs}")</code></pre>`,
+            ru: `<p>Основы ООП: классы, конструкторы __init__ и наследование через super().</p>
+                <pre><code class="language-python">class Animal:
+    def speak(self): pass</code></pre>`,
+            en: `<p>Object-Oriented Programming: classes, constructor __init__, and inheritance using super().</p>
+                <pre><code class="language-python">class Parent: pass
+class Child(Parent): pass</code></pre>`
+        },
+        task: {
+            uz: "'Avtomobil' ota klasi (brend, yil) va undan voris oluvchi 'Elektromobil' kichik klasi (batareya_sigimi)ni yarating va metod yordamida to'liq ma'lumotni qaytaring.",
+            ru: "Создайте базовый класс 'Car' и дочерний класс 'ElectricCar'.",
+            en: "Create a base 'Car' class and a derived 'ElectricCar' child class."
+        }
+    },
+    {
+        id: 11,
+        title: {
+            uz: "11. Fayllar va Context Manager (with)",
+            ru: "11. Работа с Файлами и Context Manager",
+            en: "11. File Handling & Context Manager"
+        },
+        theory: {
+            uz: `<p>Fayllar bilan ishlashda xavfsizlik va resurslarni to'g'ri yopish uchun <code>with open()</code> (Context Manager) dan foydalaniladi.</p>
+                <h3>Fayl Rejimlar:</h3>
+                <ul>
+                    <li><code>"r"</code> — O'qish (Read)</li>
+                    <li><code>"w"</code> — Yozish (Write - faylni qayta yaratadi)</li>
+                    <li><code>"a"</code> — Qo'shish (Append - oxiriga yozadi)</li>
+                </ul>
+                <pre><code class="language-python"># Faylga ma'lumot yozish
+with open("data.txt", "w", encoding="utf-8") as file:
+    file.write("Python darslari to'liq kursi\\n")
+    file.write("Fayllar bilan ishlash bo'limi.")
+
+# Fayldan o'qib olish
+with open("data.txt", "r", encoding="utf-8") as file:
+    matn = file.read()
+    print(matn)</code></pre>`,
+            ru: `<p>Безопасная работа с файлами с использованием оператора with open().</p>
+                <pre><code class="language-python">with open("test.txt", "w") as f:
+    f.write("Hello")</code></pre>`,
+            en: `<p>Safe file I/O operations utilizing the context manager with open().</p>
+                <pre><code class="language-python">with open("file.txt", "r") as f:
+    print(f.read())</code></pre>`
+        },
+        task: {
+            uz: "'log.txt' fayliga 'a' rejimi yordamida yangi qatordan 3 ta har xil vaqtli ma'lumot qo'shing va faylni 'r' rejimida o'qib satrma-satr konsolga chiqaring.",
+            ru: "Запишите 3 строки в файл в режиме 'a' и прочитайте файл построчно.",
+            en: "Append 3 log lines to 'log.txt' in 'a' mode and read it line-by-line."
+        }
+    },
+    {
+        id: 12,
+        title: {
+            uz: "12. Xatolar va Istisnolar Bilan Ishlash (try/except)",
+            ru: "12. Обработка Исключений (try/except)",
+            en: "12. Exception Handling (try/except)"
+        },
+        theory: {
+            uz: `<p>Dastur bajarilayotgan paytda kutilmagan xatoliklar (Exceptions) tufayli to'xtab qolmasligi uchun ularni ushlash lozim.</p>
+                <h3>Bloklar Tuzilishi:</h3>
+                <ul>
+                    <li><code>try</code> — Sinab ko'riladigan va xato berishi mumkin bo'lgan kod.</li>
+                    <li><code>except</code> — Xato yuz berganda ishlaydigan kod bloki.</li>
+                    <li><code>else</code> — Xato yuz bermasa ishlaydi.</li>
+                    <li><code>finally</code> — Xato bo'lishi/bo'lmasligidan qat'i nazar har doim ishlaydi.</li>
+                </ul>
+                <pre><code class="language-python">try:
+    son1 = int("100")
+    son2 = int("0")
+    natija = son1 / son2
+except ZeroDivisionError:
+    print("Xato: Nolga bo'lish mumkin emas!")
+except ValueError:
+    print("Xato: Son kiriting!")
+else:
+    print(f"Natija: {natija}")
+finally:
+    print("Dastur yakunlandi.")</code></pre>`,
+            ru: `<p>Конструкция try/except/else/finally для безошибочного выполнения кода.</p>
+                <pre><code class="language-python">try:
+    x = 1 / 0
+except ZeroDivisionError:
+    print("Zero division")</code></pre>`,
+            en: `<p>Handling runtime exceptions smoothly using try, except, else, and finally blocks.</p>
+                <pre><code class="language-python">try:
+    val = int("abc")
+except ValueError:
+    print("Invalid int")</code></pre>`
+        },
+        task: {
+            uz: "Foydalanuvchidan son kiritishni so'rang va ZeroDivisionError hamda ValueError xatolarini mos xabarlar bilan tutib oluvchi try-except-else blofini yarating.",
+            ru: "Обработайте ошибки ZeroDivisionError и ValueError с помощью try-except-else.",
+            en: "Catch both ZeroDivisionError and ValueError errors using try-except-else."
+        }
+    }
+];
+
+const uiTranslations = {
+    uz: { sidebarTitle: "Darslar ro'yxati", taskHeader: "⚡ Amaliy topshiriq", btnComplete: "Tugatdim ✔", btnCompleted: "Bajarildi ✅", progressSuffix: "Bajarildi" },
+    ru: { sidebarTitle: "Список уроков", taskHeader: "⚡ Практическое задание", btnComplete: "Завершить ✔", btnCompleted: "Выполнено ✅", progressSuffix: "Завершено" },
+    en: { sidebarTitle: "Lesson List", taskHeader: "⚡ Practical Task", btnComplete: "Complete ✔", btnCompleted: "Completed ✅", progressSuffix: "Completed" }
+};
+
+let currentLessonId = 1;
+let currentLang = 'uz';
+let completedLessons = JSON.parse(localStorage.getItem('py_completed_lessons')) || [];
+
+const lessonListEl = document.getElementById('lesson-list');
+const lessonTitleEl = document.getElementById('lesson-title');
+const lessonTheoryEl = document.getElementById('lesson-theory');
+const lessonTaskEl = document.getElementById('lesson-task');
+const btnCompleteEl = document.getElementById('btn-complete');
+const progressIndicatorEl = document.getElementById('progress-indicator');
+const progressTextEl = document.getElementById('progress-text');
+const langSelectEl = document.getElementById('lang-select');
+const themeToggleEl = document.getElementById('theme-toggle');
+const sidebarTitleEl = document.getElementById('sidebar-title');
+const taskHeaderTitleEl = document.getElementById('task-header-title');
+
+function updateUIStrings() {
+    const t = uiTranslations[currentLang];
+    sidebarTitleEl.textContent = t.sidebarTitle;
+    taskHeaderTitleEl.textContent = t.taskHeader;
+    updateProgressUI();
+}
+
+function renderSidebar() {
+    lessonListEl.innerHTML = '';
+    lessonsData.forEach((lesson) => {
+        const li = document.createElement('li');
+        li.className = `lesson-item ${lesson.id === currentLessonId ? 'active' : ''}`;
+        
+        const isDone = completedLessons.includes(lesson.id);
+        li.innerHTML = `
+            <span>${lesson.title[currentLang]}</span>
+            ${isDone ? '<span class="status-check">✓</span>' : ''}
+        `;
+        
+        li.addEventListener('click', () => {
+            currentLessonId = lesson.id;
+            renderSidebar();
+            renderLesson();
+        });
+        
+        lessonListEl.appendChild(li);
+    });
+}
+
+function renderLesson() {
+    const lesson = lessonsData.find(l => l.id === currentLessonId);
+    if (!lesson) return;
+
+    lessonTitleEl.textContent = lesson.title[currentLang];
+    lessonTheoryEl.innerHTML = lesson.theory[currentLang];
+    lessonTaskEl.innerHTML = lesson.task[currentLang];
+
+    const isDone = completedLessons.includes(lesson.id);
+    const t = uiTranslations[currentLang];
+    btnCompleteEl.textContent = isDone ? t.btnCompleted : t.btnComplete;
+    btnCompleteEl.classList.toggle('completed', isDone);
+
+    hljs.highlightAll();
+}
+
+function updateProgressUI() {
+    const total = lessonsData.length;
+    const completedCount = completedLessons.length;
+    const percentage = Math.round((completedCount / total) * 100);
+
+    progressIndicatorEl.style.width = `${percentage}%`;
+    progressTextEl.textContent = `${completedCount} / ${total} ${uiTranslations[currentLang].progressSuffix}`;
+}
+
+btnCompleteEl.addEventListener('click', () => {
+    if (!completedLessons.includes(currentLessonId)) {
+        completedLessons.push(currentLessonId);
+    } else {
+        completedLessons = completedLessons.filter(id => id !== currentLessonId);
+    }
+    
+    localStorage.setItem('py_completed_lessons', JSON.stringify(completedLessons));
+    
+    renderSidebar();
+    renderLesson();
+    updateProgressUI();
+});
+
+langSelectEl.addEventListener('change', (e) => {
+    currentLang = e.target.value;
+    updateUIStrings();
+    renderSidebar();
+    renderLesson();
+});
+
+themeToggleEl.addEventListener('click', () => {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    html.setAttribute('data-theme', newTheme);
+    themeToggleEl.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+});
+
+updateUIStrings();
+renderSidebar();
+renderLesson();
+
+    </script>
+</body>
+</html>

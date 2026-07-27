@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Renessans — Talaba Kirish</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="mustaqil.css">
+<script src="app-data.js"></script>
+</head>
+<body>
+<div class="bg"></div>
+<div class="page">
+<div class="video-bg-container">
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="video.mp4" type="video/mp4">
+        <img src="rene.jfif" alt="Background">
+    </video>
+    <div class="video-overlay"></div>
+</div>
+  <header>
+    <div class="logo"><img src="renlogo.png" alt="Renessans"></div>
+    <div class="logo-text">Mustaqil <span>ta'lim</span> dasturi</div>
+  </header>
+  <main>
+    <div class="card" id="card">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('login')">Kirish</button>
+        <button class="tab" onclick="switchTab('register')">Ro'yxatdan o'tish</button>
+      </div>
+      <div class="panel" id="panel-login">
+        <div class="panel-header">
+          <div class="panel-title">Xush <em>kelibsiz</em></div>
+          <div class="panel-sub">Talaba akkauntingizga kiring</div>
+        </div>
+        <div class="teacher-link-box">
+          <span>O'qituvchimisiz?</span>
+          <a href="teacher-login.html" class="teacher-link-btn">O'qituvchi paneli &rarr;</a>
+        </div>
+        <button class="btn-google" onclick="handleGoogleLogin()">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"/>
+          Google orqali kirish
+        </button>
+        <div class="divider">yoki ma'lumotlar bilan kiring</div>
+        <div class="form-grid">
+          <div class="form-row">
+            <div class="field">
+              <label>Ism</label>
+              <input type="text" id="l-fname" placeholder="Ibrohim"/>
+              <span class="field-error" id="l-fname-err">To'ldirish majburiy</span>
+            </div>
+            <div class="field">
+              <label>Familiya</label>
+              <input type="text" id="l-lname" placeholder="Aliyev"/>
+              <span class="field-error" id="l-lname-err">To'ldirish majburiy</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Parol</label>
+            <input type="password" id="l-pass" placeholder="••••••••"/>
+            <span class="field-error" id="l-pass-err">To'ldirish majburiy</span>
+          </div>
+          <div class="check-row">
+            <label class="check-label">
+              <input type="checkbox" id="l-remember"/>
+              <span class="checkmark"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              Eslab qolish
+            </label>
+            <a href="#" class="forgot" onclick="openResetModal(); return false;">Parolni unutdingizmi?</a>
+          </div>
+
+          <!-- Reset Modal -->
+          <div id="reset-modal" class="modal-overlay hidden">
+            <div class="reset-card">
+              <span class="close-modal" onclick="closeResetModal()">&times;</span>
+              <h3>Parolni tiklash</h3>
+              <p>Tizimda ro'yxatdan o'tgan ism va familiyangizni kiriting:</p>
+              <p><br></p>
+              <div class="field">
+                <label>Ism</label>
+                <input type="text" id="reset-fname" placeholder="Ibrohim">
+              </div>
+              <div class="field" style="margin-top:10px">
+                <label>Familiya</label>
+                <input type="text" id="reset-lname" placeholder="Aliyev">
+              </div>
+              <p><br></p>
+              <button class="btn-submit" onclick="processReset()">Parolni ko'rish</button>
+              <div id="reset-result" style="margin-top:15px;font-size:14px;font-weight:500;text-align:center"></div>
+            </div>
+          </div>
+
+          <button class="btn-submit" onclick="handleLogin()">Tizimga kirish</button>
+        </div>
+        <div class="switch-link">Akkauntingiz yo'qmi? <a href="#" onclick="switchTab('register'); return false;">Yangi ochish</a></div>
+      </div>
+      <div class="panel hidden" id="panel-register">
+        <div class="panel-header">
+          <div class="panel-title">Hisob <em>yaratish</em></div>
+          <div class="panel-sub">Renessans — mustaqil ta'lim platformasiga qo'shiling</div>
+        </div>
+        <button class="btn-google" onclick="handleGoogleRegister()">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"/>
+          Google orqali ro'yxatdan o'tish
+        </button>
+        <div class="divider">yoki ma'lumotlarni to'ldiring</div>
+        <div class="form-grid">
+          <div class="form-row">
+            <div class="field">
+              <label>Ism</label>
+              <input type="text" id="r-fname" placeholder="Ibrohim"/>
+              <span class="field-error" id="r-fname-err">To'ldirish majburiy</span>
+            </div>
+            <div class="field">
+              <label>Familiya</label>
+              <input type="text" id="r-lname" placeholder="Aliyev"/>
+              <span class="field-error" id="r-lname-err">To'ldirish majburiy</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Elektron pochta</label>
+            <input type="email" id="r-email" placeholder="ibrohim@university.edu"/>
+            <span class="field-error" id="r-email-err">To'g'ri email kiriting</span>
+          </div>
+          <div class="field">
+            <label>Fakultet / Kafedra</label>
+            <input type="text" id="r-faculty" placeholder="Kompyuter ilmlari fakulteti"/>
+            <span class="field-error" id="r-faculty-err">To'ldirish majburiy</span>
+          </div>
+          <div class="field">
+            <label>Guruh nomi</label>
+            <input type="text" id="r-group" placeholder="CS-301"/>
+            <span class="field-error" id="r-group-err">To'ldirish majburiy</span>
+          </div>
+          <div class="field">
+            <label>Parol</label>
+            <input type="password" id="r-pass" placeholder="••••••••" oninput="checkStrength(this.value)" maxlength="64"/>
+            <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+            <span class="field-error" id="r-pass-err">Kamida 8 ta belgi bo'lishi shart</span>
+          </div>
+          <div class="field">
+            <label>Parolni tasdiqlang</label>
+            <input type="password" id="r-pass2" placeholder="••••••••" maxlength="64"/>
+            <span class="field-error" id="r-pass2-err">Parollar mos kelmadi</span>
+          </div>
+          <button class="btn-submit" onclick="handleRegister()">Akkaunt yaratish</button>
+        </div>
+        <div class="switch-link">Akkauntingiz bormi? <a href="#" onclick="switchTab('login'); return false;">Tizimga kirish</a></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="mustaqil.js"></script>
+<script src="app-data.js"></script>
+<script>
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Sahifa avtomatik yangilanib ketishini to'xtatadi
+    
+    // Bu yerda ma'lumotlarni saqlash yoki tekshirish kodlari bo'lishi mumkin
+    // Masalan: localStorage.setItem('isRegistered', 'true');
+
+    // Keyin bolim.html ga o'tkazamiz:
+    window.location.href = 'bolim.html';
+});
+</script>
+</body>
+</html>

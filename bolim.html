@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mustaqil ish jadvali</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="bolim.css">
+    <script src="app-data.js"></script>
+    <script src="dev.js"></script>
+    <script src="bolim.js" defer></script>
+</head>
+<body>
+
+<!-- ══ Background ══ -->
+<div class="video-bg-container">
+    <div class="video-overlay"></div>
+</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="top-navbar">
+    <a href="bolim.html" class="navbar-brand">
+        <img src="renlogo.png" alt="Renessans">
+        <span class="navbar-brand-text">Renessans <span>ta'lim</span></span>
+    </a>
+
+    <div class="navbar-links">
+        <a href="material.html" class="nav-link nav-materials">
+            <span class="nav-icon">📚</span>
+            <span>Materiallar</span>
+        </a>
+        <a href="kurs.html" class="nav-link nav-courses">
+            <span class="nav-icon">🎓</span>
+            <span>Qo'shimcha kurslar</span>
+        </a>
+
+    </div>
+
+    <div class="navbar-user" id="navbar-user">
+        <div class="navbar-user-avatar" id="user-avatar">?</div>
+        <span id="user-name-short"></span>
+    </div>
+</nav>
+
+<!-- ══ MAIN PAGE ══ -->
+<div class="page">
+    <div class="page-label">Mustaqil ta'lim jadvali</div>
+    <div class="page-title">Mustaqil ta'lim kunini tanlang</div>
+    <div class="page-sub">O'zingizga qulay bo'lgan haftaning bir kunini belgilang</div>
+
+    <div class="board" id="board">
+        <svg class="threads" id="thread-svg"></svg>
+        <div class="row row-1" id="row1"></div>
+        <div class="row row-2" id="row2"></div>
+    </div>
+
+    <div class="bottom" id="bottom">
+        <div class="bottom-info">
+            <div class="hint">Tanlangan kun</div>
+            <div class="val" id="sel-val">—</div>
+        </div>
+        <button class="confirm-btn" id="confirm-btn" onclick="buildTable()" disabled>Jadvalni yaratish &rarr;</button>
+    </div>
+
+    <div id="step-table" style="display:none;">
+        <div id="notebook"></div>
+
+        <!-- ══ THREE QUICK-LINK BUTTONS ══ -->
+        <div class="schedule-links-bar" id="schedule-links-bar" style="display:none;">
+            <a href="material.html" class="sched-link-btn sl-materials">
+                <span class="sl-icon">📚</span>
+                Barcha dars materiallari
+            </a>
+            <a href="kurs.html" class="sched-link-btn sl-courses" id="courses-link">
+                <span class="sl-icon">🎓</span>
+                Qo'shimcha kurslar
+            </a>
+
+        </div>
+
+        <button class="back-btn" onclick="changeDay()">&larr; Kunni o'zgartirish</button>
+    </div>
+</div>
+
+<!-- ══ SESSION MODAL ══ -->
+<div id="session-modal" class="sess-modal-overlay hidden">
+    <div class="sess-modal-box">
+        <button class="sess-close" onclick="closeModal()">✕</button>
+        <div class="sess-header">
+            <div class="sess-num" id="modal-module-num"></div>
+            <div>
+                <div class="sess-title"><span id="modal-title-num"></span>-bo'lim</div>
+                <div class="sess-date" id="modal-date"></div>
+            </div>
+        </div>
+        <div class="sess-section">
+            <div class="sess-section-title">📚 Materiallar</div>
+            <div class="sess-mats" id="modal-materials"></div>
+        </div>
+        <div class="sess-section">
+            <div class="sess-section-title">📝 Topshiriqlar</div>
+            <div id="modal-tasks"></div>
+        </div>
+    </div>
+</div>
+<div class="settings-section">
+    <div class="settings-label">Fon rangini tanlang</div>
+    <div class="theme-picker">
+        <div class="theme-opt active" data-bg="default" style="background: #a4d4f6;" title="Asosiy"></div>
+        <div class="theme-opt" data-bg="dark" style="background: #1a1a1a;" title="Tungi"></div>
+        <div class="theme-opt" data-bg="blue" style="background: #0f4165;" title="Moviy"></div>
+        <div class="theme-opt" data-bg="green" style="background: #968ac4;" title="Lavanda"></div>
+        <div class="theme-opt" data-bg="warm" style="background: #fff5e6;" title="Iliq"></div>
+        <div class="theme-opt" data-bg="lavender" style="background:#11b875;" title="Lavanda"></div>
+    </div>
+</div>
+
+<div id="chat-panel" class="c-chat-panel c-hidden">
+    <div class="c-chat-header">
+        <div class="c-chat-title-wrap">
+            <span class="c-chat-sparkle">✨</span>
+            <span class="c-chat-title">Renessans AI Yordamchi</span>
+        </div>
+        <button class="c-chat-close" onclick="closeChat()">✕</button>
+    </div>
+    
+    <div id="chat-messages" class="c-chat-messages">
+        <div class="bot-msg">
+            Assalomu alaykum! Men sizga o'quv jadvalingiz va materiallar bilan yordam beraman. Savolingiz bormi?
+        </div>
+    </div>
+
+    <div class="c-chat-footer">
+        <div class="c-chat-input-container">
+            <select id="chat-lang" class="c-chat-lang-select">
+                <option value="uz">UZ</option>
+                <option value="ru">RU</option>
+                <option value="en">EN</option>
+            </select>
+            <input type="text" id="chat-input" placeholder="Xabar yozing..." autocomplete="off">
+            <button class="c-chat-send-btn" onclick="sendChatMessage()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="server.js"></script>
+<script>
+/* Navbar ichidagi "AI Yordamchi" tugmasi uchun funksiya */
+function openChatFromNav() {
+    const panel = document.getElementById('chat-panel');
+    if (panel) {
+        panel.classList.remove('c-hidden');
+        document.getElementById('chat-input').focus();
+    }
+}
+
+/* Chatni yopish */
+function closeChat() {
+    const panel = document.getElementById('chat-panel');
+    if (panel) panel.classList.add('c-hidden');
+}
+
+/* Enter bosilganda yuborish */
+document.getElementById('chat-input').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+        sendChatMessage();
+    }
+});
+</script>
+</body>
+</html>

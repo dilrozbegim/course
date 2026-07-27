@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parolni tiklash</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .reset-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .reset-card h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .reset-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #764ba2;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a377d;
+            transform: translateY(-2px);
+        }
+
+        #status-message {
+            margin-top: 20px;
+            font-size: 14px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none; /* Dastlab ko'rinmaydi */
+        }
+
+        .back-to-login {
+            margin-top: 20px;
+            display: block;
+            text-decoration: none;
+            color: #764ba2;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reset-card">
+        <h2>Parolni unutdingizmi?</h2>
+        <p>Emailingizni kiriting, biz sizga parolingizni eslatamiz.</p>
+        
+        <div class="input-group">
+            <input type="email" id="emailInput" placeholder="Email manzilingiz" required>
+        </div>
+
+        <button onclick="handleReset()">Parolni yuborish</button>
+
+        <div id="status-message"></div>
+
+        <a href="#" class="back-to-login">← Orqaga qaytish</a>
+    </div>
+
+    <script>
+        // Test uchun bazadagi foydalanuvchilar
+        const registeredUsers = [
+            { email: "dilrozbegim@mail.com", password: "mysecretpassword2026" },
+            { email: "student@uni.uz", password: "study123bridge" },
+            { email: "dev@greenlife.uz", password: "eco-friendly-2026" }
+        ];
+
+        function handleReset() {
+            const emailValue = document.getElementById('emailInput').value.trim().toLowerCase();
+            const messageBox = document.getElementById('status-message');
+
+            if (!emailValue) {
+                showMessage("Iltimos, emailni kiriting!", "orange");
+                return;
+            }
+
+            // Bazadan qidirish
+            const user = registeredUsers.find(u => u.email === emailValue);
+
+            if (user) {
+                // Email topilsa
+                showMessage(`Muvaffaqiyatli! Parolingiz: <strong>${user.password}</strong> emailga yuborildi.`, "#d4edda", "#155724");
+            } else {
+                // Email topilmasa
+                showMessage("Kechirasiz, bu email bazada topilmadi. Ro'yxatdan o'tganingizga ishonch hosil qiling.", "#f8d7da", "#721c24");
+            }
+        }
+
+        function showMessage(text, bgColor, textColor = "#333") {
+            const messageBox = document.getElementById('status-message');
+            messageBox.style.display = "block";
+            messageBox.style.backgroundColor = bgColor;
+            messageBox.style.color = textColor;
+            messageBox.innerHTML = text;
+        }
+    </script>
+
+</body>
+</html>

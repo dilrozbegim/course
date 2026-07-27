@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Platform - Courses</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="kurs.css">
+</head>
+<body>
+
+<nav>
+        <div class="nav-links">
+            <a href="bolim.html#session-modal" class="active">Ortga qaytish</a>
+            <a href="#kurslar jadvali">Kurslar jadvali</a>
+            <a href="#kurs info">Kurslar info</a>
+        </div>
+
+    </nav>
+
+    <section class="hero animate-on-scroll show">
+        
+        <div class="floating-icons">
+            <img src="jsnw.png" alt="JS" class="float-icon icon-js">
+            <img src="math.png" alt="Math" class="float-icon icon-math">
+            <img src="english.svg" alt="Stats" class="float-icon icon-stats">
+            <img src="c++.png" alt="C++" class="float-icon icon-cpp">
+            <img src="html-removebg-preview.png" alt="HTML" class="float-icon icon-html">
+            <img src="cs.svg" alt="C#" class="float-icon icon-csharp">
+            
+        </div>
+
+        <div class="hero-content">
+            <p class="subtitle animate-fade-up" style="--delay: 0.2s">RENESSANS TA'LIM UNIVERSITETI</p>
+            <h1 class="animate-fade-up" style="--delay: 0.4s">FAQAT KURS EMAS<br>KELAJAGINGIZNI TANLANG</h1>
+            <p class="description animate-fade-up" style="--delay: 0.6s">Bilim olish va kelajakni qurish uchun eng yaxshi platforma. Bizning kurslarimiz orqali o'z sohangizning mutaxassisi bo'ling.</p>
+            <div class="glowing-line animate-fade-up" style="--delay: 0.8s"></div>
+        </div>
+        
+    </section>
+
+    <section class="courses-section" id="kurslar jadvali">
+    <h2 class="animate-on-scroll fade-up">Kurslar jadvali</h2>
+    
+    <div class="swiper courseSwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide" onclick="selectCourse('C++')">
+                <div class="course-card">
+                    <img src="c++.png" alt="C++" class="course-img">
+                    <div class="course-icon">C++</div>
+                    <div class="course-info"><h3>C++ Dasturlash</h3></div>
+                </div>
+            </div>
+
+            <div class="swiper-slide" onclick="selectCourse('C#')">
+                <div class="course-card">
+                    <img src="cs.svg" alt="C#" class="course-img">
+                    <div class="course-icon">C#</div>
+                    <div class="course-info"><h3>C# .NET</h3></div>
+                </div>
+            </div>
+
+            <div class="swiper-slide" onclick="selectCourse('JavaScript')">
+                <div class="course-card">
+                    <img src="jsnw.png" alt="JS" class="course-img">
+                    <div class="course-icon">JS</div>
+                    <div class="course-info"><h3>JavaScript</h3></div>
+                </div>
+            </div>
+
+            <div class="swiper-slide" onclick="selectCourse('CSS')">
+                <div class="course-card">
+                    <img src="css.svg" alt="CSS" class="course-img">
+                    <div class="course-icon">CSS</div>
+                    <div class="course-info"><h3>Web CSS</h3></div>
+                </div>
+            </div>
+
+            <div class="swiper-slide" onclick="selectCourse('HTML')">
+                <div class="course-card">
+                    <img src="html-removebg-preview.png" alt="HTML" class="course-img">
+                    <div class="course-icon">HTML</div>
+                    <div class="course-info"><h3>Web HTML</h3></div>
+                </div>
+            </div>
+
+            <div class="swiper-slide" onclick="selectCourse('Python')">
+                <div class="course-card">
+                    <img src="Python.png" alt="Python" class="course-img">
+                    <div class="course-icon">PYT</div>
+                    <div class="course-info"><h3>Python</h3></div>
+                </div>
+            </div>
+
+
+
+            <div class="swiper-slide" onclick="selectCourse('Ingliz tili')">
+                <div class="course-card">
+                    <img src="english.svg" alt="Ingliz tili " class="course-img">
+                    <div class="course-icon">ENG</div>
+                    <div class="course-info"><h3>Ingliz tili</h3></div>
+                </div>
+            </div>
+
+            <div class="swiper-slide" onclick="selectCourse('Rus tili')">
+                <div class="course-card">
+                    <img src="russia.webp" alt="Rus tili" class="course-img">
+                    <div class="course-icon">RUS</div>
+                    <div class="course-info"><h3>Rus Tili</h3></div>
+                </div>
+            </div>
+
+            <div class="swiper-slide" onclick="selectCourse('Turk tili')">
+                <div class="course-card">
+                    <img src="turk.webp" alt="Turk tili" class="course-img">
+                    <div class="course-icon">TUR</div>
+                    <div class="course-info"><h3>Turk Tili</h3></div>
+                </div>
+            </div>
+
+            <div class="swiper-slide" onclick="selectCourse('Psixologiya')">
+                <div class="course-card">
+                    <img src="psi.png" alt="Psixologiya" class="course-img">
+                    <div class="course-icon">PSI</div>
+                    <div class="course-info"><h3>Psixologiya</h3></div>
+                </div>
+            </div>
+
+            <div class="swiper-slide" onclick="selectCourse('Iqtisodiyot')">
+                <div class="course-card">
+                    <img src="eco.png" alt="Iqtisodiyot" class="course-img">
+                    <div class="course-icon">IQT</div>
+                    <div class="course-info"><h3>Iqtisodiyot</h3></div>
+                </div>
+            </div>
+            <div class="swiper-slide" onclick="selectCourse('Matematika')">
+                <div class="course-card">
+                    <img src="math.png" alt="Matematika" class="course-img">
+                    <div class="course-icon">MAT</div>
+                    <div class="course-info"><h3>Matematika</h3></div>
+                </div>
+            </div>
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+</section>
+
+  <section class="character-detail" id="kurs info">
+    <div class="detail-left animate-on-scroll slide-right">
+        <h2 id="course-title">Tanlangan kurs</h2>
+        <p id="course-description">Kurs haqida umumiy ma'lumot olish uchun yuqoridan birini tanlang.</p>
+
+    </div>
+    
+    <div id="detail" class="detail-center animate-on-scroll fade-in">
+        <div class="main-character-img">
+             </div>
+        <div class="action-area">
+            <h1 class="char-title" id="bg-title">KURS</h1>
+            <button class="btn-primary start-course-btn" id="entry-button" onclick="goToCourse()">KURSGA KIRISH</button>
+        </div>
+    </div>
+
+
+    <div class="detail-right animate-on-scroll slide-left">
+        <div class="info-box">
+            <h4>Davomiyligi</h4>
+            <p id="course-duration">-- oy</p>
+        </div>
+        <div class="info-box">
+            <h4>Darslar soni</h4>
+            <p id="course-lessons">-- ta video dars</p>
+        </div>
+        <div class="rate-box">
+            <p id="course-rate">Reyting: ★★★★★</p>
+        </div>
+    </div>
+</section>
+<audio id="swipe-sound" src="soundreality.mp3" preload="auto"></audio>
+<audio id="click-sound" src="soundreality.mp3" preload="auto"></audio>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js">
+        
+    </script>
+    <script src="kurs.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>O'qituvchi Paneli - StudyBridge</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teacher.css">
+<script src="app-data.js"></script>
+<style>
+/* Fix test question: hide correct-label from students (teacher-editor only) */
+.correct-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--navy-light); font-weight: 600;
+  cursor: pointer; padding: 4px 10px; border-radius: 6px;
+  background: #e8f0fe; border: 1px solid #b3c6f7;
+  margin-left: 10px; white-space: nowrap; transition: background 0.2s;
+}
+.correct-label:hover { background: #d2e3fc; }
+.correct-label input[type=radio] { accent-color: var(--navy-light); cursor: pointer; }
+
+/* When student views a task (in modal without editor), hide correct labels */
+.task-readonly .correct-label { display: none !important; }
+.task-readonly .tq-option input[type=radio] {
+  display: inline-block !important;
+  accent-color: var(--navy-light);
+  width: 18px; height: 18px; cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><img src="renlogo.png" alt="Logo"></div>
+      <div class="brand-text">O'qituvchi<br><span>Paneli</span></div>
+    </div>
+    
+    <div class="flip-clock">
+      <div class="flip-card"><span id="hours">00</span></div>
+      <div class="flip-card"><span id="minutes">00</span></div>
+    </div>
+    
+    <nav class="nav-menu">
+      <button class="nav-btn active" onclick="switchSection('students', this)">👥 O'quvchilar</button>
+      <button class="nav-btn" onclick="switchSection('materials', this)">📚 Materiallar</button>
+      <button class="nav-btn" onclick="switchSection('tasks', this)">📝 Topshiriqlar</button>
+      <button class="nav-btn" onclick="switchSection('submissions', this)">📬 Javoblar</button>
+      <button class="nav-btn" onclick="switchSection('courses', this)">🎓 Qo'shimcha kurslar</button>
+    </nav>
+    
+    <div class="settings-section">
+      <div class="settings-label">Dizayn Mavzusi</div>
+      <div class="theme-picker">
+          <div class="theme-opt active" data-bg="default" style="background: #a4d4f6;" title="Asosiy"></div>
+          <div class="theme-opt" data-bg="dark" style="background: #1e293b;" title="Tungi"></div>
+          <div class="theme-opt" data-bg="blue" style="background: #0f4165;" title="Moviy"></div>
+          <div class="theme-opt" data-bg="green" style="background: #968ac4;" title="Lavanda"></div>
+          <div class="theme-opt" data-bg="warm" style="background: #fff5e6;" title="Iliq"></div>
+          <div class="theme-opt" data-bg="lavender" style="background:#10b981;" title="Yashil"></div>
+      </div>
+      <div style="margin-top:20px; text-align:center;">
+        <div id="teacher-info" style="color:#cbd5e1;font-size:13px;margin-bottom:12px;font-weight:500;"></div>
+        <button class="nav-btn" onclick="doLogout()" style="color:#ef4444; justify-content:center; width:100%; background:rgba(239,68,68,0.1);">🚪 Chiqish</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <section id="sec-students" class="section">
+      <h2 class="section-title">O'quvchilar Ro'yxati</h2>
+      <div class="group-filter" style="margin-bottom: 20px;">
+        <label style="font-weight:600; margin-right:10px; color:var(--text-mid);">Guruhni tanlang: </label>
+        <select id="group-select" onchange="filterStudents()">
+          <option value="all">Barcha guruhlar</option>
+        </select>
+      </div>
+      <div class="table-container">
+        <table class="student-table">
+          <thead>
+            <tr><th>№</th><th>Ism Familiya</th><th>Guruh</th><th>Email</th><th>Holat</th></tr>
+          </thead>
+          <tbody id="student-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-materials" class="section hidden">
+      <h2 class="section-title">Dars materiallari</h2>
+      <div class="upload-box">
+        <h3>Yangi material qo'shish</h3>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:15px">
+            <input type="text" id="mat-title" placeholder="Mavzu nomi...">
+            <select id="mat-module"></select>
+        </div>
+        <input type="text" id="mat-link" placeholder="YouTube link yoki PDF havolasi...">
+        <button class="btn-primary" onclick="addMaterial()">Yuklash +</button>
+      </div>
+      <div class="grid-cards" id="materials-grid"></div>
+    </section>
+
+    <section id="sec-tasks" class="section hidden">
+      <h2 class="section-title">Topshiriqlar yaratish</h2>
+      <div class="upload-box">
+        <h3>Yangi topshiriq tuzish</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+          <select id="task-group"></select>
+          <select id="task-module"></select>
+        </div>
+        <input type="text" id="task-title" placeholder="Topshiriq nomi (masalan: 1-oraliq nazorat)">
+
+        <div class="editor-toolbar">
+          <button type="button" onclick="execCmd('bold')" title="Qalin"><b>B</b></button>
+          <button type="button" onclick="execCmd('italic')" title="Yotiq"><i>I</i></button>
+          <button type="button" onclick="execCmd('underline')" title="Tagiga chizilgan"><u>U</u></button>
+          <button type="button" onclick="execCmd('insertUnorderedList')">&#8226; Nuqtali Ro'yxat</button>
+          <button type="button" onclick="execCmd('insertOrderedList')">1. Raqamli Ro'yxat</button>
+          <button type="button" onclick="insertDivider()">&#9135; Ajratgich</button>
+          <button type="button" onclick="addTestQuestion()" style="background:#e8f0fe;color:#1a4fc4;border-color:#1a4fc4;font-weight:600;">➕ Test Qo'shish</button>
+          <select onchange="execCmd('fontSize', this.value); this.value='3'">
+            <option value="3">O'lcham: Oddiy</option>
+            <option value="1">Kichik</option>
+            <option value="5">Katta</option>
+            <option value="7">Juda katta</option>
+          </select>
+        </div>
+        
+        <div id="task-editor" class="task-editor" contenteditable="true"
+          placeholder="Topshiriq mazmunini bu yerga yozing...&#10;Savollar, testlar va ko'rsatmalarni shu joyda qoldiring."></div>
+
+        <div class="deadline-row" style="margin-top:10px;">
+          <label style="font-weight:600; color:var(--text-mid);">Topshiriq muddati (Dedlayn):</label>
+          <select id="task-deadline">
+            <option value="3">3 kun</option>
+            <option value="5">5 kun</option>
+            <option value="7">1 hafta</option>
+            <option value="14">2 hafta</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="addTask()" style="margin-top:10px;">O'quvchilarga yuborish 📤</button>
+      </div>
+      
+      <div class="grid-cards" id="tasks-grid"></div>
+    </section>
+
+    <section id="sec-submissions" class="section hidden">
+      <h2 class="section-title">O'quvchi Javoblari</h2>
+      <div id="submissions-container"></div>
+    </section>
+
+    <section id="sec-courses" class="section hidden">
+      <h2 class="section-title">🎓 Qo'shimcha kurslar</h2>
+      <p style="color:var(--text-mid); margin-bottom:24px; font-size:15px; font-weight:500;">O'quvchilaringiz malakasini oshirish uchun tavsiya etiladigan foydali kurslar to'plami:</p>
+      <div id="courses-grid-teacher"></div>
+    </section>
+
+  </main>
+</div>
+
+
+<div id="task-modal" class="modal-overlay hidden" onclick="closeTaskModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('task-modal').classList.add('hidden')">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script src="teacher.js"></script>
+
+</body>
+</html>

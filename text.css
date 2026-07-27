@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-color: #05131a;
+    --primary-cyan: #00f0ff;
+    --text-main: #ffffff;
+    --text-light: #c0d0d9;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] {
+    --bg-color: #8db8e3;
+    --text-main: #1a202c;
+    --text-light: #4a5568;
+    --glass-bg: #ffffff;
+    --glass-border: #05a4de;
+    --primary-cyan: #05a4de;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+nav { display: flex; justify-content: space-between; align-items: center; height: 70px; padding: 0 40px; border-bottom: 1px solid var(--glass-border); }
+.nav-links a { color: var(--text-light); text-decoration: none; margin-right: 25px; font-weight: 600; font-size: 14px; }
+.nav-links .active { color: var(--primary-cyan); border-bottom: 2px solid var(--primary-cyan); padding-bottom: 5px; }
+
+.btn-primary { background: var(--primary-cyan); color: #000; border: none; padding: 10px 25px; border-radius: 20px; font-weight: 700; cursor: pointer; }
+.btn-outline { background: transparent; border: 1px solid var(--glass-border); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+
+.course-container { display: flex; height: calc(100vh - 70px); padding: 20px; gap: 20px; }
+
+/* SIDEBAR */
+.sidebar { width: 25%; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; display: flex; flex-direction: column; }
+.sidebar-header { padding: 20px; border-bottom: 1px solid var(--glass-border); }
+.progress-bar { width: 100%; height: 6px; background: rgba(0,240,255,0.1); border-radius: 10px; margin: 10px 0; }
+.progress { height: 100%; background: var(--primary-cyan); border-radius: 10px; }
+
+.lesson-list { list-style: none; overflow-y: auto; padding: 10px; flex: 1; height:20px;}
+.lesson-item { padding: 10px; margin-bottom: 10px; border-radius: 12px; cursor: pointer; transition: 0.3s; border: 1px solid transparent; }
+.lesson-item:hover { background: rgba(0, 240, 255, 0.05); }
+.lesson-item.active { background: rgba(0, 240, 255, 0.1); border-color: var(--primary-cyan); }
+
+/* CONTENT AREA */
+.content-area { width: 75%; overflow-y: auto; padding-right: 10px; }
+.content-area::-webkit-scrollbar { width: 5px; }
+.content-area::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
+
+.lesson-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 30px; }
+.glowing-line { width: 60px; height: 4px; background: var(--primary-cyan); box-shadow: 0 0 15px var(--primary-cyan); margin: 20px 0; }
+
+.theory-section { line-height: 1.8; color: var(--text-light); font-size: 14px; margin-bottom: 40px; }
+.theory-section h3 { color: var(--primary-cyan); margin: 20px 0 10px 0; }
+
+/* TASK WINDOW */
+.task-window { background: rgba(0,0,0,0.2); border: 1px solid var(--primary-cyan); border-radius: 15px; overflow: hidden; height:200px}
+.task-header { background: rgba(0,240,255,0.1); padding: 5px 10px; font-weight: 600; color: var(--primary-cyan); border-bottom: 1px solid rgba(0,240,255,0.2); }
+.task-body { padding: 20px; color: var(--text-main); font-size: medium; margin-bottom: -20px;}
+.task-footer { padding: 10px 20px; background: rgba(0,0,0,0.1); text-align: right; }
+
+.btn-complete { background: #00ff88; color: #000; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.btn-complete:hover { box-shadow: 0 0 15px #00ff88; transform: translateY(-2px); }
+
+.animate-fade-up { animation: fadeUp 0.5s ease forwards; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+
+
+/* Asosiy holat */
+.lang-dropdown {
+    /* Standart brauzer uslubini olib tashlash */
+    appearance: none; 
+    -webkit-appearance: none;
+    
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    
+    /* O'ng tomonda yangi o'q (arrow) uchun ko'proq joy qoldiramiz */
+    padding: 8px 35px 8px 15px; 
+    border-radius: 12px; /* Zamonaviyroq ko'rinish uchun yumshoqroq burchak */
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 10px;
+    outline: none;
+    
+    /* Silliq o'zgarishlar uchun animatsiya */
+    transition: all 0.3s ease; 
+    
+    /* Yengil blur va soya (zamonaviy dizayn uchun) */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+    
+    /* Custom o'q belgisi (SVG) */
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23888%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px top 50%;
+    background-size: 10px auto;
+}
+
+/* Sichqoncha ustiga olib borganda (Hover) */
+.lang-dropdown:hover {
+    border-color: #007bff; /* Bu yerni loyihangizdagi asosiy rangga (masalan var(--primary)) o'zgartirishingiz mumkin */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px); /* Sal tepaga ko'tarilish effekti */
+}
+
+/* Bosilganda yoki klaviatura orqali tanlanganda (Focus) */
+.lang-dropdown:focus {
+    border-color: #007bff; 
+    /* Chiroyli yorqin halqa (outline o'rniga) */
+    box-shadow: 0 0 0 3px rgba(11, 111, 217, 0.523); 
+}
+
+/* Dark mode uchun o'q belgisini oqartirish (ixtiyoriy) */
+[data-theme="dark"] .lang-dropdown {
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Ochiladigan variantlar (option) uchun stil */
+.lang-dropdown option {
+    background-color: var(--bg-card); /* Tun rejimidagi fon rangi */
+    color: var(--text-main);           /* Tun rejimidagi matn rangi */
+}
+
+/* Agar tunda fon oq bo'lib qolayotgan bo'lsa, buni ham qo'shing */
+[data-theme="dark"] .lang-dropdown option {
+    background-color: #1a1a1a; /* To'q fon rangi (o'zingizga moslang) */
+    color: #ffffff;            /* Oq matn */
+}

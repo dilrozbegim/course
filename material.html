@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dars Materiallari — Renessans</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="material.css">
+<script src="app-data.js"></script>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="mat-header">
+    <div class="header-left">
+      <img src="renlogo.png" class="header-logo" alt="Renessans logo">
+      <div class="header-titles">
+        <div class="header-title">Dars <span>Materiallari</span></div>
+        <div class="header-sub">O'qituvchi yuklagan barcha materiallar</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Material qidirish...">
+      </div>
+      <button class="back-btn" onclick="goBack()">← Jadvalga qaytish</button>
+    </div>
+  </header>
+
+  <!-- Tab navigation -->
+  <div class="mat-tabs">
+    <button class="mat-tab active" onclick="switchMatTab('materials', this)">📚 Dars materiallari</button>
+    <button class="mat-tab" onclick="switchMatTab('courses', this)">🎓 Qo'shimcha kurslar</button>
+    <button class="mat-tab" onclick="switchMatTab('tasks', this)">📝 Mening topshiriqlarim</button>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="stats-bar" id="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num" id="total-count">0</span>
+      <span class="stat-label">Jami material</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">42</span>
+      <span class="stat-label">Bo'limlar soni</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="task-count">0</span>
+      <span class="stat-label">Topshiriqlar</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="overdue-count" style="color:#e74c3c">0</span>
+      <span class="stat-label">Kechikkan</span>
+    </div>
+  </div>
+
+  <main class="mat-main">
+
+    <!-- MATERIALS TAB -->
+    <div id="tab-materials">
+      <div id="empty-msg" class="empty-state" style="display:none;">
+        <div class="empty-icon">📭</div>
+        <div class="empty-title">Hali material yuklanmagan</div>
+        <div class="empty-sub">O'qituvchi materiallar yuklashi bilan bu yerda ko'rinadi.</div>
+      </div>
+      <div id="materials-container"></div>
+    </div>
+
+    <!-- COURSES TAB -->
+    <div id="tab-courses" class="hidden">
+      <div class="courses-grid" id="courses-grid"></div>
+    </div>
+
+    <!-- TASKS TAB -->
+    <div id="tab-tasks" class="hidden">
+      <div id="tasks-container"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Task modal for test-type tasks (student view) -->
+<div id="task-test-modal" style="position:fixed;inset:0;z-index:9500;background:rgba(15,31,61,.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;display:none;">
+  <div style="background:#fff;border-radius:20px;padding:28px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;position:relative;box-shadow:0 24px 70px rgba(15,31,61,.35);">
+    <button onclick="document.getElementById('task-test-modal').style.display='none'" style="position:absolute;top:16px;right:16px;background:#f0f3fa;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;">✕</button>
+    <div id="task-test-modal-content"></div>
+  </div>
+</div>
+<script src="dev.js"></script> 
+<script src="material.js"></script>
+<script src="shared.js"></script>
+</body>
+</html>
